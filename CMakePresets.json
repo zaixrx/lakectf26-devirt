@@ -1,0 +1,32 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "fast",
+      "displayName": "Fast local build (8 jobs)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-remill",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "/usr/bin/clang",
+        "CMAKE_CXX_COMPILER": "/usr/bin/clang++",
+        "LLVM_DIR": "/usr/lib/llvm22/lib/cmake/llvm",
+        "REMILL_PACKAGE_DIR": "/usr/local/lib/cmake/remill",
+        "REMILL_DEPENDENCY_PREFIX": "/home/zaizr/opt/remill/dependencies/install",
+        "REMILL_INSTALL_PREFIX": "/usr/local",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "fast",
+      "configurePreset": "fast",
+      "jobs": 8
+    }
+  ]
+}
