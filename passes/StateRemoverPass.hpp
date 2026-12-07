@@ -11,9 +11,11 @@ enum class StateRemoveStrategy
 class StateRemoverPass : public llvm::PassInfoMixin<StateRemoverPass>
 {
 public:
-    StateRemoverPass(StateRemoveStrategy Strategy);
+    StateRemoverPass(StateRemoveStrategy Strategy, size_t StateRemoverArgsPreserveUntil, bool Returns);
     llvm::PreservedAnalyses run(llvm::Function& Function, llvm::FunctionAnalysisManager& AM);
 
 private:
     StateRemoveStrategy Strategy;
+    size_t ArgsPreserveUntil;
+    bool Returns;
 };

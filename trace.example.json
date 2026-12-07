@@ -1,15 +1,14 @@
 {
     "0": {
         "VIP": 0,
-        "PIP": 6640,
         "State": {
-            "doword_0": "0xd3adc0d3",
+            "doword_0": "d3adc0d3",
             "r1": 1,
             "r2": 2,
             "r3": 3,
             "r4": 4,
             "r5": 6,
-            "memory": "0xb4b33f",
+            "memory": "b4b33f",
             "f1": 1,
             "f2": 2,
             "f3": 3,
@@ -24,16 +23,26 @@
                 "byte_1": 2,
                 "byte_2": 3,
                 "byte_3": 4,
-                "word_4": 5
+                "word_4": 5,
+                "PIP": 6640
             },
             {
-                "byte_0": 7,
+                "byte_0": 2,
                 "byte_1": 8,
                 "byte_2": 9,
                 "byte_3": 10,
-                "word_4": 11
+                "word_4": 11,
+                "PIP": 6672
+            },
+            {
+                "byte_0": 4,
+                "byte_1": 8,
+                "byte_2": 9,
+                "byte_3": 10,
+                "word_4": 11,
+                "PIP": 6768
             }
         ],
-        "Successors": [1, 42, 67, 106]
+        "Successors": []
     }
 }

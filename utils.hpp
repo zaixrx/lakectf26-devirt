@@ -58,6 +58,12 @@ enum X86RegisterNumber
     RFLAGS  = offsetof(X86State, rflag)
 };
 
+constexpr std::array SYSV_Args = {
+    X86RegisterNumber::RDI, X86RegisterNumber::RSI, X86RegisterNumber::RDX,
+    X86RegisterNumber::RCX,  X86RegisterNumber::R8, X86RegisterNumber::R9
+};
+static_assert(SYSV_Args.size() > 0, "hello");
+
 /// Function arguments in the VM function.
 ///
 enum class MainFunctionArgument
@@ -73,7 +79,10 @@ enum class MainFunctionArgument
 
 enum class HandlerFunctionArgument
 {
-    Context,
+    Arg1,
+    Arg2,
+    Arg3,
+    Arg4,
     Memory
 };
 

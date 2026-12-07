@@ -3,7 +3,11 @@
 
 struct Opcode 
 {
-    uint8_t bytes[6]; 
+    uint8_t b0;
+    uint8_t b1;
+    uint8_t b2;
+    uint8_t b3;
+    uint16_t w4;
 } __attribute__((packed));
 
 struct Context 
@@ -11,14 +15,27 @@ struct Context
     Opcode table[64];
 } __attribute__((packed));;
 
-extern "C" void __attribute__((always_inline)) __handler_stub(Context *__restrict__ context, uint8_t *__restrict__  memory);
+extern "C" uint64_t __undef;
+
+void __retain_pointers()
+{
+    __undef = 0;
+}
 
 extern "C" {
+void __attribute__((always_inline)) __handler_stub(uint8_t a1, uint8_t a2, uint8_t a3, uint16_t w4, uint8_t *__restrict__  memory);
+
+void __attribute__((always_inline)) __block_stub_0(uint8_t * __restrict__ memory)
+{
+    // throw away constants
+    __handler_stub(0, 1, 2, 3, memory);
+}
+
+void __attribute__((always_inline)) __block_stub_1(uint8_t * __restrict__ memory); // used to avoid early inline
+
 void __attribute__((always_inline)) __vm_stub(uint8_t * __restrict__ memory)
 {
-    Context context{};
-
-    __handler_stub(reinterpret_cast<Context *__restrict__>(&context), memory);
+    __block_stub_1(memory);
 }
 
 uint8_t __remill_read_memory_8(uint8_t * __restrict__ memory, uint64_t addr)

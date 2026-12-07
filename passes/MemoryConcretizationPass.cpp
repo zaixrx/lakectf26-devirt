@@ -26,8 +26,6 @@ std::set<llvm::StringRef> ConstantSections =
 
 llvm::PreservedAnalyses MemoryConcretizationPass::run(llvm::Function& Function, llvm::FunctionAnalysisManager& AM)
 {
-    LOG_INFO("MemoryConcretizationPass");
-
     llvm::IRBuilder<> IR(Function.getContext());
 
     std::vector<std::pair<llvm::Instruction*, llvm::ConstantInt*>> MemoryLoads;

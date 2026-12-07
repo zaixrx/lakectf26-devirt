@@ -23,6 +23,12 @@ Optimizer::Optimizer(llvm::Function* Function)
 {
 }
 
+Optimizer&& Optimizer::enableArgumentRecoveryPass(bool on)
+{
+    this->EnableArgumentRecoveryPass = on;
+    return std::move(*this);
+}
+
 Optimizer&& Optimizer::exhaustOptimizations(bool on)
 {
     this->ExhaustOptimizations = on;
@@ -59,9 +65,11 @@ Optimizer&& Optimizer::enableStackLifterPass(bool on)
     return std::move(*this);
 }
 
-Optimizer&& Optimizer::enableStateRemoverPass(bool on, StateRemoveStrategy Strategy)
+Optimizer&& Optimizer::enableStateRemoverPass(bool on, StateRemoveStrategy Strategy, size_t ArgsPreseverUntil, bool StateRemoverFnReturns)
 {
     this->Strategy = Strategy;
+    this->StateRemoverArgsPreserveUntil = ArgsPreseverUntil;
+    this->StateRemoverFnReturns = StateRemoverFnReturns;
     this->EnableStateRemoverPass = on;
     return std::move(*this);
 }
@@ -115,16 +123,12 @@ void Optimizer::run() const
     PB.registerFunctionAnalyses(FAM);
     PB.crossRegisterProxies(LAM, FAM, CAM, MAM);
 
-    // Make inliner pass run before any other passes.
-    // That way, for some reason, MemoryConcretizationPass is able to find more
-    // concrete memory loads.
-    //
     if (InlineFunctionCalls)
     {
-        FPM.addPass(InlinerPass(InlineMemoryIntrinsics));
-        FPM.run(*Function, FAM);
-        // Remove inliner pass from the pipeline.
-        //
+        llvm::FunctionPassManager InlinerFPM;
+        InlinerFPM.addPass(InlinerPass(InlineMemoryIntrinsics));
+        InlinerFPM.run(*Function, FAM);
+
         FPM = PB.buildFunctionSimplificationPipeline(
             llvm::OptimizationLevel::O3,
             llvm::ThinOrFullLTOPhase::ThinLTOPreLink);
@@ -136,7 +140,7 @@ void Optimizer::run() const
     }
     if (EnableStateRemoverPass)
     {
-        FPM.addPass(StateRemoverPass(Strategy));
+        FPM.addPass(StateRemoverPass(Strategy, StateRemoverArgsPreserveUntil, StateRemoverFnReturns));
     }
     if (EnableUndefRemoverPass)
     {
@@ -192,6 +196,15 @@ void Optimizer::run() const
         {
             Instruction.setName("");
         }
+    }
+
+    // TODO: hacky
+    // Run once more after the optimization pipeline so any callee arguments
+    // exposed by later CFG transforms are resolved in the final function.
+    //
+    if (InlineFunctionCalls)
+    {
+        InlinerPass(InlineMemoryIntrinsics).run(*Function, FAM);
     }
 }
 

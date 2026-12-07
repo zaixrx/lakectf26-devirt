@@ -1,24 +1,27 @@
+#include "passes/ArgumentRecovery.hpp"
 #include <print>
 #include <memory>
-#include <remill/Arch/X86/Runtime/State.h>
 #include <unordered_map>
 
-#include <llvm/Linker/Linker.h>
-#include <llvm/ADT/Statistic.h>
 #include <llvm/IR/IRBuilder.h>
+#include <llvm/ADT/Statistic.h>
+#include <llvm/Linker/Linker.h>
 #include <llvm/IR/InstIterator.h>
+#include <llvm/IR/PatternMatch.h>
 #include <llvm/IRReader/IRReader.h>
 #include <llvm/Support/raw_ostream.h>
 #include <llvm/Support/CommandLine.h>
 #include <llvm/Transforms/Utils/Cloning.h>
 #include <llvm/Transforms/Utils/ValueMapper.h>
 #include <llvm/Transforms/IPO/AlwaysInliner.h>
+#include <llvm/Transforms/Utils/BasicBlockUtils.h>
 
 #include <nlohmann/json.hpp>
 using nlohmann::json;
 
 #include <remill/BC/Util.h>
 #include <remill/BC/Optimizer.h>
+#include <remill/Arch/X86/Runtime/State.h>
 
 #include "utils.hpp"
 #include "lifter.hpp"
@@ -30,6 +33,11 @@ typedef uint32_t vip_t;
 llvm::cl::opt<std::string> Binary(llvm::cl::Positional,
     llvm::cl::desc("<binary>"),
     llvm::cl::value_desc("Binary to lift"),
+    llvm::cl::Required);
+
+llvm::cl::opt<vip_t> VEntry("ventry",
+    llvm::cl::desc("Virtual entry point to start devirt"),
+    llvm::cl::value_desc("Virtual entry point"),
     llvm::cl::Required);
 
 llvm::cl::opt<std::string> Intrinsics("intrinsics",
@@ -44,10 +52,7 @@ public:
 
     struct State
     {
-        uint8_t doword_0[0x20];
-        uint8_t r1, r2, r3, r4, r5;
-        uint8_t memory[0x400];
-        uint8_t f1, f2, f3, f4, f5, f6, f7;
+        std::optional<uint16_t> r1, r2, r3, r4, r5;
     } State;
 
     struct Instruction
@@ -72,7 +77,8 @@ struct Handler
 class LeDevirt
 {
 public:
-    LeDevirt(std::filesystem::path &Binary) {
+    LeDevirt(std::filesystem::path &Binary, LeMetaCFG MetaCFG) : MetaCFG(MetaCFG) 
+    {
         Image  = std::make_unique<LeImage>(Binary);
         assert(Image->getArchType() == llvm::Triple::ArchType::x86_64);
         assert(Image->getObjectFormatType() == llvm::Triple::ObjectFormatType::ELF);
@@ -91,14 +97,21 @@ public:
         }
         else
         {
+            Error.print("ERROR", llvm::errs());
             LOG_ERROR("Failed to parse intrinsics file");
         }
 
         HelperVirtualStub     = HandlersModule->getFunction("__handler_stub");
+        HelperVirtualBlock_0  = HandlersModule->getFunction("__block_stub_0");
+        HelperVirtualBlock_1  = HandlersModule->getFunction("__block_stub_1");
         HelperVirtualFunction = HandlersModule->getFunction("__vm_stub");
         if (HelperVirtualFunction == nullptr)
         {
             LOG_ERROR("No __handler_stub function found");
+        }
+        if (HelperVirtualBlock_0 == nullptr || HelperVirtualBlock_1 == nullptr)
+        {
+            LOG_ERROR("No __block_stub_0 and __block_stub_1 functions found");
         }
         if (HelperVirtualStub == nullptr)
         {
@@ -106,24 +119,16 @@ public:
         }
     }
 
-    std::shared_ptr<Handler> BuildVirtualBlock(BlockTrace &Trace) {
+    std::shared_ptr<Handler> BuildVirtualBlock(const BlockTrace &Trace)
+    {
         auto Name     = std::format("VirtualBlock_{:x}", Trace.VIP);
-        auto Function = CreateStubFunction(Name);
+        auto Function = CreateFunctionFromSig(Name, HelperVirtualStub);
         auto Entry    = llvm::BasicBlock::Create(Context, "entry", Function);
-
-        llvm::IRBuilder<> IR(Context);
 
         std::unordered_map<vip_t, llvm::BasicBlock*> Blocks;
         for (vip_t i = 0; i < Trace.Instructions.size(); ++i)
         {
             auto Instruction = Trace.Instructions[i];
-
-            auto ContextPtr = GetFunctionArgument(Function, HandlerFunctionArgument::Context);
-            IR.CreateStore(IR.getInt8 (Instruction.byte_0), IR.CreateGEP(IR.getPtrTy(), ContextPtr, { 0, 0 }));
-            IR.CreateStore(IR.getInt8 (Instruction.byte_1), IR.CreateGEP(IR.getPtrTy(), ContextPtr, { 0, 1 }));
-            IR.CreateStore(IR.getInt8 (Instruction.byte_2), IR.CreateGEP(IR.getPtrTy(), ContextPtr, { 0, 2 }));
-            IR.CreateStore(IR.getInt8 (Instruction.byte_3), IR.CreateGEP(IR.getPtrTy(), ContextPtr, { 0, 3 }));
-            IR.CreateStore(IR.getInt16(Instruction.word_4), IR.CreateGEP(IR.getPtrTy(), ContextPtr, { 0, 4 }));
 
             Blocks.emplace(i, llvm::BasicBlock::Create(
                 Context,
@@ -134,20 +139,30 @@ public:
 
         for (vip_t i = 0; i < Trace.Instructions.size(); ++i)
         {
-            auto PIP   = Trace.Instructions[i].PIP;
+            auto Instruction = Trace.Instructions[i];
+
+            auto PIP   = Instruction.PIP;
             auto Block = Blocks.at(i);
-            
+
             if (!LiftedVInstruction.count(PIP))
             {
                 LiftedVInstruction[PIP] = LiftVirtualInstruction(PIP);
             }
-            const auto& Handler = LiftedVInstruction.at(PIP);
+            const auto& Function = LiftedVInstruction.at(PIP);
+
+            llvm::IRBuilder<> IR(Context);
             IR.SetInsertPoint(Block);
-            auto Call = IR.CreateCall(Handler, { Function->getArg(0), Function->getArg(1) });
+            IR.CreateCall(Function, { 
+                IR.getInt8(Instruction.byte_1),
+                IR.getInt8(Instruction.byte_2),
+                IR.getInt8(Instruction.byte_3),
+                IR.getInt8(Instruction.word_4),
+                GetFunctionArgument(Function, HandlerFunctionArgument::Memory),
+            });
 
             if (i + 1 == Blocks.size()) 
             {
-                IR.CreateRet(Call);
+                IR.CreateRetVoid();
             } 
             else 
             {
@@ -158,7 +173,7 @@ public:
         llvm::BranchInst::Create(Blocks.at(0), Entry);
 
         llvm::ValueToValueMapTy Vm;
-        auto VirtualFunction = llvm::CloneFunction(HelperVirtualFunction, Vm);
+        auto VirtualFunction = llvm::CloneFunction(HelperVirtualBlock_0, Vm);
         for (auto& Instruction : llvm::instructions(VirtualFunction))
         {
             if (auto Call = llvm::dyn_cast<llvm::CallInst>(&Instruction))
@@ -171,29 +186,12 @@ public:
         }
 
         Optimizer(VirtualFunction)
-            .run();
-
-        LiftedVBlocks[Trace.VIP] = VirtualFunction;
-
-        Optimizer(VirtualFunction)
             .stripSymbolNames(true)
             .inlineFunctionCalls(true).inlineMemoryIntrinsics(true)
-            // .enableInstCombineSpecificPass(true)
-            // .enableMemoryConcretizationPass(true, Image.get()) TODO ELF Support
             .exhaustOptimizations(true)
             .run();
 
-        /*
-        Optimizer(VirtualFunction)
-            .enableVirtualStackLifterPass(true)
-            // .enableMemoryConcretizationPass(true, Image.get()) TODO ELF Support
-            .exhaustOptimizations(true)
-            .run();
-        */
-
-        Optimizer(VirtualFunction)
-            .enableMemoryRemoverPass(true)
-            .run();
+        // VirtualFunction->print(llvm::outs());
 
         return std::make_shared<struct Handler>((struct Handler) {
             .Function = VirtualFunction,
@@ -201,26 +199,58 @@ public:
         });
     }
 
-    llvm::Function *BuildVirtualFunction(std::unique_ptr<LeMetaCFG> MetaCFG) {
+    llvm::Function *BuildVirtualFunction(vip_t VEntry)
     {
-        auto Function = createStubFunction("VM");
+        auto Function = CreateFunctionFromSig("VM", HelperVirtualBlock_1);
         auto Entry    = llvm::BasicBlock::Create(Context, "entry", Function);
 
+        llvm::IRBuilder<> IR(Context);
         std::unordered_map<vip_t, llvm::BasicBlock*> Blocks;
         for (const auto& [VIP, VBlockTrace] : MetaCFG)
         {
             LiftedVBlocks[VIP] = BuildVirtualBlock(VBlockTrace);
-            Blocks.emplace(VIP, llvm::BasicBlock::Create(Context, std::format("block_0x{:x}", VIP), Function));
+            auto Block = llvm::BasicBlock::Create(Context, std::format("block_0x{:x}", VIP), Function);
+            IR.SetInsertPoint(Block);
+
+            if (VBlockTrace.State.r1.has_value())
+            {
+                auto GEP = IR.CreateGEP(IR.getInt16Ty(), Function->getArg(0), { IR.getInt64(0xC2A0) });
+                IR.CreateStore(IR.getInt16(VBlockTrace.State.r1.value()), GEP);
+            }
+
+            if (VBlockTrace.State.r2.has_value())
+            {
+                auto GEP = IR.CreateGEP(IR.getInt16Ty(), Function->getArg(0), { IR.getInt64(0xC2A2) });
+                IR.CreateStore(IR.getInt16(VBlockTrace.State.r2.value()), GEP);
+            }
+
+            if (VBlockTrace.State.r3.has_value())
+            {
+                auto GEP = IR.CreateGEP(IR.getInt16Ty(), Function->getArg(0), { IR.getInt64(0xC2A4) });
+                IR.CreateStore(IR.getInt16(VBlockTrace.State.r3.value()), GEP);
+            }
+
+            if (VBlockTrace.State.r4.has_value())
+            {
+                auto GEP = IR.CreateGEP(IR.getInt16Ty(), Function->getArg(0), { IR.getInt64(0xC2A6) });
+                IR.CreateStore(IR.getInt16(VBlockTrace.State.r4.value()), GEP);
+            }
+
+            if (VBlockTrace.State.r5.has_value())
+            {
+                auto GEP = IR.CreateGEP(IR.getInt16Ty(), Function->getArg(0), { IR.getInt64(0xC2A8) });
+                IR.CreateStore(IR.getInt16(VBlockTrace.State.r5.value()), GEP);
+            }
+
+            Blocks.emplace(VIP, Block);
         }
 
-        llvm::IRBuilder<> IR(Context);
-        for (auto& [VIP, VBlockBlock] : Blocks)
+        for (auto& [VIP, Block] : Blocks)
         {
             IR.SetInsertPoint(Block);
-            // TODO: add state store
             const auto& Handler = LiftedVBlocks.at(VIP);
-            auto Call = IR.CreateCall(Handler->Function, { Function->getArg(0), Function->getArg(1) });
-            const auto& Successors = Handler->GetSuccessors();
+            auto Call = IR.CreateCall(Handler->Function, { Function->getArg(0) });
+            const auto& Successors = Handler->Successors;
             switch (Successors.size())
             {
             case 0:
@@ -236,38 +266,15 @@ public:
             case 2:
             {
                 LOG_ERROR("TODO: Prolly constrain VIP, I'm too lazy to do it now");
-
-                llvm::BasicBlock* Block0 = nullptr;
-                llvm::BasicBlock* Block1 = nullptr;
-
-                auto key0 = Successors[0];
-                auto key1 = Successors[1];
-                if (Blocks.contains(key0))
-                {
-                    Block0 = Blocks.at(key0);
-                }
-                if (Blocks.contains(key1))
-                {
-                    Block1 = Blocks.at(key1);
-                }
-                if (Block0 != nullptr && Block1 != nullptr)
-                {
-                    IR.CreateCondBr(IR.CreateICmpEQ(Call, IR.getInt64(key0)), Block0, Block1);
-                }
-                else
-                {
-                    fassert(Target != 0);
-                    IR.CreateBr(Block0 != nullptr ? Block0 : Block1);
-                }
                 break;
             }
             default:
-                logger::error("Invalid number of successors: {} for handler 0x{:x}", Successors.size(), Handler->Function->getName());
+                LOG_ERROR("Unhandled number of successors: {} for handler 0x{}", Successors.size(), Handler->Function->getName());
                 break;
             }
         }
 
-        llvm::BranchInst::Create(Blocks.at(EntryKey), Entry);
+        llvm::BranchInst::Create(Blocks.at(VEntry), Entry);
 
         llvm::ValueToValueMapTy Vm;
         auto VirtualFunction = llvm::CloneFunction(HelperVirtualFunction, Vm);
@@ -275,39 +282,34 @@ public:
         {
             if (auto Call = llvm::dyn_cast<llvm::CallInst>(&Instruction))
             {
-                if (Call->getCalledFunction() == HelperVirtualStub)
+                if (Call->getCalledFunction() == HelperVirtualBlock_1)
                 {
                     Call->setCalledFunction(Function);
                 }
             }
         }
-        Optimizer(VirtualFunction)
-            .run();
 
-        return VirtualFunction;
-    }
-
-    llvm::Function *Devirt(std::unique_ptr<LeMetaCFG> MetaCFG) {
-        auto VirtualFunction = BuildVirtualFunction(MetaCFG);
-
-        SaveIR(VirtualFunction->getParent(), "pre-result.ll");
-
-        LOG_INFO("Optimizing end result...");
-
+        // TODO: redudent?
         Optimizer(VirtualFunction)
             .stripSymbolNames(true)
             .inlineFunctionCalls(true).inlineMemoryIntrinsics(true)
             .exhaustOptimizations(true)
-            // .enableInstCombineSpecificPass(true)
-            .enableMemoryConcretizationPass(true, Image.get())
             .run();
 
-        Optimizer(VirtualFunction)
-            .exhaustOptimizations(true)
-            .enableVirtualStackLifterPass(true)
-            .enableMemoryConcretizationPass(true, Image.get())
-            .run();
+        // VirtualFunction->print(llvm::outs());
 
+        return VirtualFunction;
+    }
+
+    llvm::Function *Devirt(vip_t VEntry)
+    {
+        auto VirtualFunction = BuildVirtualFunction(VEntry);
+
+        SaveIR(VirtualFunction, "pre-result.ll");
+
+        LOG_INFO("Optimizing end result...");
+
+        // TODO: add appropriate memory recovery pass
         Optimizer(VirtualFunction)
             .enableMemoryRemoverPass(true)
             .run();
@@ -332,14 +334,18 @@ private:
     std::unique_ptr<llvm::Module> SemanticsModule;
 
     llvm::Function *HelperVirtualStub;
+    llvm::Function *HelperVirtualBlock_0;
+    llvm::Function *HelperVirtualBlock_1;
     llvm::Function *HelperVirtualFunction;
 
     std::unordered_map<vip_t, std::shared_ptr<Handler>> LiftedVBlocks;
     std::unordered_map<pip_t, llvm::Function*> LiftedVInstruction;
+    std::unordered_map<pip_t, llvm::Function*> LiftedGenericFunctions;
+    LeMetaCFG MetaCFG;
 
-    llvm::Function* CreateStubFunction(const std::string& Name)
+    llvm::Function* CreateFunctionFromSig(const std::string& Name, llvm::Function *Sig)
     {
-        auto function = llvm::Function::Create(HelperVirtualStub->getFunctionType(), llvm::GlobalValue::LinkageTypes::ExternalLinkage, Name, HandlersModule.get());
+        auto function = llvm::Function::Create(Sig->getFunctionType(), llvm::GlobalValue::LinkageTypes::ExternalLinkage, Name, HandlersModule.get());
         function->setAttributes(llvm::AttributeList());
         function->addFnAttr(llvm::Attribute::AlwaysInline);
         function->addParamAttr(0, llvm::Attribute::NoAlias);
@@ -347,65 +353,349 @@ private:
         return function;
     }
 
-    llvm::Function *LiftVirtualInstruction(pip_t PIP) {
-        // 1. Lift handler to LLVM function
+    llvm::Function *LiftGenericFunction(pip_t PIP, bool Returns = true)
+    {
         llvm::Function *LiftedFunction = Lifter->lift(Arch.get(), SemanticsModule.get(), Image.get(), PIP);
         remill::OptimizeModule(Arch.get(), SemanticsModule.get(), { LiftedFunction });
         remill::MoveFunctionIntoModule(LiftedFunction, HandlersModule.get());
+        LiftedFunction->addFnAttr(llvm::Attribute::AttrKind::AlwaysInline);
 
         Optimizer(LiftedFunction)
             .run();
 
         Optimizer(LiftedFunction)
-            .inlineFunctionCalls(true)
-            .exhaustOptimizations(true)
             .enableStackLifterPass(true)
-            .enableStateRemoverPass(true, StateRemoveStrategy::CreateStore)
+            .run();
+
+        auto GetArgumentCount = [&](llvm::Function &Function) -> size_t // TODO: move to utils.hpp
+        {
+            llvm::FunctionAnalysisManager FAM;
+            llvm::PassBuilder PB;
+            PB.registerFunctionAnalyses(FAM);
+            FAM.registerPass([] { return ArgumentRecoveryAnalysis(); });
+            return FAM.getResult<ArgumentRecoveryAnalysis>(Function).RecoveredArgCount;
+        };
+
+        auto Build_JT_0x7D60_LiftedFunctionWrapper = [&](llvm::Function *LiftedFunction, pip_t PIP) -> llvm::Function*
+        {
+            auto Org_State = remill::NthArgument(LiftedFunction, remill::kStatePointerArgNum);
+            auto Org_Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
+
+            auto Signature = llvm::FunctionType::get(
+                llvm::IntegerType::getInt64Ty(Context),
+                { llvm::IntegerType::getInt32Ty(Context), llvm::IntegerType::getInt32Ty(Context), Org_Memory->getType() }, false
+            );
+            auto NewFunction = llvm::Function::Create(Signature, llvm::Function::LinkageTypes::InternalLinkage, std::format("JT_0x7D60_0x{:x}", PIP), HandlersModule.get());
+
+            llvm::ValueToValueMapTy VMap;
+            llvm::Value *RetVal = nullptr;
+            VMap[Org_Memory] = NewFunction->getArg(2);
+            for (auto &Block : *LiftedFunction)
+            {
+                auto NewBlock = llvm::BasicBlock::Create(LiftedFunction->getContext(), Block.getName(), NewFunction);
+                for (auto &Instruction : Block)
+                {
+                    auto GEP   = llvm::dyn_cast<llvm::GetElementPtrInst>(&Instruction);
+                    auto Load  = llvm::dyn_cast<llvm::LoadInst>(&Instruction);
+                    auto Store = llvm::dyn_cast<llvm::StoreInst>(&Instruction);
+
+                    if (GEP && GEP->getPointerOperand() == Org_State)
+                    {
+                        continue;
+                    }
+
+                    // this function doesn't return, so retvoid
+                    if (llvm::isa<llvm::ReturnInst>(&Instruction))
+                    {
+                        if (RetVal == nullptr)
+                        {
+                            LiftedFunction->print(llvm::errs());
+                            LOG_ERROR("Jump table entry 0x7D60_0x{:x} must have return value", PIP);
+                        }
+
+                        VMap[&Instruction] = llvm::ReturnInst::Create(Context, RetVal, NewBlock);
+                        continue;
+                    }
+
+                    // replace all uses of rdi or rsi with %0 and %1 (fn params)
+                    if (Load)
+                    {
+                        const auto Register = GetRegisterByGetElementPtr(Load->getPointerOperand());
+
+                        if (Register == X86RegisterNumber::RDI)
+                        {
+                            Load->replaceAllUsesWith(NewFunction->getArg(0));
+                        }
+
+                        if (Register == X86RegisterNumber::RSI)
+                        {
+                            Load->replaceAllUsesWith(NewFunction->getArg(1));
+                        }
+                        continue;
+                    }
+
+                    if (Store && GetRegisterByGetElementPtr(Store->getPointerOperand()) == X86RegisterNumber::RAX)
+                    {
+                        RetVal = Store->getOperand(0);
+                        continue;
+                    }
+
+                    auto Copy = Instruction.clone();
+                    Copy->insertInto(NewBlock, NewBlock->end());
+                    VMap[&Instruction] = Copy;
+                }
+                VMap[&Block] = NewBlock;
+            }
+
+            for (auto& Instruction : llvm::instructions(*LiftedFunction))
+            {
+                if (!VMap.count(&Instruction))
+                    continue;
+
+                auto NewInstruction = llvm::dyn_cast<llvm::Instruction>(VMap[&Instruction]);
+
+                for (auto& Operand : NewInstruction->operands())
+                {
+                    if (VMap.count(Operand.get()))
+                    {
+                        Operand.set(VMap[Operand.get()]);
+                    }
+                }
+            }
+
+            NewFunction->print(llvm::errs());
+            Optimizer(NewFunction).run();
+
+            return NewFunction;
+        };
+
+        llvm::StoreInst *LastStore = nullptr;
+        for (auto &Instruction : llvm::instructions(LiftedFunction))
+        {
+            if (auto Store = dyn_cast<llvm::StoreInst>(&Instruction))
+            {
+                LastStore = Store;
+                continue;
+            }
+
+            if (auto Call = dyn_cast<llvm::CallInst>(&Instruction))
+            {
+                if (Call->getCalledFunction()->getName() == "__remill_function_call")
+                {
+                    assert(LastStore->getPointerOperand()->getName() == "PC");
+
+                    auto Memory = llvm::dyn_cast<llvm::CallInst>(LastStore->getOperand(0));
+                    if (!Memory || !Memory->getCalledFunction()->getName().starts_with("__remill_read"))
+                    {
+                        LOG_ERROR("Failed to find jump table memory read");
+                    }
+
+                    auto Target = Memory->getOperand(1);
+                    llvm::ConstantInt *TableAddr = nullptr;
+                    llvm::Value *Index = nullptr;
+                    auto Pattern = llvm::PatternMatch::m_c_Add(
+                        llvm::PatternMatch::m_ConstantInt(TableAddr),
+                        llvm::PatternMatch::m_Value(Index)
+                    );
+                    if (!llvm::PatternMatch::match(Target, Pattern))
+                    {
+                        Target->print(llvm::errs());
+                        LOG_ERROR("\nFailed to pattern match jump table base");
+                    }
+
+                    auto Addr = TableAddr->getZExtValue();
+                    std::vector<pip_t> Casses{};
+                    for (;;)
+                    {
+                        auto Ptr = Image->getPointer(Addr);
+                        if (!Ptr.has_value() || !Image->isExecutable(Ptr.value())) break;
+                        Casses.push_back(Ptr.value());
+                        LOG_INFO("To Merge: {:x}", Ptr.value());
+                        Addr += 8;
+                    }
+
+                    llvm::IRBuilder<> IR(Context);
+
+                    auto SwitchMerge   = llvm::BasicBlock::Create(Context, "", LiftedFunction);
+                    auto SwitchDefault = llvm::BasicBlock::Create(Context, "", LiftedFunction);
+                    auto DefaultValue  = llvm::PoisonValue::get(IR.getInt64Ty());
+
+                    auto OriginalBB = Call->getParent();
+                    auto ReturnBB = llvm::BasicBlock::Create(Context, "", LiftedFunction, OriginalBB->getNextNode());
+                    ReturnBB->splice(ReturnBB->begin(), OriginalBB, std::next(Call->getIterator()), OriginalBB->end());
+                    for (auto *Succ : successors(ReturnBB)) {
+                        Succ->replacePhiUsesWith(OriginalBB, ReturnBB);
+                    }
+
+                    IR.SetInsertPoint(SwitchDefault);
+                    IR.CreateUnreachable();
+                    IR.SetInsertPoint(Call);
+                    auto Switch = IR.CreateSwitch(Memory, SwitchDefault, Casses.size());
+                    IR.SetInsertPoint(SwitchMerge);
+                    auto PHI = IR.CreatePHI(IR.getInt64Ty(), Casses.size() + 1);
+                    PHI->addIncoming(DefaultValue, SwitchDefault);
+                    IR.CreateBr(ReturnBB);
+                    Call->replaceAllUsesWith(PHI);
+                    Call->eraseFromParent();
+
+                    auto CallGenericFunction = [&](llvm::IRBuilder<> &IR, llvm::BasicBlock *BB, pip_t Addr) -> llvm::CallInst*
+                    {
+                        if (!LiftedGenericFunctions.count(Addr))
+                        {
+                            LiftedGenericFunctions[Addr] = LiftGenericFunction(Addr);
+                        }
+                        auto RDI = LoadRegister(X86RegisterNumber::RDI, BB);
+                        auto RSI = LoadRegister(X86RegisterNumber::RSI, BB);
+                        auto Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
+                        auto Call = IR.CreateCall(LiftedGenericFunctions[Addr], { RDI, RSI, Memory }); // TODO: make this handler neutral
+                        Call->addFnAttr(llvm::Attribute::AlwaysInline);
+                        return Call;
+                    };
+
+                    for (auto Case : Casses)
+                    {
+                        LOG_INFO("Merging: {:x}", Case);
+                        auto CaseBB = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchMerge);
+
+                        IR.SetInsertPoint(CaseBB);
+                        CallGenericFunction(IR, CaseBB, Case);
+                        IR.CreateBr(SwitchMerge);
+
+                        Switch->addCase(IR.getInt64(Case), CaseBB);
+                        PHI->addIncoming(IR.getInt64(Case), CaseBB);
+                    }
+
+                    Optimizer(LiftedFunction)
+                        .inlineFunctionCalls(true)
+                        .exhaustOptimizations(true)
+                        .run();
+
+                    LiftedFunction->print(llvm::outs());
+
+                    std::exit(0);
+                }
+            }
+        }
+
+        auto Args = GetArgumentCount(*LiftedFunction);
+
+        Optimizer(LiftedFunction)
+            .exhaustOptimizations(true)
+            .enableStateRemoverPass(true, StateRemoveStrategy::CreateStore, Args, Returns)
             .run();
 
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableUndefRemoverPass(true)
             .run();
-
+        
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
-            .enableStateRemoverPass(true, StateRemoveStrategy::RemoveStore)
+            .enableStateRemoverPass(true, StateRemoveStrategy::RemoveStore, Args, Returns)
             .run();
+
+        if (0x18E0 <= PIP && PIP < 0x1960) // TODO: meeeh
+        {
+            LiftedFunction = Build_JT_0x7D60_LiftedFunctionWrapper(LiftedFunction, PIP);
+        }
+        LiftedFunction->print(llvm::outs());
+
+        return LiftedFunction;
+    }
+
+    llvm::Function *LiftVirtualInstruction(pip_t PIP)
+    {
+        // 1. Lift handler to LLVM function
+        //
+        auto LiftedFunction = LiftGenericFunction(PIP, false);
 
         auto Org_State = remill::NthArgument(LiftedFunction, remill::kStatePointerArgNum);
         auto Org_Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
 
         // 2. Rebuild function
-        auto HandlerFunction = CreateStubFunction(std::format("Handler_0x{:x}", PIP));
+        // We are rebuilding to comply to a more optimized signature
+        //
+        auto HandlerFunction = CreateFunctionFromSig(std::format("Handler_0x{:x}", PIP), HelperVirtualStub);
+        
+        llvm::ConstantInt* Constant = nullptr;
+        auto Pattern = llvm::PatternMatch::m_c_Add(
+            llvm::PatternMatch::m_ConstantInt(Constant),
+            llvm::PatternMatch::m_Load(
+                llvm::PatternMatch::m_GEP(
+                    llvm::PatternMatch::m_Specific(Org_State),
+                    llvm::PatternMatch::m_SpecificInt(X86RegisterNumber::RDI)
+                )
+            )
+        );
 
         llvm::ValueToValueMapTy VMap;
-
         VMap[Org_Memory] = GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Memory);
-        // We are rebuilding to omit bullshit
         for (auto &Block : *LiftedFunction)
         {
             auto NewBlock = llvm::BasicBlock::Create(LiftedFunction->getContext(), Block.getName(), HandlerFunction);
             for (auto &Instruction : Block)
             {
                 auto GEP  = llvm::dyn_cast<llvm::GetElementPtrInst>(&Instruction);
-                auto Load = llvm::dyn_cast<llvm::LoadInst>(&Instruction);
+                auto Call = llvm::dyn_cast<llvm::CallInst>(&Instruction);
 
                 if (GEP && GEP->getPointerOperand() == Org_State)
                 {
                     continue;
                 }
 
-                if (Load && GetRegisterByGetElementPtr(Load->getPointerOperand()) == X86RegisterNumber::RDI)
+                // this function doesn't return, so retvoid
+                if (llvm::isa<llvm::ReturnInst>(&Instruction) && HandlerFunction->getReturnType()->isVoidTy())
                 {
-                    Load->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Context));
+                    auto Copy = llvm::ReturnInst::Create(Context);
+                    Copy->insertInto(NewBlock, NewBlock->end());
+                    VMap[&Instruction] = Copy;
                     continue;
+                }
+
+                // replace instructions like movzx   eax, byte ptr [rdi+3] by %a2 directly (from the function's signature)
+                if (Call)
+                {
+                    auto Called = Call->getCalledFunction();
+                    if (Called->getName().starts_with("__remill_read") || Called->getName().starts_with("__remill_write"))
+                    {
+                        auto Target = Call->getOperand(1);
+                        Constant = nullptr;
+                        if (llvm::PatternMatch::match(Target, Pattern))
+                        {
+                            auto index = Constant->getZExtValue();
+                            switch (index)
+                            {
+                            case 1: {
+                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg1));
+                            } break;
+
+                            case 2: {
+                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg2));
+                            } break;
+
+                            case 3: {
+                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg3));
+                            } break;
+
+                            case 4: {
+                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg4));
+                            } break;
+
+                            default: {
+                                LOG_ERROR("rigl rigl a za3im (we are evidently out of indices), {}", index);
+                            } break;
+                            }
+
+                            continue;
+                        }
+                    }
                 }
 
                 auto Copy = Instruction.clone();
                 Copy->insertInto(NewBlock, NewBlock->end());
                 VMap[&Instruction] = Copy;
             }
+            VMap[&Block] = NewBlock;
         }
 
         for (auto& Instruction : llvm::instructions(*LiftedFunction))
@@ -424,52 +714,33 @@ private:
             }
         }
 
-        HandlerFunction->print(llvm::outs()); 
+        Optimizer(HandlerFunction).run();
+        HandlerFunction->print(llvm::outs());
 
         return HandlerFunction;
     }
 };
 
-template <size_t N>
-void HexStringToBytes(const std::string& Hex, uint8_t (&Out)[N])
-{
-    std::memset(Out, 0, N);
-    assert(Hex.size() % 2 == 0);
-    size_t ByteCount = std::min(Hex.size() / 2, N);
-    for (size_t i = 0; i < ByteCount; ++i)
-    {
-        Out[i] = static_cast<uint8_t>(std::stoul(Hex.substr(i * 2, 2), nullptr, 16));
-    }
-}
-
-inline void from_json(const json& j, struct BlockTrace::Instruction& I)
+void from_json(const json& j, struct BlockTrace::Instruction& I)
 {
     j.at("byte_0").get_to(I.byte_0);
     j.at("byte_1").get_to(I.byte_1);
     j.at("byte_2").get_to(I.byte_2);
     j.at("byte_3").get_to(I.byte_3);
     j.at("word_4").get_to(I.word_4);
+    j.at("PIP").get_to(I.PIP);
 }
 
-inline void from_json(const json& j, struct BlockTrace::State& S)
+void from_json(const json& j, struct BlockTrace::State& S)
 {
-    HexStringToBytes(j.at("doword_0").get<std::string>(), S.doword_0);
     j.at("r1").get_to(S.r1);
     j.at("r2").get_to(S.r2);
     j.at("r3").get_to(S.r3);
     j.at("r4").get_to(S.r4);
     j.at("r5").get_to(S.r5);
-    HexStringToBytes(j.at("memory").get<std::string>(), S.memory);
-    j.at("f1").get_to(S.f1);
-    j.at("f2").get_to(S.f2);
-    j.at("f3").get_to(S.f3);
-    j.at("f4").get_to(S.f4);
-    j.at("f5").get_to(S.f5);
-    j.at("f6").get_to(S.f6);
-    j.at("f7").get_to(S.f7);
 }
 
-std::unique_ptr<LeMetaCFG> ParseMetaCFG(std::string& Path)
+LeMetaCFG ParseMetaCFG(std::string& Path)
 {
     std::ifstream File(Path);
     if (!File.is_open()) {
@@ -481,8 +752,8 @@ std::unique_ptr<LeMetaCFG> ParseMetaCFG(std::string& Path)
         LOG_ERROR("Failed to parse CFG File");
     }
 
-    auto CFG = std::make_unique<LeMetaCFG>();
-    CFG->reserve(Root.size());
+    LeMetaCFG CFG{};
+    CFG.reserve(Root.size());
 
     for (auto& [Key, Value] : Root.items())
     {
@@ -490,12 +761,11 @@ std::unique_ptr<LeMetaCFG> ParseMetaCFG(std::string& Path)
 
         BlockTrace Trace{};
         Value.at("VIP").get_to(Trace.VIP);
-        Value.at("PIP").get_to(Trace.PIP);
         Value.at("State").get_to(Trace.State);
         Value.at("Instructions").get_to(Trace.Instructions);
         Value.at("Successors").get_to(Trace.Successors);
 
-        CFG->emplace(VIP, std::move(Trace));
+        CFG.emplace(VIP, std::move(Trace));
     }
 
     return CFG;
@@ -503,17 +773,19 @@ std::unique_ptr<LeMetaCFG> ParseMetaCFG(std::string& Path)
 
 int main(int argc, char **argv) 
 {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
+    std::setvbuf(stderr, nullptr, _IONBF, 0);
+
     if (!llvm::cl::ParseCommandLineOptions(argc, argv)) return 1;
 
     std::println("Soyez les Bienvenus");
 
-    auto CFGPath = std::string("trace.json");
-    auto CFG = ParseMetaCFG(CFGPath);
-
+    auto CFG = std::string("trace.json");
     auto BinaryPath = std::filesystem::path(Binary.getValue());
-    auto Devirt = LeDevirt(BinaryPath, CFG);
-    auto Function = Devirt.Devirt(CFG);
-    Function->print(llvm::outs());
+    auto Devirt = LeDevirt(BinaryPath, ParseMetaCFG(CFG));
+    auto Function = Devirt.Devirt(VEntry.getValue());
+    SaveIR(Function->getParent(), "result.ll");
+    // Function->viewCFG("result.cfg");
 
     return 0;
 }

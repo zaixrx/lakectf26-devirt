@@ -19,10 +19,11 @@ public:
     Optimizer&& exhaustOptimizations(bool on);
     Optimizer&& inlineFunctionCalls(bool on);
     Optimizer&& inlineMemoryIntrinsics(bool on);
+    Optimizer&& enableArgumentRecoveryPass(bool on);
     Optimizer&& enableMemoryDependencyPass(bool on);
     Optimizer&& stripSymbolNames(bool on);
     Optimizer&& enableStackLifterPass(bool on);
-    Optimizer&& enableStateRemoverPass(bool on, StateRemoveStrategy Strategy);
+    Optimizer&& enableStateRemoverPass(bool on, StateRemoveStrategy Strategy, size_t StateRemoverArgsPreserveUntil, bool StateRemoverFnReturns);
     Optimizer&& enableUndefRemoverPass(bool on);
     Optimizer&& enableMemoryConcretizationPass(bool on, LeImage* Image);
     Optimizer&& enableVirtualStackLifterPass(bool on);
@@ -34,6 +35,7 @@ public:
 private:
     llvm::Function* Function;
     LeImage* Image{};
+    bool EnableArgumentRecoveryPass{};
     bool StripSymbolNames{};
     bool ExhaustOptimizations{};
     bool InlineFunctionCalls{};
@@ -41,6 +43,8 @@ private:
     bool EnableMemoryDependencyPass{};
     bool EnableStackLifterPass{};
     StateRemoveStrategy Strategy;
+    size_t StateRemoverArgsPreserveUntil;
+    bool StateRemoverFnReturns{};
     bool EnableStateRemoverPass{};
     bool EnableUndefRemoverPass{};
     bool EnableMemoryConcretizationPass{};

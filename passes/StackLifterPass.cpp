@@ -12,7 +12,7 @@
 #include <remill/BC/Util.h>
 #include <remill/Arch/X86/Runtime/State.h>
 
-static llvm::cl::opt<bool> StackLifterLoggingEnabled("log-stack", llvm::cl::init(false));
+bool StackLifterLoggingEnabled = true;
 
 struct StackAccessInformation
 {
@@ -48,6 +48,7 @@ llvm::PreservedAnalyses StackLifterPass::run(llvm::Function& Function, llvm::Fun
         auto SCEV = SE.getSCEV(Operand);
         // (16 + %0).
         //
+
         if (auto AddExpr = llvm::dyn_cast<llvm::SCEVAddExpr>(SCEV))
         {
             if (AddExpr->getNumOperands() == 2)
@@ -92,7 +93,7 @@ llvm::PreservedAnalyses StackLifterPass::run(llvm::Function& Function, llvm::Fun
     {
         if (StackLifterLoggingEnabled)
         {
-            LOG_INFO("Found stack slot {}", static_cast<int64_t>(Offset));
+            LOG_INFO("Found stack slot {}, Reads {}, Write {}", static_cast<int64_t>(Offset), Information.ReadCalls.size(), Information.WriteCalls.size());
         }
         // Create alloca instruction for each stack slot.
         //

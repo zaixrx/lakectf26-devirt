@@ -1,5 +1,5 @@
 #include "StateRemoverPass.hpp"
-#include "../utils.hpp"
+#include "utils.hpp"
 
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IR/PatternMatch.h>
@@ -8,8 +8,8 @@
 #include <remill/BC/Util.h>
 #include <remill/Arch/X86/Runtime/State.h>
 
-StateRemoverPass::StateRemoverPass(StateRemoveStrategy Strategy)
-    : Strategy(Strategy)
+StateRemoverPass::StateRemoverPass(StateRemoveStrategy Strategy, size_t ArgsPreserveUntil, bool Returns)
+    : Strategy(Strategy), ArgsPreserveUntil(ArgsPreserveUntil), Returns(Returns)
 {
 }
 
@@ -22,35 +22,87 @@ llvm::PreservedAnalyses StateRemoverPass::run(llvm::Function& Function, llvm::Fu
     {
         for (auto& Block : Function)
         {
-            if (auto Ret = llvm::dyn_cast<llvm::ReturnInst>(Block.getTerminator()))
-            {
-                llvm::IRBuilder<> IR(Ret);
-                IR.CreateStore(IR.CreateLoad(IR.getInt8Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::CF) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt8Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::PF) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt8Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::AF) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt8Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::ZF) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt8Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::SF) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt8Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::DF) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt8Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::OF) }));
+            llvm::Instruction *Terminating = nullptr;
+            auto Terminator = Block.getTerminator();
 
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RAX) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RBX) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RCX) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RDX) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RSI) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RDI) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RSP) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RBP) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R8)  }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R9)  }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R10) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R11) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R12) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R13) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R14) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::R15) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RIP) }));
-                IR.CreateStore(IR.CreateLoad(IR.getInt64Ty(), Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(X86RegisterNumber::RFLAGS) }));
+            if (auto Unreachable = llvm::dyn_cast<llvm::UnreachableInst>(Terminator))
+            {
+                if (auto Prev = llvm::dyn_cast<llvm::CallInst>(Terminator->getPrevNode()))
+                {
+                    if (Prev->getCalledFunction()->hasFnAttribute(llvm::Attribute::NoReturn))
+                    {
+                        Terminating = Unreachable;
+                    }
+                }
+            }
+
+            if (auto Ret = llvm::dyn_cast<llvm::ReturnInst>(Terminator); Ret)
+            {
+                Terminating = Ret;
+            }
+
+            if (Terminating == nullptr)
+            {
+                continue;
+            }
+
+            llvm::IRBuilder<> IR(Terminating);
+            auto ClearRegister = [&](X86RegisterNumber Register, llvm::Type* Type)
+            {
+                IR.CreateStore(IR.CreateLoad(Type, Undef), IR.CreateInBoundsGEP(IR.getInt8Ty(), StateArgument, { IR.getInt64(Register) }));
+            };
+
+            ClearRegister(X86RegisterNumber::CF, IR.getInt8Ty());
+            ClearRegister(X86RegisterNumber::PF, IR.getInt8Ty());
+            ClearRegister(X86RegisterNumber::AF, IR.getInt8Ty());
+            ClearRegister(X86RegisterNumber::ZF, IR.getInt8Ty());
+            ClearRegister(X86RegisterNumber::SF, IR.getInt8Ty());
+            ClearRegister(X86RegisterNumber::DF, IR.getInt8Ty());
+            ClearRegister(X86RegisterNumber::OF, IR.getInt8Ty());
+            ClearRegister(X86RegisterNumber::RIP, IR.getInt64Ty());
+            ClearRegister(X86RegisterNumber::RFLAGS, IR.getInt64Ty());
+
+            std::vector<X86RegisterNumber> Included = {
+                X86RegisterNumber::RAX,
+                X86RegisterNumber::RBX,
+                X86RegisterNumber::RCX,
+                X86RegisterNumber::RDX,
+                X86RegisterNumber::RSI,
+                X86RegisterNumber::RDI,
+                X86RegisterNumber::RSP,
+                X86RegisterNumber::RBP,
+                X86RegisterNumber::R8 ,
+                X86RegisterNumber::R9 ,
+                X86RegisterNumber::R10,
+                X86RegisterNumber::R11,
+                X86RegisterNumber::R12,
+                X86RegisterNumber::R13,
+                X86RegisterNumber::R14,
+                X86RegisterNumber::R15,
+            };
+
+            for (auto &Register : Included)
+            {
+                bool DOIT = true;
+
+                if (Register == X86RegisterNumber::RAX && Returns)
+                {
+                    DOIT = false;
+                }
+
+                for (size_t i = 0; i < ArgsPreserveUntil && !DOIT; ++i)
+                {
+                    if (Register == SYSV_Args[i])
+                    {
+                        DOIT = false;
+                        break;
+                    }
+                }
+
+                if (DOIT)
+                {
+                    ClearRegister(Register, IR.getInt64Ty());
+                }
             }
         }
     }
@@ -58,9 +110,23 @@ llvm::PreservedAnalyses StateRemoverPass::run(llvm::Function& Function, llvm::Fu
     {
         llvm::SmallVector<llvm::StoreInst*> ToRemove;
 
-        auto IsOperandRegister = [](llvm::Value* Operand)
+        auto IsOperandRegister = [&](llvm::Value* Operand)
         {
             auto Register = GetRegisterByGetElementPtr(Operand);
+
+            if (Register == X86RegisterNumber::RAX && Returns)
+            {
+                return false;
+            }
+
+            for (size_t i = 0; i < ArgsPreserveUntil; ++i)
+            {
+                if (Register == SYSV_Args[i])
+                {
+                    return false;
+                }
+            }
+
             return Register != X86RegisterNumber::INVALID;
         };
 

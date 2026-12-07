@@ -142,6 +142,8 @@ add_executable(main
     passes/StateRemoverPass.hpp
     passes/UndefRemoverPass.hpp
     passes/VirtualStackLifterPass.hpp
+    passes/ArgumentRecovery.cpp
+    passes/ArgumentRecovery.hpp
 )
 target_link_libraries(main PRIVATE lifter_build_options)
 target_precompile_headers(main PRIVATE lifter.hpp optimizer.hpp utils.hpp)

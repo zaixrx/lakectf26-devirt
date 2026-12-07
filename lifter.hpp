@@ -32,12 +32,14 @@ public:
 
     llvm::Triple::ArchType getArchType() const;
     llvm::Triple::ObjectFormatType getObjectFormatType() const;
+    bool isExecutable(uint64_t Addr);
 
     struct Section
     {
+        bool            Executable;
+        uint64_t        Address;
         llvm::StringRef Name;
         llvm::StringRef Contents;
-        uint64_t        Address;
     };
     std::optional<Section> getSection(uint64_t Address) const;
 
@@ -79,6 +81,7 @@ private:
 
     using edge_t = std::pair<uint64_t, uint64_t>;
 
+    uint64_t CurrentAddress;
     llvm::Function* CurrentFunction;
     llvm::BasicBlock* CurrentBlock;
     remill::Instruction CurrentInstruction;
@@ -90,6 +93,7 @@ private:
 
     /// Currnet control-flow edges between instructions.
     ///
+    // std::set<llvm::BasicBlock*> LiftedInstructions; TODO: map doesn't make sense here?
     std::map<edge_t, llvm::BasicBlock*> Edges;
 };
 

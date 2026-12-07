@@ -2,11 +2,14 @@
 #include "lifter.hpp"
 
 #include <cstdio>
+#include <llvm/IR/Instruction.h>
 #include <llvm/IR/Instructions.h>
 #include <llvm/Linker/Linker.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IRReader/IRReader.h>
 #include <llvm/Transforms/Utils/Cloning.h>
+#include <remill/BC/ABI.h>
+#include <remill/BC/Util.h>
 
 #include <llvm/ADT/Statistic.h>
 
@@ -32,6 +35,7 @@ LeImage::LeImage(const std::filesystem::path& Binary)
 
     for (const auto& Section : ObjectFile->sections())
     {
+
         auto SectionName           = Section.getName();
         auto SectionVirtualAddress = Section.getAddress();
         auto SectionSize           = Section.getSize();
@@ -61,9 +65,10 @@ LeImage::LeImage(const std::filesystem::path& Binary)
         assert(SectionSize == SectionContents->size());
 
         Sections.emplace_back(LeImage::Section{
-            .Name     = SectionName.get(),
-            .Contents = SectionContents.get(),
-            .Address  = SectionVirtualAddress
+            .Name       = SectionName.get(),
+            .Contents   = SectionContents.get(),
+            .Address    = SectionVirtualAddress,
+            .Executable = Section.isText(),
         });
 
         LOG_INFO("{:<10} 0x{:08x} 0x{:06x}", SectionName->str(), SectionVirtualAddress, SectionSize);
@@ -107,7 +112,7 @@ std::optional<uint64_t> LeImage::getPointer(uint64_t Address) const
     auto Section = getSection(Address);
     if (!Section.has_value())
     {
-        LOG_WARN("Failed to getBytes @ address {}", Address);
+        LOG_WARN("Failed to getPointer @ address {}", Address);
         return {};
     }
 
@@ -136,6 +141,12 @@ std::optional<LeImage::Section> LeImage::getSection(uint64_t Address) const
     }
     LOG_WARN("Failed to getSection @ address {}", Address);
     return {};
+}
+
+
+bool LeImage::isExecutable(uint64_t Addr) {
+    auto Section = getSection(Addr);
+    return Section.has_value() && Section->Executable;
 }
 
 llvm::Triple::ArchType LeImage::getArchType() const
@@ -183,11 +194,16 @@ llvm::Function* LeLifter::lift(const remill::Arch* Arch, llvm::Module* Semantics
 
         CurrentBlock = Edges[{InstructionAddress, FromAddress}];
         if (!CurrentBlock->empty())
+        {
+            LOG_ERROR("Populated by external entity");
             continue;
+        }
 
+        CurrentAddress = InstructionAddress;
         CurrentInstruction.Reset();
         if (auto Raw = Image->getBytes(InstructionAddress, 15); Raw.has_value())
         {
+            /*
             auto Bytes = Raw.value();
             for (size_t i = 0; i < Bytes.size(); ++i) {
                 std::print(stdout, "{:02X} ", Bytes[i]);
@@ -195,6 +211,7 @@ llvm::Function* LeLifter::lift(const remill::Arch* Arch, llvm::Module* Semantics
                     std::print(stdout, "\n");
                 }
             }
+            */
 
             if (!Arch->DecodeInstruction(InstructionAddress, Raw.value(), CurrentInstruction, Arch->CreateInitialContext()))
             {
@@ -210,7 +227,11 @@ llvm::Function* LeLifter::lift(const remill::Arch* Arch, llvm::Module* Semantics
 
         // 1. Lift current instruction
         // NOTE: We don't lift call or return, as they're just control flow primitives
-        if (!CurrentInstruction.IsFunctionCall() && !CurrentInstruction.IsFunctionReturn()) {
+        // maybe not lol
+        // if (true)
+        // if (!CurrentInstruction.IsFunctionCall() && !CurrentInstruction.IsFunctionReturn())
+        if (!CurrentInstruction.IsFunctionReturn())
+        {
             if (CurrentInstruction.GetLifter()->LiftIntoBlock(CurrentInstruction, CurrentBlock) != remill::kLiftedInstruction)
             {
                 LOG_WARN("Failed to lift instruction at 0x{:x}", InstructionAddress);
@@ -244,6 +265,7 @@ llvm::BasicBlock* LeLifter::getOrCreateBlock(uint64_t To, uint64_t From)
     auto& Block = Edges[{ To, From }];
     if (Block)
     {
+        LOG_ERROR("Populated by external entity");
         return Block;
     }
     Block = llvm::BasicBlock::Create(*CurrentContext, std::format("inst_0x{:x}", To), CurrentFunction);
@@ -291,32 +313,40 @@ void LeLifter::operator()(const remill::Instruction::DirectJump&)
     llvm::BranchInst::Create(getOrCreateTakenBlock(), CurrentBlock);
 }
 
-void LeLifter::operator()(const remill::Instruction::IndirectJump&)
+void LeLifter::operator()(const remill::Instruction::IndirectJump &)
 {
-    remill::AddTerminatingTailCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->jump, *CurrentArch->GetInstrinsicTable());
+    LOG_ERROR("Unexecpted IndirectJump @ 0x{:x} -> {:x}", CurrentAddress, CurrentInstruction.branch_taken_pc);
 }
 
 void LeLifter::operator()(const remill::Instruction::IndirectFunctionCall&)
 {
-    remill::AddTerminatingTailCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->function_return, *CurrentArch->GetInstrinsicTable());
+    const auto fall_through_block = llvm::BasicBlock::Create(*CurrentContext, "", CurrentFunction);
+    const auto ret_pc_ref = remill::LoadReturnProgramCounterRef(fall_through_block);
+    const auto next_pc_ref = remill::LoadNextProgramCounterRef(fall_through_block);
+    llvm::IRBuilder<> ir(fall_through_block);
+    ir.CreateStore(ir.CreateLoad(ir.getInt64Ty(), ret_pc_ref), next_pc_ref);
+    ir.CreateBr(getOrCreateNotTakenBlock());
+    AddCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->function_call, *CurrentArch->GetInstrinsicTable());
+    llvm::BranchInst::Create(fall_through_block, CurrentBlock);
+    CurrentBlock = fall_through_block;
 }
 
 void LeLifter::operator()(const remill::Instruction::DirectFunctionCall&)
 {
     auto TargetAddress = CurrentInstruction.branch_taken_pc;
 
-    if (TargetAddress == 0x1C00 || TargetAddress == 0x1090) { // exit
+    if (TargetAddress == 0x1C00 || TargetAddress == 0x1090) // exit
+    {
         llvm::IRBuilder<> IR(CurrentBlock);
-        auto ExternalFunction = CurrentModule->getFunction("exit");
-        if (!ExternalFunction) { 
-            auto FunctionType = llvm::FunctionType::get(IR.getVoidTy(), {IR.getInt32Ty()}, false);
-            ExternalFunction = llvm::Function::Create(FunctionType, llvm::GlobalValue::ExternalLinkage, "exit", CurrentModule);
-            ExternalFunction->addFnAttr(llvm::Attribute::NoReturn);
-            ExternalFunction->setMemoryEffects(llvm::MemoryEffects::none());
+        auto Exit = CurrentModule->getFunction("exit");
+        if (!Exit)
+        { 
+            auto ExitType = llvm::FunctionType::get(IR.getVoidTy(), {IR.getInt32Ty()}, false);
+            Exit = llvm::Function::Create(ExitType, llvm::GlobalValue::ExternalLinkage, "exit", CurrentModule);
+            Exit->addFnAttr(llvm::Attribute::NoReturn);
         }
-        auto Call = IR.CreateCall(ExternalFunction, {IR.getInt32(1)});
-        Call->setDoesNotReturn();
-        IR.CreateUnreachable();
+        IR.CreateCall(Exit, {IR.getInt32(1)});
+        IR.CreateRetVoid();
         return;
     }
 
