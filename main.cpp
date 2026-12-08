@@ -524,30 +524,6 @@ private:
                         Addr += 8;
                     }
 
-                    llvm::IRBuilder<> IR(Context);
-
-                    auto SwitchMerge   = llvm::BasicBlock::Create(Context, "", LiftedFunction);
-                    auto SwitchDefault = llvm::BasicBlock::Create(Context, "", LiftedFunction);
-                    auto DefaultValue  = llvm::PoisonValue::get(IR.getInt64Ty());
-
-                    auto OriginalBB = Call->getParent();
-                    auto ReturnBB = llvm::BasicBlock::Create(Context, "", LiftedFunction, OriginalBB->getNextNode());
-                    ReturnBB->splice(ReturnBB->begin(), OriginalBB, std::next(Call->getIterator()), OriginalBB->end());
-                    for (auto *Succ : successors(ReturnBB)) {
-                        Succ->replacePhiUsesWith(OriginalBB, ReturnBB);
-                    }
-
-                    IR.SetInsertPoint(SwitchDefault);
-                    IR.CreateUnreachable();
-                    IR.SetInsertPoint(Call);
-                    auto Switch = IR.CreateSwitch(Memory, SwitchDefault, Casses.size());
-                    IR.SetInsertPoint(SwitchMerge);
-                    auto PHI = IR.CreatePHI(IR.getInt64Ty(), Casses.size() + 1);
-                    PHI->addIncoming(DefaultValue, SwitchDefault);
-                    IR.CreateBr(ReturnBB);
-                    Call->replaceAllUsesWith(PHI);
-                    Call->eraseFromParent();
-
                     auto CallGenericFunction = [&](llvm::IRBuilder<> &IR, llvm::BasicBlock *BB, pip_t Addr) -> llvm::CallInst*
                     {
                         if (!LiftedGenericFunctions.count(Addr))
@@ -562,10 +538,38 @@ private:
                         return Call;
                     };
 
+                    llvm::IRBuilder<> IR(Context);
+
+                    auto UpperHalf = Call->getParent();
+                    auto LowerHalf = llvm::BasicBlock::Create(Context, "", LiftedFunction, UpperHalf->getNextNode());
+                    LowerHalf->splice(LowerHalf->begin(), UpperHalf, std::next(Call->getIterator()), UpperHalf->end());
+                    for (auto *Succ : successors(LowerHalf)) {
+                        Succ->replacePhiUsesWith(UpperHalf, LowerHalf);
+                    }
+
+                    // generate unreacheable @ SwitchDefault
+                    auto SwitchDefault = llvm::BasicBlock::Create(Context, "", LiftedFunction, LowerHalf);
+                    IR.SetInsertPoint(SwitchDefault);
+                    IR.CreateUnreachable();
+                    auto SwitchMerge = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchDefault->getNextNode());
+
+                    // replace call to `__remill_function_call` with a swtich statement
+                    IR.SetInsertPoint(Call);
+                    auto Switch = IR.CreateSwitch(Memory, SwitchDefault, Casses.size());
+
+                    // generate switch merge point
+                    IR.SetInsertPoint(SwitchMerge);
+                    auto PHI = IR.CreatePHI(IR.getInt64Ty(), Casses.size() + 1);
+                    PHI->addIncoming(llvm::PoisonValue::get(IR.getInt64Ty()), SwitchDefault);
+
+                    IR.CreateBr(LowerHalf);
+                    Call->replaceAllUsesWith(PHI);
+                    Call->eraseFromParent();
+
                     for (auto Case : Casses)
                     {
                         LOG_INFO("Merging: {:x}", Case);
-                        auto CaseBB = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchMerge);
+                        auto CaseBB = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchDefault);
 
                         IR.SetInsertPoint(CaseBB);
                         CallGenericFunction(IR, CaseBB, Case);
@@ -575,12 +579,14 @@ private:
                         PHI->addIncoming(IR.getInt64(Case), CaseBB);
                     }
 
+                    LiftedFunction->print(llvm::outs());
+
                     Optimizer(LiftedFunction)
                         .inlineFunctionCalls(true)
                         .exhaustOptimizations(true)
                         .run();
 
-                    LiftedFunction->print(llvm::outs());
+                    // LiftedFunction->print(llvm::outs());
 
                     std::exit(0);
                 }
