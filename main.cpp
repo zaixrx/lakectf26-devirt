@@ -461,9 +461,19 @@ private:
                         Operand.set(VMap[Operand.get()]);
                     }
                 }
+
+                if (auto PHI = llvm::dyn_cast<llvm::PHINode>(NewInstruction))
+                {
+                    for (unsigned i = 0; i < PHI->getNumIncomingValues(); i++)
+                    {
+                        PHI->setIncomingBlock(i, llvm::dyn_cast<llvm::BasicBlock>(VMap[PHI->getIncomingBlock(i)]));
+                    }
+                }
             }
 
+            LiftedFunction->print(llvm::errs());
             NewFunction->print(llvm::errs());
+
             Optimizer(NewFunction).run();
 
             return NewFunction;
@@ -710,6 +720,14 @@ private:
                 if (VMap.count(Operand.get()))
                 {
                     Operand.set(VMap[Operand.get()]);
+                }
+            }
+
+            if (auto PHI = llvm::dyn_cast<llvm::PHINode>(NewInstruction))
+            {
+                for (unsigned i = 0; i < PHI->getNumIncomingValues(); i++)
+                {
+                    PHI->setIncomingBlock(i, llvm::dyn_cast<llvm::BasicBlock>(VMap[PHI->getIncomingBlock(i)]));
                 }
             }
         }

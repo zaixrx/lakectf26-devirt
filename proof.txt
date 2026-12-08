@@ -1,0 +1,61 @@
+; Function Attrs: alwaysinline inlinehint nounwind
+define ptr @sub_0x1940.10(ptr noalias %state, i64 %program_counter, ptr noalias %memory) #8 {
+inst_0x1947:
+  %EDI = getelementptr inbounds nuw i8, ptr %state, i64 2296
+  %ESI = getelementptr inbounds nuw i8, ptr %state, i64 2280
+  %0 = load i32, ptr %ESI, align 4
+  %1 = load i32, ptr %EDI, align 4
+  %2 = zext i32 %0 to i64
+  %3 = and i32 %1, 15
+  %4 = trunc nuw nsw i32 %3 to i8
+  switch i8 %4, label %5 [
+    i8 0, label %inst_0x1949
+    i8 1, label %10
+  ]
+
+5:                                                ; preds = %inst_0x1947
+  %6 = add nsw i32 %3, -1
+  %7 = zext nneg i32 %6 to i64
+  %8 = shl nuw nsw i64 %2, %7
+  %9 = trunc i64 %8 to i32
+  br label %10
+
+10:                                               ; preds = %inst_0x1947, %5
+  %.sink = phi i32 [ %9, %5 ], [ %0, %inst_0x1947 ]
+  %11 = shl i32 %.sink, 1
+  %12 = zext i32 %11 to i64
+  br label %inst_0x1949
+
+inst_0x1949:                                      ; preds = %inst_0x1947, %10
+  %.sink9 = phi i64 [ %12, %10 ], [ %2, %inst_0x1947 ]
+  %RAX = getelementptr inbounds nuw i8, ptr %state, i64 2216
+  store i64 %.sink9, ptr %RAX, align 8
+  ret ptr %memory
+}
+define internal i64 @JT_0x7D60_0x1940(i32 %0, i32 %1, ptr %2) {
+inst_0x1947:
+  %3 = zext i32 %0 to i64
+  %4 = and i32 %1, 15
+  %5 = trunc nuw nsw i32 %4 to i8
+  switch i8 %5, label %6 [
+    i8 0, label %inst_0x1949
+    i8 1, label %11
+  ]
+
+6:                                                ; preds = %inst_0x1947
+  %7 = add nsw i32 %4, -1
+  %8 = zext nneg i32 %7 to i64
+  %9 = shl nuw nsw i64 %3, %8
+  %10 = trunc i64 %9 to i32
+  br label %11
+
+11:                                               ; preds = %6, %inst_0x1947
+  %12 = phi i32 [ %10, %5 ], [ %0, %inst_0x1947 ]
+  %13 = shl i32 %12, 1
+  %14 = zext i32 %13 to i64
+  br label %inst_0x1949
+
+inst_0x1949:                                      ; preds = %11, %inst_0x1947
+  %15 = phi i64 [ %14, %10 ], [ %3, %inst_0x1947 ]
+  ret i64 %15
+}
