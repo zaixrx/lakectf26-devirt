@@ -386,6 +386,7 @@ private:
                 { llvm::IntegerType::getInt32Ty(Context), llvm::IntegerType::getInt32Ty(Context), Org_Memory->getType() }, false
             );
             auto NewFunction = llvm::Function::Create(Signature, llvm::Function::LinkageTypes::InternalLinkage, std::format("JT_0x7D60_0x{:x}", PIP), HandlersModule.get());
+            NewFunction->addFnAttr(llvm::Attribute::AttrKind::AlwaysInline);
 
             llvm::ValueToValueMapTy VMap;
             llvm::Value *RetVal = nullptr;
@@ -533,9 +534,7 @@ private:
                         auto RDI = LoadRegister(X86RegisterNumber::RDI, BB);
                         auto RSI = LoadRegister(X86RegisterNumber::RSI, BB);
                         auto Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
-                        auto Call = IR.CreateCall(LiftedGenericFunctions[Addr], { RDI, RSI, Memory }); // TODO: make this handler neutral
-                        Call->addFnAttr(llvm::Attribute::AlwaysInline);
-                        return Call;
+                        return IR.CreateCall(LiftedGenericFunctions[Addr], { RDI, RSI, Memory }); // TODO: make this handler neutral
                     };
 
                     llvm::IRBuilder<> IR(Context);
@@ -579,14 +578,12 @@ private:
                         PHI->addIncoming(IR.getInt64(Case), CaseBB);
                     }
 
-                    LiftedFunction->print(llvm::outs());
-
                     Optimizer(LiftedFunction)
                         .inlineFunctionCalls(true)
                         .exhaustOptimizations(true)
                         .run();
 
-                    // LiftedFunction->print(llvm::outs());
+                    LiftedFunction->print(llvm::outs());
 
                     std::exit(0);
                 }
@@ -604,7 +601,7 @@ private:
             .exhaustOptimizations(true)
             .enableUndefRemoverPass(true)
             .run();
-        
+
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableStateRemoverPass(true, StateRemoveStrategy::RemoveStore, Args, Returns)
