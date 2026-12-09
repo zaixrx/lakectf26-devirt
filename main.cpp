@@ -355,6 +355,8 @@ private:
 
     llvm::Function *LiftGenericFunction(pip_t PIP, bool Returns = true)
     {
+        LOG_INFO("Lifting @ 0x{:x}", PIP);
+
         llvm::Function *LiftedFunction = Lifter->lift(Arch.get(), SemanticsModule.get(), Image.get(), PIP);
         remill::OptimizeModule(Arch.get(), SemanticsModule.get(), { LiftedFunction });
         remill::MoveFunctionIntoModule(LiftedFunction, HandlersModule.get());
@@ -481,127 +483,151 @@ private:
         };
 
         llvm::StoreInst *LastStore = nullptr;
-        for (auto &Instruction : llvm::instructions(LiftedFunction))
+        llvm::SmallVector<llvm::CallInst*> FunctionCalls;
+        do
         {
-            if (auto Store = dyn_cast<llvm::StoreInst>(&Instruction))
-            {
-                LastStore = Store;
-                continue;
-            }
+            FunctionCalls.clear();
 
-            if (auto Call = dyn_cast<llvm::CallInst>(&Instruction))
+            for (auto &Instruction : llvm::instructions(LiftedFunction))
             {
-                if (Call->getCalledFunction()->getName() == "__remill_function_call")
+                if (auto Call = dyn_cast<llvm::CallInst>(&Instruction))
                 {
-                    assert(LastStore->getPointerOperand()->getName() == "PC");
-
-                    auto Memory = llvm::dyn_cast<llvm::CallInst>(LastStore->getOperand(0));
-                    if (!Memory || !Memory->getCalledFunction()->getName().starts_with("__remill_read"))
+                    if (Call->getCalledFunction()->getName() == "__remill_function_call")
                     {
-                        LOG_ERROR("Failed to find jump table memory read");
+                        FunctionCalls.push_back(Call);
                     }
-
-                    auto Target = Memory->getOperand(1);
-                    llvm::ConstantInt *TableAddr = nullptr;
-                    llvm::Value *Index = nullptr;
-                    auto Pattern = llvm::PatternMatch::m_c_Add(
-                        llvm::PatternMatch::m_ConstantInt(TableAddr),
-                        llvm::PatternMatch::m_Value(Index)
-                    );
-                    if (!llvm::PatternMatch::match(Target, Pattern))
-                    {
-                        Target->print(llvm::errs());
-                        LOG_ERROR("\nFailed to pattern match jump table base");
-                    }
-
-                    auto Addr = TableAddr->getZExtValue();
-                    std::vector<pip_t> Casses{};
-                    for (;;)
-                    {
-                        auto Ptr = Image->getPointer(Addr);
-                        if (!Ptr.has_value() || !Image->isExecutable(Ptr.value())) break;
-                        Casses.push_back(Ptr.value());
-                        LOG_INFO("To Merge: {:x}", Ptr.value());
-                        Addr += 8;
-                    }
-
-                    auto CallGenericFunction = [&](llvm::IRBuilder<> &IR, llvm::BasicBlock *BB, pip_t Addr) -> llvm::CallInst*
-                    {
-                        if (!LiftedGenericFunctions.count(Addr))
-                        {
-                            LiftedGenericFunctions[Addr] = LiftGenericFunction(Addr);
-                        }
-                        auto RDI = LoadRegister(X86RegisterNumber::RDI, BB);
-                        auto RSI = LoadRegister(X86RegisterNumber::RSI, BB);
-                        auto Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
-                        return IR.CreateCall(LiftedGenericFunctions[Addr], { RDI, RSI, Memory }); // TODO: make this handler neutral
-                    };
-
-                    llvm::IRBuilder<> IR(Context);
-
-                    auto UpperHalf = Call->getParent();
-                    auto LowerHalf = llvm::BasicBlock::Create(Context, "", LiftedFunction, UpperHalf->getNextNode());
-                    LowerHalf->splice(LowerHalf->begin(), UpperHalf, std::next(Call->getIterator()), UpperHalf->end());
-                    for (auto *Succ : successors(LowerHalf)) {
-                        Succ->replacePhiUsesWith(UpperHalf, LowerHalf);
-                    }
-
-                    // generate unreacheable @ SwitchDefault
-                    auto SwitchDefault = llvm::BasicBlock::Create(Context, "", LiftedFunction, LowerHalf);
-                    IR.SetInsertPoint(SwitchDefault);
-                    IR.CreateUnreachable();
-                    auto SwitchMerge = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchDefault->getNextNode());
-
-                    // replace call to `__remill_function_call` with a swtich statement
-                    IR.SetInsertPoint(Call);
-                    auto Switch = IR.CreateSwitch(Memory, SwitchDefault, Casses.size());
-
-                    // generate switch merge point
-                    IR.SetInsertPoint(SwitchMerge);
-                    auto PHI = IR.CreatePHI(IR.getInt64Ty(), Casses.size() + 1);
-                    PHI->addIncoming(llvm::PoisonValue::get(IR.getInt64Ty()), SwitchDefault);
-
-                    IR.CreateBr(LowerHalf);
-                    Call->replaceAllUsesWith(PHI);
-                    Call->eraseFromParent();
-
-                    for (auto Case : Casses)
-                    {
-                        LOG_INFO("Merging: {:x}", Case);
-                        auto CaseBB = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchDefault);
-
-                        IR.SetInsertPoint(CaseBB);
-                        CallGenericFunction(IR, CaseBB, Case);
-                        IR.CreateBr(SwitchMerge);
-
-                        Switch->addCase(IR.getInt64(Case), CaseBB);
-                        PHI->addIncoming(IR.getInt64(Case), CaseBB);
-                    }
-
-                    Optimizer(LiftedFunction)
-                        .inlineFunctionCalls(true)
-                        .exhaustOptimizations(true)
-                        .run();
-
-                    LiftedFunction->print(llvm::outs());
-
-                    std::exit(0);
                 }
             }
-        }
+
+            LOG_INFO("Found {} Indirect Function Calls", FunctionCalls.size());
+
+            for (auto &Call : FunctionCalls)
+            {
+                assert(Call);
+
+                for (auto &Instruction : llvm::instructions(LiftedFunction))
+                {
+                    if (auto Store = dyn_cast<llvm::StoreInst>(&Instruction))
+                    {
+                        LastStore = Store;
+                        continue;
+                    }
+
+                    if (&Instruction == Call) break;
+                }
+
+                assert(LastStore->getPointerOperand()->getName() == "PC");
+
+                auto Memory = llvm::dyn_cast<llvm::CallInst>(LastStore->getOperand(0));
+                if (!Memory || !Memory->getCalledFunction()->getName().starts_with("__remill_read"))
+                {
+                    LOG_ERROR("Failed to find jump table memory read");
+                }
+
+                auto Target = Memory->getOperand(1);
+                llvm::ConstantInt *TableAddr = nullptr;
+                llvm::Value *Index = nullptr;
+                auto Pattern = llvm::PatternMatch::m_c_Add(
+                    llvm::PatternMatch::m_ConstantInt(TableAddr),
+                    llvm::PatternMatch::m_Value(Index)
+                );
+                if (!llvm::PatternMatch::match(Target, Pattern))
+                {
+                    Target->print(llvm::errs());
+                    LOG_ERROR("\nFailed to pattern match jump table base");
+                }
+
+                auto Addr = TableAddr->getZExtValue();
+                std::vector<pip_t> Casses{};
+                for (;;)
+                {
+                    auto Ptr = Image->getPointer(Addr);
+                    if (!Ptr.has_value() || !Image->isExecutable(Ptr.value())) break;
+                    Casses.push_back(Ptr.value());
+                    LOG_INFO("To Merge: {:x}", Ptr.value());
+                    Addr += 8;
+                }
+
+                auto CallGenericFunction = [&](llvm::IRBuilder<> &IR, llvm::BasicBlock *BB, pip_t Addr) -> llvm::CallInst*
+                {
+                    if (!LiftedGenericFunctions.count(Addr))
+                    {
+                        LiftedGenericFunctions[Addr] = LiftGenericFunction(Addr);
+                    }
+                    auto RDI = LoadRegister(X86RegisterNumber::RDI, BB);
+                    auto RSI = LoadRegister(X86RegisterNumber::RSI, BB);
+                    auto Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
+                    return IR.CreateCall(LiftedGenericFunctions[Addr], { RDI, RSI, Memory }); // TODO: make this handler neutral
+                };
+
+                llvm::IRBuilder<> IR(Context);
+
+                auto UpperHalf = Call->getParent();
+                auto LowerHalf = llvm::BasicBlock::Create(Context, "", LiftedFunction, UpperHalf->getNextNode());
+                LowerHalf->splice(LowerHalf->begin(), UpperHalf, std::next(Call->getIterator()), UpperHalf->end());
+                for (auto *Succ : successors(LowerHalf)) {
+                    Succ->replacePhiUsesWith(UpperHalf, LowerHalf);
+                }
+
+                // generate unreacheable @ SwitchDefault
+                auto SwitchDefault = llvm::BasicBlock::Create(Context, "", LiftedFunction, LowerHalf);
+                IR.SetInsertPoint(SwitchDefault);
+                IR.CreateUnreachable();
+                auto SwitchMerge = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchDefault->getNextNode());
+
+                // replace call to `__remill_function_call` with a swtich statement
+                IR.SetInsertPoint(Call);
+                auto Switch = IR.CreateSwitch(Memory, SwitchDefault, Casses.size());
+
+                // generate switch merge point
+                IR.SetInsertPoint(SwitchMerge);
+                auto PHI = IR.CreatePHI(IR.getInt64Ty(), Casses.size() + 1);
+                PHI->addIncoming(llvm::PoisonValue::get(IR.getInt64Ty()), SwitchDefault);
+                // TODO:
+                // For some odd reason remill when lifting indirect calls it's not using the returned value
+                // from the function, idk if it's my responsibility or remill's to store retval in rax.
+                // I'll do it here for now
+                IR.CreateStore(PHI, LoadRegister(X86RegisterNumber::RAX, SwitchMerge));
+                IR.CreateBr(LowerHalf);
+                Call->replaceAllUsesWith(PHI);
+                Call->eraseFromParent();
+
+                for (auto Case : Casses)
+                {
+                    LOG_INFO("Merging: {:x}", Case);
+                    auto CaseBB = llvm::BasicBlock::Create(Context, "", LiftedFunction, SwitchDefault);
+
+                    IR.SetInsertPoint(CaseBB);
+                    auto Call = CallGenericFunction(IR, CaseBB, Case);
+                    IR.CreateBr(SwitchMerge);
+
+                    Switch->addCase(IR.getInt64(Case), CaseBB);
+                    PHI->addIncoming(Call, CaseBB);
+                }
+
+                LiftedFunction->print(llvm::outs());
+
+                Optimizer(LiftedFunction)
+                    .inlineFunctionCalls(true)
+                    .run();
+            }
+        } while (!FunctionCalls.empty());
 
         auto Args = GetArgumentCount(*LiftedFunction);
 
+        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableStateRemoverPass(true, StateRemoveStrategy::CreateStore, Args, Returns)
             .run();
 
+        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableUndefRemoverPass(true)
             .run();
 
+        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableStateRemoverPass(true, StateRemoveStrategy::RemoveStore, Args, Returns)
