@@ -195,7 +195,7 @@ llvm::Function* LeLifter::lift(const remill::Arch* Arch, llvm::Module* Semantics
         CurrentBlock = Edges[{InstructionAddress, FromAddress}];
         if (!CurrentBlock->empty())
         {
-            LOG_ERROR("Populated by external entity");
+            // LOG_ERROR("Populated by external entity");
             continue;
         }
 
@@ -265,7 +265,7 @@ llvm::BasicBlock* LeLifter::getOrCreateBlock(uint64_t To, uint64_t From)
     auto& Block = Edges[{ To, From }];
     if (Block)
     {
-        LOG_ERROR("Populated by external entity");
+        // LOG_ERROR("Populated by external entity");
         return Block;
     }
     Block = llvm::BasicBlock::Create(*CurrentContext, std::format("inst_0x{:x}", To), CurrentFunction);

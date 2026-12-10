@@ -13,9 +13,6 @@ InlinerPass::InlinerPass(bool InlineIntrinsicFunctions)
 
 llvm::PreservedAnalyses InlinerPass::run(llvm::Function& Function, llvm::FunctionAnalysisManager& AM)
 {
-    LOG_INFO("Before inline optimization");
-    Function.print(llvm::outs());
-
     bool Modified{};
     // Inline untill there's nothing to inline.
     //
@@ -51,9 +48,6 @@ llvm::PreservedAnalyses InlinerPass::run(llvm::Function& Function, llvm::Functio
 
         Modified |= !FunctionCalls.empty();
     } while (!FunctionCalls.empty());
-
-    LOG_INFO("After inline optimization");
-    Function.print(llvm::outs());
 
     assert(llvm::verifyFunction(Function, &llvm::errs()));
 

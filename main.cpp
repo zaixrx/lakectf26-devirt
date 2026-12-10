@@ -378,6 +378,86 @@ private:
             return FAM.getResult<ArgumentRecoveryAnalysis>(Function).RecoveredArgCount;
         };
 
+        auto Build_JT_0x7D20_LiftedFunctionWrapper = [&](llvm::Function *LiftedFunction, pip_t PIP) -> llvm::Function*
+        {
+            auto Org_State = remill::NthArgument(LiftedFunction, remill::kStatePointerArgNum);
+            auto Org_Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
+
+            auto Signature = llvm::FunctionType::get(llvm::IntegerType::getInt64Ty(Context), { Org_Memory->getType() }, false);
+            auto NewFunction = llvm::Function::Create(Signature, llvm::Function::LinkageTypes::InternalLinkage, std::format("JT_0x7D20_0x{:x}", PIP), HandlersModule.get());
+            NewFunction->addFnAttr(llvm::Attribute::AttrKind::AlwaysInline);
+
+            llvm::ValueToValueMapTy VMap;
+            llvm::Value *RetVal = nullptr;
+            VMap[Org_Memory] = NewFunction->getArg(0);
+            for (auto &Block : *LiftedFunction)
+            {
+                auto NewBlock = llvm::BasicBlock::Create(LiftedFunction->getContext(), Block.getName(), NewFunction);
+                for (auto &Instruction : Block)
+                {
+                    auto GEP   = llvm::dyn_cast<llvm::GetElementPtrInst>(&Instruction);
+                    auto Store = llvm::dyn_cast<llvm::StoreInst>(&Instruction);
+
+                    if (GEP && GEP->getPointerOperand() == Org_State)
+                    {
+                        continue;
+                    }
+
+                    // this function doesn't return, so retvoid
+                    if (llvm::isa<llvm::ReturnInst>(&Instruction))
+                    {
+                        if (RetVal == nullptr)
+                        {
+                            LiftedFunction->print(llvm::errs());
+                            LOG_ERROR("Jump table entry 0x7D20_0x{:x} must have return value", PIP);
+                        }
+
+                        VMap[&Instruction] = llvm::ReturnInst::Create(Context, RetVal, NewBlock);
+                        continue;
+                    }
+
+                    if (Store && GetRegisterByGetElementPtr(Store->getPointerOperand()) == X86RegisterNumber::RAX)
+                    {
+                        RetVal = Store->getOperand(0);
+                        continue;
+                    }
+
+                    auto Copy = Instruction.clone();
+                    Copy->insertInto(NewBlock, NewBlock->end());
+                    VMap[&Instruction] = Copy;
+                }
+                VMap[&Block] = NewBlock;
+            }
+
+            for (auto& Instruction : llvm::instructions(*LiftedFunction))
+            {
+                if (!VMap.count(&Instruction))
+                    continue;
+
+                auto NewInstruction = llvm::dyn_cast<llvm::Instruction>(VMap[&Instruction]);
+
+                for (auto& Operand : NewInstruction->operands())
+                {
+                    if (VMap.count(Operand.get()))
+                    {
+                        Operand.set(VMap[Operand.get()]);
+                    }
+                }
+
+                if (auto PHI = llvm::dyn_cast<llvm::PHINode>(NewInstruction))
+                {
+                    for (unsigned i = 0; i < PHI->getNumIncomingValues(); i++)
+                    {
+                        PHI->setIncomingBlock(i, llvm::dyn_cast<llvm::BasicBlock>(VMap[PHI->getIncomingBlock(i)]));
+                    }
+                }
+            }
+
+            Optimizer(NewFunction).run();
+
+            return NewFunction;
+        };
+
         auto Build_JT_0x7D60_LiftedFunctionWrapper = [&](llvm::Function *LiftedFunction, pip_t PIP) -> llvm::Function*
         {
             auto Org_State = remill::NthArgument(LiftedFunction, remill::kStatePointerArgNum);
@@ -473,9 +553,6 @@ private:
                     }
                 }
             }
-
-            LiftedFunction->print(llvm::errs());
-            NewFunction->print(llvm::errs());
 
             Optimizer(NewFunction).run();
 
@@ -605,8 +682,6 @@ private:
                     PHI->addIncoming(Call, CaseBB);
                 }
 
-                LiftedFunction->print(llvm::outs());
-
                 Optimizer(LiftedFunction)
                     .inlineFunctionCalls(true)
                     .run();
@@ -615,29 +690,30 @@ private:
 
         auto Args = GetArgumentCount(*LiftedFunction);
 
-        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableStateRemoverPass(true, StateRemoveStrategy::CreateStore, Args, Returns)
             .run();
 
-        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableUndefRemoverPass(true)
             .run();
 
-        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableStateRemoverPass(true, StateRemoveStrategy::RemoveStore, Args, Returns)
             .run();
 
-        if (0x18E0 <= PIP && PIP < 0x1960) // TODO: meeeh
+        if (0x18E0 <= PIP && PIP < 0x1960)
         {
             LiftedFunction = Build_JT_0x7D60_LiftedFunctionWrapper(LiftedFunction, PIP);
         }
-        LiftedFunction->print(llvm::outs());
+
+        if (0x1960 <= PIP && PIP < 0x19C8)
+        {
+            LiftedFunction = Build_JT_0x7D20_LiftedFunctionWrapper(LiftedFunction, PIP);
+        }
 
         return LiftedFunction;
     }
@@ -762,7 +838,6 @@ private:
         }
 
         Optimizer(HandlerFunction).run();
-        HandlerFunction->print(llvm::outs());
 
         return HandlerFunction;
     }
