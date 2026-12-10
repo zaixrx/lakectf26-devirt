@@ -587,7 +587,7 @@ private:
                 // For some odd reason remill when lifting indirect calls it's not using the returned value
                 // from the function, idk if it's my responsibility or remill's to store retval in rax.
                 // I'll do it here for now
-                IR.CreateStore(PHI, LoadRegister(X86RegisterNumber::RAX, SwitchMerge));
+                StoreRegister(X86RegisterNumber::RAX, PHI, SwitchMerge);
                 IR.CreateBr(LowerHalf);
                 Call->replaceAllUsesWith(PHI);
                 Call->eraseFromParent();
