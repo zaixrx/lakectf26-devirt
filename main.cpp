@@ -1015,7 +1015,7 @@ int main(int argc, char **argv)
     auto Devirt = LeDevirt(BinaryPath, ParseMetaCFG(CFG));
     auto Function = Devirt.Devirt(VEntry.getValue());
     SaveIR(Function->getParent(), "result.ll");
-    // Function->viewCFG("result.cfg");
+    Function->viewCFG("result.cfg");
 
     return 0;
 }

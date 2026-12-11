@@ -348,7 +348,8 @@ void LeLifter::operator()(const remill::Instruction::IndirectJump &)
         return;
     }
 
-    remill::AddTerminatingTailCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->jump, *CurrentArch->GetInstrinsicTable());
+    auto Call = remill::AddCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->function_call, *CurrentArch->GetInstrinsicTable());
+    llvm::ReturnInst::Create(*CurrentContext, Call, CurrentBlock);
 }
 
 void LeLifter::operator()(const remill::Instruction::IndirectFunctionCall&)

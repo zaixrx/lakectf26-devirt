@@ -7,21 +7,21 @@ entry:
   %3 = getelementptr i8, ptr %memory, i64 99660
   %4 = getelementptr i8, ptr %memory, i64 99664
   %5 = getelementptr inbounds nuw i8, ptr %4, i64 32160
-  %6 = load i64, ptr %5, align 1, !alias.scope !2529
+  %6 = load i64, ptr %5, align 1, !alias.scope !2691
   %7 = getelementptr inbounds nuw i8, ptr %4, i64 %6
-  %8 = load i16, ptr %7, align 1, !alias.scope !2532
+  %8 = load i16, ptr %7, align 1, !alias.scope !2694
   %9 = zext i16 %8 to i32
   %10 = getelementptr inbounds nuw i8, ptr %4, i64 49820
-  store i32 %9, ptr %10, align 1, !alias.scope !2535
+  store i32 %9, ptr %10, align 1, !alias.scope !2697
   %11 = getelementptr inbounds nuw i8, ptr %4, i64 49816
-  store i32 4, ptr %11, align 1, !alias.scope !2538
+  store i32 4, ptr %11, align 1, !alias.scope !2700
   %12 = getelementptr inbounds nuw i8, ptr %4, i64 49816
-  %13 = load i32, ptr %12, align 1, !alias.scope !2541
+  %13 = load i32, ptr %12, align 1, !alias.scope !2703
   %14 = getelementptr inbounds nuw i8, ptr %4, i64 49820
-  %15 = load i32, ptr %14, align 1, !alias.scope !2544
+  %15 = load i32, ptr %14, align 1, !alias.scope !2706
   %16 = zext i32 %15 to i64
   %17 = getelementptr inbounds nuw i8, ptr %4, i64 32096
-  %18 = load i64, ptr %17, align 1, !alias.scope !2547
+  %18 = load i64, ptr %17, align 1, !alias.scope !2709
   %19 = add i64 %18, -6368
   %20 = tail call i64 @llvm.fshl.i64(i64 %19, i64 %19, i64 60)
   switch i64 %20, label %56 [
@@ -105,15 +105,15 @@ entry:
 
 Handler_0x1a30.exit.i:                            ; preds = %50, %48, %45, %42, %34, %31, %29, %27, %25, %23, %21
   %57 = phi i32 [ %49, %48 ], [ %22, %21 ], [ %24, %23 ], [ %26, %25 ], [ %28, %27 ], [ %30, %29 ], [ %33, %31 ], [ %15, %34 ], [ %44, %42 ], [ %15, %45 ], [ %55, %50 ]
-  store i32 %57, ptr %14, align 1, !alias.scope !2550
+  store i32 %57, ptr %14, align 1, !alias.scope !2712
   %58 = getelementptr inbounds nuw i8, ptr %4, i64 49820
-  %59 = load i32, ptr %58, align 1, !alias.scope !2553
+  %59 = load i32, ptr %58, align 1, !alias.scope !2715
   %60 = and i32 %59, 255
-  store i32 %60, ptr %58, align 1, !alias.scope !2556
+  store i32 %60, ptr %58, align 1, !alias.scope !2718
   %61 = getelementptr inbounds nuw i8, ptr %4, i64 49820
-  %62 = load i32, ptr %61, align 1, !alias.scope !2559
+  %62 = load i32, ptr %61, align 1, !alias.scope !2721
   %63 = getelementptr inbounds nuw i8, ptr %4, i64 32856
-  %64 = load i32, ptr %63, align 1, !alias.scope !2562
+  %64 = load i32, ptr %63, align 1, !alias.scope !2724
   %65 = icmp ugt i32 %62, %64
   br i1 %65, label %inst_0x1dba.i.i, label %__block_stub_0.25.exit
 
@@ -123,30 +123,30 @@ inst_0x1dba.i.i:                                  ; preds = %Handler_0x1a30.exit
 
 __block_stub_0.25.exit:                           ; preds = %Handler_0x1a30.exit.i
   %66 = getelementptr inbounds nuw i8, ptr %4, i64 32160
-  %67 = load i64, ptr %66, align 1, !alias.scope !2565
+  %67 = load i64, ptr %66, align 1, !alias.scope !2727
   %68 = getelementptr inbounds nuw i8, ptr %4, i64 49820
-  %69 = load i32, ptr %68, align 1, !alias.scope !2568
+  %69 = load i32, ptr %68, align 1, !alias.scope !2730
   %70 = trunc i32 %69 to i16
   %71 = getelementptr inbounds nuw i8, ptr %4, i64 %67
-  store i16 %70, ptr %71, align 1, !alias.scope !2571
+  store i16 %70, ptr %71, align 1, !alias.scope !2733
   %72 = getelementptr inbounds nuw i8, ptr %4, i64 49792
   %73 = getelementptr inbounds nuw i8, ptr %4, i64 49792
-  %74 = load i32, ptr %73, align 1, !alias.scope !2574
+  %74 = load i32, ptr %73, align 1, !alias.scope !2736
   %75 = and i32 %74, 255
   %76 = getelementptr inbounds nuw i8, ptr %4, i64 49792
-  %77 = load i32, ptr %76, align 1, !alias.scope !2577
+  %77 = load i32, ptr %76, align 1, !alias.scope !2739
   %78 = trunc i32 %77 to i16
   %79 = getelementptr inbounds nuw i8, ptr %4, i64 51932
-  store i16 %78, ptr %79, align 1, !alias.scope !2580
-  store i16 8, ptr %0, align 2, !alias.scope !2583
-  store i16 14, ptr %1, align 2, !alias.scope !2583
-  store i16 13, ptr %2, align 2, !alias.scope !2583
-  store i16 4, ptr %3, align 2, !alias.scope !2583
-  store i16 4, ptr %4, align 2, !alias.scope !2583
-  %80 = load i16, ptr %7, align 1, !alias.scope !2586
+  store i16 %78, ptr %79, align 1, !alias.scope !2742
+  store i16 8, ptr %0, align 2, !alias.scope !2745
+  store i16 14, ptr %1, align 2, !alias.scope !2745
+  store i16 13, ptr %2, align 2, !alias.scope !2745
+  store i16 4, ptr %3, align 2, !alias.scope !2745
+  store i16 4, ptr %4, align 2, !alias.scope !2745
+  %80 = load i16, ptr %7, align 1, !alias.scope !2748
   %81 = zext i16 %80 to i32
-  store i32 %81, ptr %10, align 1, !alias.scope !2589
-  store i32 4, ptr %11, align 1, !alias.scope !2592
+  store i32 %81, ptr %10, align 1, !alias.scope !2751
+  store i32 4, ptr %11, align 1, !alias.scope !2754
   %82 = zext i32 %57 to i64
   switch i64 %20, label %118 [
     i64 0, label %83
@@ -229,29 +229,29 @@ __block_stub_0.25.exit:                           ; preds = %Handler_0x1a30.exit
 
 Handler_0x1d90.exit.i:                            ; preds = %83, %85, %87, %89, %91, %93, %96, %104, %107, %110, %112
   %119 = phi i32 [ %111, %110 ], [ %84, %83 ], [ %86, %85 ], [ %88, %87 ], [ %90, %89 ], [ %92, %91 ], [ %95, %93 ], [ %57, %96 ], [ %106, %104 ], [ %57, %107 ], [ %117, %112 ]
-  store i32 %119, ptr %14, align 1, !alias.scope !2595
-  store i32 %60, ptr %58, align 1, !alias.scope !2598
-  %120 = load i64, ptr %66, align 1, !alias.scope !2601
-  %121 = load i32, ptr %68, align 1, !alias.scope !2604
+  store i32 %119, ptr %14, align 1, !alias.scope !2757
+  store i32 %60, ptr %58, align 1, !alias.scope !2760
+  %120 = load i64, ptr %66, align 1, !alias.scope !2763
+  %121 = load i32, ptr %68, align 1, !alias.scope !2766
   %122 = trunc i32 %121 to i16
   %123 = getelementptr inbounds nuw i8, ptr %4, i64 %120
-  store i16 %122, ptr %123, align 1, !alias.scope !2607
-  store i32 0, ptr %72, align 1, !alias.scope !2610
+  store i16 %122, ptr %123, align 1, !alias.scope !2769
+  store i32 0, ptr %72, align 1, !alias.scope !2772
   %124 = getelementptr inbounds nuw i8, ptr %4, i64 51932
-  %125 = load i16, ptr %124, align 1, !alias.scope !2613
+  %125 = load i16, ptr %124, align 1, !alias.scope !2775
   %126 = zext i16 %125 to i32
   %127 = getelementptr inbounds nuw i8, ptr %4, i64 49792
-  store i32 %126, ptr %127, align 1, !alias.scope !2616
+  store i32 %126, ptr %127, align 1, !alias.scope !2778
   %128 = getelementptr inbounds nuw i8, ptr %4, i64 49796
-  store i32 13, ptr %128, align 1, !alias.scope !2619
+  store i32 13, ptr %128, align 1, !alias.scope !2781
   %129 = getelementptr inbounds nuw i8, ptr %4, i64 49796
-  %130 = load i32, ptr %129, align 1, !alias.scope !2622
+  %130 = load i32, ptr %129, align 1, !alias.scope !2784
   %131 = and i32 %130, 255
-  store i32 %131, ptr %129, align 1, !alias.scope !2625
+  store i32 %131, ptr %129, align 1, !alias.scope !2787
   %132 = getelementptr inbounds nuw i8, ptr %4, i64 49796
-  %133 = load i32, ptr %132, align 1, !alias.scope !2628
+  %133 = load i32, ptr %132, align 1, !alias.scope !2790
   %134 = getelementptr inbounds nuw i8, ptr %4, i64 49792
-  %135 = load i32, ptr %134, align 1, !alias.scope !2631
+  %135 = load i32, ptr %134, align 1, !alias.scope !2793
   %136 = zext i32 %135 to i64
   switch i64 %20, label %172 [
     i64 0, label %137
@@ -334,37 +334,37 @@ Handler_0x1d90.exit.i:                            ; preds = %83, %85, %87, %89, 
 
 Handler_0x1a30.exit1.i:                           ; preds = %166, %164, %161, %158, %150, %147, %145, %143, %141, %139, %137
   %173 = phi i32 [ %165, %164 ], [ %138, %137 ], [ %140, %139 ], [ %142, %141 ], [ %144, %143 ], [ %146, %145 ], [ %149, %147 ], [ %135, %150 ], [ %160, %158 ], [ %135, %161 ], [ %171, %166 ]
-  store i32 %173, ptr %134, align 1, !alias.scope !2634
-  store i32 %75, ptr %73, align 1, !alias.scope !2637
+  store i32 %173, ptr %134, align 1, !alias.scope !2796
+  store i32 %75, ptr %73, align 1, !alias.scope !2799
   %174 = getelementptr inbounds nuw i8, ptr %4, i64 49792
-  %175 = load i32, ptr %174, align 1, !alias.scope !2640
+  %175 = load i32, ptr %174, align 1, !alias.scope !2802
   %176 = zext i32 %175 to i64
   %177 = add nuw nsw i64 %176, 2
   %178 = getelementptr inbounds nuw i8, ptr %4, i64 32860
-  %179 = load i32, ptr %178, align 1, !alias.scope !2643
+  %179 = load i32, ptr %178, align 1, !alias.scope !2805
   %180 = zext i32 %179 to i64
   %181 = icmp samesign ugt i64 %177, %180
   br i1 %181, label %inst_0x1dba.i2.i, label %Handler_0x1d90.exit3.i
 
 inst_0x1dba.i2.i:                                 ; preds = %Handler_0x1a30.exit1.i
-  tail call void @exit(i32 1) #15, !noalias !2646
+  tail call void @exit(i32 1) #15, !noalias !2808
   unreachable
 
 Handler_0x1d90.exit3.i:                           ; preds = %Handler_0x1a30.exit1.i
   %182 = getelementptr inbounds nuw i8, ptr %4, i64 49792
-  %183 = load i32, ptr %182, align 1, !alias.scope !2649
+  %183 = load i32, ptr %182, align 1, !alias.scope !2811
   %184 = zext i32 %183 to i64
   %185 = getelementptr inbounds nuw i8, ptr %4, i64 32184
-  %186 = load i64, ptr %185, align 1, !alias.scope !2652
+  %186 = load i64, ptr %185, align 1, !alias.scope !2814
   %187 = getelementptr i8, ptr %4, i64 %186
   %188 = getelementptr i8, ptr %187, i64 %184
-  %189 = load i8, ptr %188, align 1, !alias.scope !2655
+  %189 = load i8, ptr %188, align 1, !alias.scope !2817
   %190 = zext i8 %189 to i32
   %191 = getelementptr inbounds nuw i8, ptr %4, i64 49800
-  store i32 %190, ptr %191, align 1, !alias.scope !2658
+  store i32 %190, ptr %191, align 1, !alias.scope !2820
   %192 = getelementptr inbounds nuw i8, ptr %4, i64 49812
   %193 = getelementptr inbounds nuw i8, ptr %4, i64 49812
-  %194 = load i32, ptr %193, align 1, !alias.scope !2661
+  %194 = load i32, ptr %193, align 1, !alias.scope !2823
   %195 = zext i32 %173 to i64
   switch i64 %20, label %231 [
     i64 0, label %196
@@ -449,16 +449,16 @@ Handler_0x1a30.exit4.i:                           ; preds = %225, %223, %220, %2
   %232 = phi i32 [ %224, %223 ], [ %197, %196 ], [ %199, %198 ], [ %201, %200 ], [ %203, %202 ], [ %205, %204 ], [ %208, %206 ], [ %173, %209 ], [ %219, %217 ], [ %173, %220 ], [ %230, %225 ]
   %233 = getelementptr inbounds nuw i8, ptr %4, i64 49808
   %234 = getelementptr inbounds nuw i8, ptr %4, i64 49808
-  %235 = load i32, ptr %234, align 1, !alias.scope !2664
+  %235 = load i32, ptr %234, align 1, !alias.scope !2826
   %236 = zext i32 %235 to i64
   %237 = getelementptr i8, ptr %187, i64 %236
-  %238 = load i8, ptr %237, align 1, !alias.scope !2667
+  %238 = load i8, ptr %237, align 1, !alias.scope !2829
   %239 = zext i8 %238 to i32
-  store i32 %239, ptr %234, align 1, !alias.scope !2670
-  store i32 8, ptr %192, align 1, !alias.scope !2673
+  store i32 %239, ptr %234, align 1, !alias.scope !2832
+  store i32 8, ptr %192, align 1, !alias.scope !2835
   %240 = zext i32 %232 to i64
   %241 = getelementptr inbounds nuw i8, ptr %4, i64 32144
-  %242 = load i64, ptr %241, align 1, !alias.scope !2676
+  %242 = load i64, ptr %241, align 1, !alias.scope !2838
   %243 = add i64 %242, -6368
   %244 = tail call i64 @llvm.fshl.i64(i64 %243, i64 %243, i64 60)
   switch i64 %244, label %280 [
@@ -542,12 +542,12 @@ Handler_0x1a30.exit4.i:                           ; preds = %225, %223, %220, %2
 
 Handler_0x1a30.exit5.i:                           ; preds = %274, %272, %269, %266, %258, %255, %253, %251, %249, %247, %245
   %281 = phi i32 [ %273, %272 ], [ %246, %245 ], [ %248, %247 ], [ %250, %249 ], [ %252, %251 ], [ %254, %253 ], [ %257, %255 ], [ %232, %258 ], [ %268, %266 ], [ %232, %269 ], [ %279, %274 ]
-  store i32 %281, ptr %233, align 1, !alias.scope !2679
+  store i32 %281, ptr %233, align 1, !alias.scope !2841
   %282 = getelementptr inbounds nuw i8, ptr %4, i64 49800
-  %283 = load i32, ptr %282, align 1, !alias.scope !2682
+  %283 = load i32, ptr %282, align 1, !alias.scope !2844
   %284 = zext i32 %283 to i64
   %285 = getelementptr inbounds nuw i8, ptr %4, i64 32120
-  %286 = load i64, ptr %285, align 1, !alias.scope !2685
+  %286 = load i64, ptr %285, align 1, !alias.scope !2847
   %287 = add i64 %286, -6368
   %288 = tail call i64 @llvm.fshl.i64(i64 %287, i64 %287, i64 60)
   switch i64 %288, label %324 [
@@ -631,31 +631,31 @@ Handler_0x1a30.exit5.i:                           ; preds = %274, %272, %269, %2
 
 __block_stub_0.2.exit:                            ; preds = %289, %291, %293, %295, %297, %299, %302, %310, %313, %316, %318
   %325 = phi i32 [ %317, %316 ], [ %290, %289 ], [ %292, %291 ], [ %294, %293 ], [ %296, %295 ], [ %298, %297 ], [ %301, %299 ], [ %283, %302 ], [ %312, %310 ], [ %283, %313 ], [ %323, %318 ]
-  store i32 %325, ptr %282, align 1, !alias.scope !2688
+  store i32 %325, ptr %282, align 1, !alias.scope !2850
   %326 = getelementptr inbounds nuw i8, ptr %4, i64 49800
-  %327 = load i32, ptr %326, align 1, !alias.scope !2691
+  %327 = load i32, ptr %326, align 1, !alias.scope !2853
   %328 = and i32 %327, 255
   %329 = getelementptr inbounds nuw i8, ptr %4, i64 49800
-  %330 = load i16, ptr %329, align 1, !alias.scope !2694
+  %330 = load i16, ptr %329, align 1, !alias.scope !2856
   %331 = icmp eq i16 %330, 0
   %332 = zext i1 %331 to i8
   %333 = getelementptr inbounds nuw i8, ptr %4, i64 51938
-  store i8 %332, ptr %333, align 1, !alias.scope !2697
-  %334 = load i32, ptr %329, align 1, !alias.scope !2700
+  store i8 %332, ptr %333, align 1, !alias.scope !2859
+  %334 = load i32, ptr %329, align 1, !alias.scope !2862
   %335 = lshr i32 %334, 15
   %336 = trunc i32 %335 to i8
   %337 = and i8 %336, 1
   %338 = getelementptr inbounds nuw i8, ptr %4, i64 51936
-  store i8 %337, ptr %338, align 1, !alias.scope !2703
-  store i32 %328, ptr %326, align 1, !alias.scope !2706
+  store i8 %337, ptr %338, align 1, !alias.scope !2865
+  store i32 %328, ptr %326, align 1, !alias.scope !2868
   %339 = getelementptr inbounds nuw i8, ptr %4, i64 49800
-  %340 = load i32, ptr %339, align 1, !alias.scope !2709
+  %340 = load i32, ptr %339, align 1, !alias.scope !2871
   %341 = trunc i32 %340 to i16
   %342 = getelementptr inbounds nuw i8, ptr %4, i64 51920
-  store i16 %341, ptr %342, align 1, !alias.scope !2712
-  %343 = load i16, ptr %7, align 1, !alias.scope !2715
+  store i16 %341, ptr %342, align 1, !alias.scope !2874
+  %343 = load i16, ptr %7, align 1, !alias.scope !2877
   %344 = zext i16 %343 to i32
-  store i32 %344, ptr %10, align 1, !alias.scope !2718
+  store i32 %344, ptr %10, align 1, !alias.scope !2880
   %345 = zext i32 %119 to i64
   switch i64 %20, label %381 [
     i64 0, label %346
@@ -738,15 +738,15 @@ __block_stub_0.2.exit:                            ; preds = %289, %291, %293, %2
 
 __block_stub_0.1.exit:                            ; preds = %346, %348, %350, %352, %354, %356, %359, %367, %370, %373, %375
   %382 = phi i32 [ %374, %373 ], [ %347, %346 ], [ %349, %348 ], [ %351, %350 ], [ %353, %352 ], [ %355, %354 ], [ %358, %356 ], [ %119, %359 ], [ %369, %367 ], [ %119, %370 ], [ %380, %375 ]
-  %383 = load i64, ptr %66, align 1, !alias.scope !2721
-  %384 = load i32, ptr %68, align 1, !alias.scope !2724
+  %383 = load i64, ptr %66, align 1, !alias.scope !2883
+  %384 = load i32, ptr %68, align 1, !alias.scope !2886
   %385 = trunc i32 %384 to i16
   %386 = getelementptr inbounds nuw i8, ptr %4, i64 %383
-  store i16 %385, ptr %386, align 1, !alias.scope !2727
-  store i32 0, ptr %72, align 1, !alias.scope !2730
-  store i32 %75, ptr %73, align 1, !alias.scope !2733
+  store i16 %385, ptr %386, align 1, !alias.scope !2889
+  store i32 0, ptr %72, align 1, !alias.scope !2892
+  store i32 %75, ptr %73, align 1, !alias.scope !2895
   %387 = getelementptr inbounds nuw i8, ptr %4, i64 51918
-  store i16 %78, ptr %387, align 1, !alias.scope !2736
+  store i16 %78, ptr %387, align 1, !alias.scope !2898
   %388 = getelementptr inbounds nuw i8, ptr %4, i64 49792
   %389 = getelementptr inbounds nuw i8, ptr %4, i64 32168
   %390 = getelementptr inbounds nuw i8, ptr %4, i64 49804
@@ -780,5087 +780,5239 @@ __block_stub_0.1.exit:                            ; preds = %346, %348, %350, %3
   %418 = getelementptr inbounds nuw i8, ptr %4, i64 32112
   %419 = getelementptr inbounds nuw i8, ptr %4, i64 51908
   %420 = getelementptr inbounds nuw i8, ptr %4, i64 51906
-  %421 = getelementptr inbounds nuw i8, ptr %4, i64 32040
-  %422 = getelementptr inbounds nuw i8, ptr %4, i64 51936
-  %423 = getelementptr inbounds nuw i8, ptr %4, i64 51937
-  %424 = getelementptr inbounds nuw i8, ptr %4, i64 51938
-  %425 = getelementptr inbounds nuw i8, ptr %4, i64 49812
-  %426 = getelementptr inbounds nuw i8, ptr %4, i64 49812
-  %427 = getelementptr inbounds nuw i8, ptr %4, i64 49312
+  %421 = getelementptr inbounds nuw i8, ptr %4, i64 31992
+  %422 = getelementptr inbounds nuw i8, ptr %4, i64 49792
+  %423 = getelementptr inbounds nuw i8, ptr %4, i64 51906
+  %424 = getelementptr inbounds nuw i8, ptr %4, i64 48812
+  %425 = getelementptr inbounds nuw i8, ptr %4, i64 48814
+  %426 = getelementptr inbounds nuw i8, ptr %4, i64 45721
+  %427 = getelementptr inbounds nuw i8, ptr %4, i64 45723
+  %428 = getelementptr inbounds nuw i8, ptr %4, i64 42508
+  %429 = getelementptr inbounds nuw i8, ptr %4, i64 45717
+  %430 = getelementptr inbounds nuw i8, ptr %4, i64 51908
+  %431 = getelementptr inbounds nuw i8, ptr %4, i64 32896
+  %432 = getelementptr inbounds nuw i8, ptr %4, i64 48708
+  %433 = getelementptr inbounds nuw i8, ptr %4, i64 51904
+  %434 = getelementptr inbounds nuw i8, ptr %4, i64 29984
+  %435 = getelementptr inbounds nuw i8, ptr %4, i64 32870
+  %436 = getelementptr inbounds nuw i8, ptr %4, i64 32040
+  %437 = getelementptr inbounds nuw i8, ptr %4, i64 51936
+  %438 = getelementptr inbounds nuw i8, ptr %4, i64 51937
+  %439 = getelementptr inbounds nuw i8, ptr %4, i64 51938
+  %440 = getelementptr inbounds nuw i8, ptr %4, i64 49812
+  %441 = getelementptr inbounds nuw i8, ptr %4, i64 49812
+  %442 = getelementptr inbounds nuw i8, ptr %4, i64 49312
   br label %block_0xc.i
 
 block_0xc.i:                                      ; preds = %__block_stub_0.4.exit, %__block_stub_0.1.exit
-  %428 = phi i32 [ %2806, %__block_stub_0.4.exit ], [ %173, %__block_stub_0.1.exit ]
-  %429 = phi i32 [ %2534, %__block_stub_0.4.exit ], [ %64, %__block_stub_0.1.exit ]
-  %430 = phi i32 [ %2533, %__block_stub_0.4.exit ], [ %62, %__block_stub_0.1.exit ]
-  %431 = phi i64 [ %2493, %__block_stub_0.4.exit ], [ %18, %__block_stub_0.1.exit ]
-  %432 = phi i32 [ %2920, %__block_stub_0.4.exit ], [ %382, %__block_stub_0.1.exit ]
-  %433 = phi i32 [ %2491, %__block_stub_0.4.exit ], [ %13, %__block_stub_0.1.exit ]
-  %434 = phi i64 [ %2487, %__block_stub_0.4.exit ], [ %6, %__block_stub_0.1.exit ]
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 14, ptr %1, align 2, !alias.scope !2583
-  store i16 66, ptr %2, align 2, !alias.scope !2583
-  store i16 3, ptr %3, align 2, !alias.scope !2583
-  store i16 12, ptr %4, align 2, !alias.scope !2583
-  %435 = getelementptr inbounds nuw i8, ptr %4, i64 %434
-  %436 = load i16, ptr %435, align 1, !alias.scope !2739
-  %437 = zext i16 %436 to i32
-  store i32 %437, ptr %10, align 1, !alias.scope !2742
-  store i32 3, ptr %11, align 1, !alias.scope !2745
-  %438 = zext i32 %432 to i64
-  %439 = add i64 %431, -6368
-  %440 = tail call i64 @llvm.fshl.i64(i64 %439, i64 %439, i64 60)
-  switch i64 %440, label %476 [
-    i64 0, label %441
-    i64 1, label %443
-    i64 2, label %445
-    i64 3, label %447
-    i64 4, label %449
-    i64 5, label %451
-    i64 6, label %454
-    i64 7, label %465
+  %443 = phi i32 [ %2784, %__block_stub_0.4.exit ], [ %75, %__block_stub_0.1.exit ]
+  %444 = phi i32 [ %2878, %__block_stub_0.4.exit ], [ %173, %__block_stub_0.1.exit ]
+  %445 = phi i32 [ %2733, %__block_stub_0.4.exit ], [ %64, %__block_stub_0.1.exit ]
+  %446 = phi i32 [ %2732, %__block_stub_0.4.exit ], [ %62, %__block_stub_0.1.exit ]
+  %447 = phi i32 [ %2731, %__block_stub_0.4.exit ], [ %60, %__block_stub_0.1.exit ]
+  %448 = phi i64 [ %2690, %__block_stub_0.4.exit ], [ %18, %__block_stub_0.1.exit ]
+  %449 = phi i32 [ %2995, %__block_stub_0.4.exit ], [ %382, %__block_stub_0.1.exit ]
+  %450 = phi i32 [ %2687, %__block_stub_0.4.exit ], [ %13, %__block_stub_0.1.exit ]
+  %451 = phi i64 [ %2683, %__block_stub_0.4.exit ], [ %6, %__block_stub_0.1.exit ]
+  store i16 7, ptr %0, align 2, !alias.scope !2745
+  store i16 14, ptr %1, align 2, !alias.scope !2745
+  store i16 66, ptr %2, align 2, !alias.scope !2745
+  store i16 3, ptr %3, align 2, !alias.scope !2745
+  store i16 12, ptr %4, align 2, !alias.scope !2745
+  %452 = getelementptr inbounds nuw i8, ptr %4, i64 %451
+  %453 = load i16, ptr %452, align 1, !alias.scope !2901
+  %454 = zext i16 %453 to i32
+  store i32 %454, ptr %10, align 1, !alias.scope !2904
+  store i32 3, ptr %11, align 1, !alias.scope !2907
+  %455 = zext i32 %449 to i64
+  %456 = add i64 %448, -6368
+  %457 = tail call i64 @llvm.fshl.i64(i64 %456, i64 %456, i64 60)
+  switch i64 %457, label %493 [
+    i64 0, label %458
+    i64 1, label %460
+    i64 2, label %462
+    i64 3, label %464
+    i64 4, label %466
+    i64 5, label %468
+    i64 6, label %471
+    i64 7, label %482
   ]
 
-441:                                              ; preds = %block_0xc.i
-  %442 = add i32 %433, %432
+458:                                              ; preds = %block_0xc.i
+  %459 = add i32 %450, %449
   br label %Handler_0x1a30.exit.i6
 
-443:                                              ; preds = %block_0xc.i
-  %444 = sub i32 %432, %433
+460:                                              ; preds = %block_0xc.i
+  %461 = sub i32 %449, %450
   br label %Handler_0x1a30.exit.i6
 
-445:                                              ; preds = %block_0xc.i
-  %446 = and i32 %433, %432
+462:                                              ; preds = %block_0xc.i
+  %463 = and i32 %450, %449
   br label %Handler_0x1a30.exit.i6
 
-447:                                              ; preds = %block_0xc.i
-  %448 = or i32 %433, %432
+464:                                              ; preds = %block_0xc.i
+  %465 = or i32 %450, %449
   br label %Handler_0x1a30.exit.i6
 
-449:                                              ; preds = %block_0xc.i
-  %450 = xor i32 %433, %432
+466:                                              ; preds = %block_0xc.i
+  %467 = xor i32 %450, %449
   br label %Handler_0x1a30.exit.i6
 
-451:                                              ; preds = %block_0xc.i
-  %452 = and i32 %432, 65535
-  %453 = xor i32 %452, 65535
+468:                                              ; preds = %block_0xc.i
+  %469 = and i32 %449, 65535
+  %470 = xor i32 %469, 65535
   br label %Handler_0x1a30.exit.i6
 
-454:                                              ; preds = %block_0xc.i
-  %455 = and i32 %433, 15
-  %456 = trunc nuw nsw i32 %455 to i8
-  switch i8 %456, label %457 [
+471:                                              ; preds = %block_0xc.i
+  %472 = and i32 %450, 15
+  %473 = trunc nuw nsw i32 %472 to i8
+  switch i8 %473, label %474 [
     i8 0, label %Handler_0x1a30.exit.i6
-    i8 1, label %462
+    i8 1, label %479
   ]
 
-457:                                              ; preds = %454
-  %458 = add nsw i32 %455, -1
-  %459 = zext nneg i32 %458 to i64
-  %460 = shl nuw nsw i64 %438, %459
-  %461 = trunc i64 %460 to i32
-  br label %462
+474:                                              ; preds = %471
+  %475 = add nsw i32 %472, -1
+  %476 = zext nneg i32 %475 to i64
+  %477 = shl nuw nsw i64 %455, %476
+  %478 = trunc i64 %477 to i32
+  br label %479
 
-462:                                              ; preds = %457, %454
-  %463 = phi i32 [ %461, %457 ], [ %432, %454 ]
-  %464 = shl i32 %463, 1
+479:                                              ; preds = %474, %471
+  %480 = phi i32 [ %478, %474 ], [ %449, %471 ]
+  %481 = shl i32 %480, 1
   br label %Handler_0x1a30.exit.i6
 
-465:                                              ; preds = %block_0xc.i
-  %466 = and i32 %433, 15
-  %467 = trunc nuw nsw i32 %466 to i8
-  switch i8 %467, label %470 [
+482:                                              ; preds = %block_0xc.i
+  %483 = and i32 %450, 15
+  %484 = trunc nuw nsw i32 %483 to i8
+  switch i8 %484, label %487 [
     i8 0, label %Handler_0x1a30.exit.i6
-    i8 1, label %468
+    i8 1, label %485
   ]
 
-468:                                              ; preds = %465
-  %469 = lshr i32 %432, 1
+485:                                              ; preds = %482
+  %486 = lshr i32 %449, 1
   br label %Handler_0x1a30.exit.i6
 
-470:                                              ; preds = %465
-  %471 = add nsw i32 %466, -1
-  %472 = zext nneg i32 %471 to i64
-  %473 = lshr i64 %438, %472
-  %474 = lshr i64 %473, 1
-  %475 = trunc nuw nsw i64 %474 to i32
+487:                                              ; preds = %482
+  %488 = add nsw i32 %483, -1
+  %489 = zext nneg i32 %488 to i64
+  %490 = lshr i64 %455, %489
+  %491 = lshr i64 %490, 1
+  %492 = trunc nuw nsw i64 %491 to i32
   br label %Handler_0x1a30.exit.i6
 
-476:                                              ; preds = %block_0xc.i
+493:                                              ; preds = %block_0xc.i
   unreachable
 
-Handler_0x1a30.exit.i6:                           ; preds = %470, %468, %465, %462, %454, %451, %449, %447, %445, %443, %441
-  %477 = phi i32 [ %469, %468 ], [ %442, %441 ], [ %444, %443 ], [ %446, %445 ], [ %448, %447 ], [ %450, %449 ], [ %453, %451 ], [ %432, %454 ], [ %464, %462 ], [ %432, %465 ], [ %475, %470 ]
-  store i32 %477, ptr %14, align 1, !alias.scope !2748
-  store i32 %60, ptr %58, align 1, !alias.scope !2751
-  %478 = icmp ugt i32 %430, %429
-  br i1 %478, label %inst_0x1dba.i.i13, label %Handler_0x1d90.exit.i7
+Handler_0x1a30.exit.i6:                           ; preds = %487, %485, %482, %479, %471, %468, %466, %464, %462, %460, %458
+  %494 = phi i32 [ %486, %485 ], [ %459, %458 ], [ %461, %460 ], [ %463, %462 ], [ %465, %464 ], [ %467, %466 ], [ %470, %468 ], [ %449, %471 ], [ %481, %479 ], [ %449, %482 ], [ %492, %487 ]
+  store i32 %494, ptr %14, align 1, !alias.scope !2910
+  store i32 %447, ptr %58, align 1, !alias.scope !2913
+  %495 = icmp ugt i32 %446, %445
+  br i1 %495, label %inst_0x1dba.i.i13, label %Handler_0x1d90.exit.i7
 
 inst_0x1dba.i.i13:                                ; preds = %Handler_0x1a30.exit.i6
   tail call void @exit(i32 1) #15
   unreachable
 
 Handler_0x1d90.exit.i7:                           ; preds = %Handler_0x1a30.exit.i6
-  %479 = load i64, ptr %66, align 1, !alias.scope !2754
-  %480 = load i32, ptr %68, align 1, !alias.scope !2757
-  %481 = trunc i32 %480 to i16
-  %482 = getelementptr inbounds nuw i8, ptr %4, i64 %479
-  store i16 %481, ptr %482, align 1, !alias.scope !2760
-  %483 = load i16, ptr %435, align 1, !alias.scope !2763
-  %484 = zext i16 %483 to i32
-  store i32 %484, ptr %388, align 1, !alias.scope !2766
-  %485 = load i64, ptr %389, align 1, !alias.scope !2769
-  %486 = getelementptr inbounds nuw i8, ptr %4, i64 %485
-  %487 = load i16, ptr %486, align 1, !alias.scope !2772
-  %488 = zext i16 %487 to i32
-  store i32 %488, ptr %390, align 1, !alias.scope !2775
-  store i32 2, ptr %192, align 1, !alias.scope !2778
-  %489 = load i32, ptr %193, align 1, !alias.scope !2781
-  %490 = load i32, ptr %391, align 1, !alias.scope !2784
-  %491 = zext i32 %490 to i64
-  %492 = load i64, ptr %392, align 1, !alias.scope !2787
-  %493 = add i64 %492, -6368
-  %494 = tail call i64 @llvm.fshl.i64(i64 %493, i64 %493, i64 60)
-  switch i64 %494, label %530 [
-    i64 0, label %495
-    i64 1, label %497
-    i64 2, label %499
-    i64 3, label %501
-    i64 4, label %503
-    i64 5, label %505
-    i64 6, label %508
-    i64 7, label %519
+  %496 = load i64, ptr %66, align 1, !alias.scope !2916
+  %497 = load i32, ptr %68, align 1, !alias.scope !2919
+  %498 = trunc i32 %497 to i16
+  %499 = getelementptr inbounds nuw i8, ptr %4, i64 %496
+  store i16 %498, ptr %499, align 1, !alias.scope !2922
+  %500 = load i16, ptr %452, align 1, !alias.scope !2925
+  %501 = zext i16 %500 to i32
+  store i32 %501, ptr %388, align 1, !alias.scope !2928
+  %502 = load i64, ptr %389, align 1, !alias.scope !2931
+  %503 = getelementptr inbounds nuw i8, ptr %4, i64 %502
+  %504 = load i16, ptr %503, align 1, !alias.scope !2934
+  %505 = zext i16 %504 to i32
+  store i32 %505, ptr %390, align 1, !alias.scope !2937
+  store i32 2, ptr %192, align 1, !alias.scope !2940
+  %506 = load i32, ptr %193, align 1, !alias.scope !2943
+  %507 = load i32, ptr %391, align 1, !alias.scope !2946
+  %508 = zext i32 %507 to i64
+  %509 = load i64, ptr %392, align 1, !alias.scope !2949
+  %510 = add i64 %509, -6368
+  %511 = tail call i64 @llvm.fshl.i64(i64 %510, i64 %510, i64 60)
+  switch i64 %511, label %547 [
+    i64 0, label %512
+    i64 1, label %514
+    i64 2, label %516
+    i64 3, label %518
+    i64 4, label %520
+    i64 5, label %522
+    i64 6, label %525
+    i64 7, label %536
   ]
 
-495:                                              ; preds = %Handler_0x1d90.exit.i7
-  %496 = add i32 %490, %489
+512:                                              ; preds = %Handler_0x1d90.exit.i7
+  %513 = add i32 %507, %506
   br label %Handler_0x1a30.exit1.i8
 
-497:                                              ; preds = %Handler_0x1d90.exit.i7
-  %498 = sub i32 %490, %489
+514:                                              ; preds = %Handler_0x1d90.exit.i7
+  %515 = sub i32 %507, %506
   br label %Handler_0x1a30.exit1.i8
 
-499:                                              ; preds = %Handler_0x1d90.exit.i7
-  %500 = and i32 %490, %489
+516:                                              ; preds = %Handler_0x1d90.exit.i7
+  %517 = and i32 %507, %506
   br label %Handler_0x1a30.exit1.i8
 
-501:                                              ; preds = %Handler_0x1d90.exit.i7
-  %502 = or i32 %490, %489
+518:                                              ; preds = %Handler_0x1d90.exit.i7
+  %519 = or i32 %507, %506
   br label %Handler_0x1a30.exit1.i8
 
-503:                                              ; preds = %Handler_0x1d90.exit.i7
-  %504 = xor i32 %490, %489
+520:                                              ; preds = %Handler_0x1d90.exit.i7
+  %521 = xor i32 %507, %506
   br label %Handler_0x1a30.exit1.i8
 
-505:                                              ; preds = %Handler_0x1d90.exit.i7
-  %506 = and i32 %490, 65535
-  %507 = xor i32 %506, 65535
+522:                                              ; preds = %Handler_0x1d90.exit.i7
+  %523 = and i32 %507, 65535
+  %524 = xor i32 %523, 65535
   br label %Handler_0x1a30.exit1.i8
 
-508:                                              ; preds = %Handler_0x1d90.exit.i7
-  %509 = and i32 %489, 15
-  %510 = trunc nuw nsw i32 %509 to i8
-  switch i8 %510, label %511 [
+525:                                              ; preds = %Handler_0x1d90.exit.i7
+  %526 = and i32 %506, 15
+  %527 = trunc nuw nsw i32 %526 to i8
+  switch i8 %527, label %528 [
     i8 0, label %Handler_0x1a30.exit1.i8
-    i8 1, label %516
+    i8 1, label %533
   ]
 
-511:                                              ; preds = %508
-  %512 = add nsw i32 %509, -1
-  %513 = zext nneg i32 %512 to i64
-  %514 = shl nuw nsw i64 %491, %513
-  %515 = trunc i64 %514 to i32
-  br label %516
+528:                                              ; preds = %525
+  %529 = add nsw i32 %526, -1
+  %530 = zext nneg i32 %529 to i64
+  %531 = shl nuw nsw i64 %508, %530
+  %532 = trunc i64 %531 to i32
+  br label %533
 
-516:                                              ; preds = %511, %508
-  %517 = phi i32 [ %515, %511 ], [ %490, %508 ]
-  %518 = shl i32 %517, 1
+533:                                              ; preds = %528, %525
+  %534 = phi i32 [ %532, %528 ], [ %507, %525 ]
+  %535 = shl i32 %534, 1
   br label %Handler_0x1a30.exit1.i8
 
-519:                                              ; preds = %Handler_0x1d90.exit.i7
-  %520 = and i32 %489, 15
-  %521 = trunc nuw nsw i32 %520 to i8
-  switch i8 %521, label %524 [
+536:                                              ; preds = %Handler_0x1d90.exit.i7
+  %537 = and i32 %506, 15
+  %538 = trunc nuw nsw i32 %537 to i8
+  switch i8 %538, label %541 [
     i8 0, label %Handler_0x1a30.exit1.i8
-    i8 1, label %522
+    i8 1, label %539
   ]
 
-522:                                              ; preds = %519
-  %523 = lshr i32 %490, 1
+539:                                              ; preds = %536
+  %540 = lshr i32 %507, 1
   br label %Handler_0x1a30.exit1.i8
 
-524:                                              ; preds = %519
-  %525 = add nsw i32 %520, -1
-  %526 = zext nneg i32 %525 to i64
-  %527 = lshr i64 %491, %526
-  %528 = lshr i64 %527, 1
-  %529 = trunc nuw nsw i64 %528 to i32
+541:                                              ; preds = %536
+  %542 = add nsw i32 %537, -1
+  %543 = zext nneg i32 %542 to i64
+  %544 = lshr i64 %508, %543
+  %545 = lshr i64 %544, 1
+  %546 = trunc nuw nsw i64 %545 to i32
   br label %Handler_0x1a30.exit1.i8
 
-530:                                              ; preds = %Handler_0x1d90.exit.i7
+547:                                              ; preds = %Handler_0x1d90.exit.i7
   unreachable
 
-Handler_0x1a30.exit1.i8:                          ; preds = %524, %522, %519, %516, %508, %505, %503, %501, %499, %497, %495
-  %531 = phi i32 [ %523, %522 ], [ %496, %495 ], [ %498, %497 ], [ %500, %499 ], [ %502, %501 ], [ %504, %503 ], [ %507, %505 ], [ %490, %508 ], [ %518, %516 ], [ %490, %519 ], [ %529, %524 ]
-  store i32 %531, ptr %391, align 1, !alias.scope !2790
-  %532 = load i32, ptr %393, align 1, !alias.scope !2793
-  %533 = and i32 %532, 255
-  store i32 %533, ptr %393, align 1, !alias.scope !2796
-  %534 = load i32, ptr %394, align 1, !alias.scope !2799
-  %535 = zext i32 %534 to i64
-  %536 = add nuw nsw i64 %535, 2
-  %537 = load i32, ptr %395, align 1, !alias.scope !2802
-  %538 = zext i32 %537 to i64
-  %539 = icmp samesign ugt i64 %536, %538
-  br i1 %539, label %inst_0x1dba.i2.i12, label %Handler_0x1d90.exit3.i9
+Handler_0x1a30.exit1.i8:                          ; preds = %541, %539, %536, %533, %525, %522, %520, %518, %516, %514, %512
+  %548 = phi i32 [ %540, %539 ], [ %513, %512 ], [ %515, %514 ], [ %517, %516 ], [ %519, %518 ], [ %521, %520 ], [ %524, %522 ], [ %507, %525 ], [ %535, %533 ], [ %507, %536 ], [ %546, %541 ]
+  store i32 %548, ptr %391, align 1, !alias.scope !2952
+  %549 = load i32, ptr %393, align 1, !alias.scope !2955
+  %550 = and i32 %549, 255
+  store i32 %550, ptr %393, align 1, !alias.scope !2958
+  %551 = load i32, ptr %394, align 1, !alias.scope !2961
+  %552 = zext i32 %551 to i64
+  %553 = add nuw nsw i64 %552, 2
+  %554 = load i32, ptr %395, align 1, !alias.scope !2964
+  %555 = zext i32 %554 to i64
+  %556 = icmp samesign ugt i64 %553, %555
+  br i1 %556, label %inst_0x1dba.i2.i12, label %Handler_0x1d90.exit3.i9
 
 inst_0x1dba.i2.i12:                               ; preds = %Handler_0x1a30.exit1.i8
   tail call void @exit(i32 1) #15
   unreachable
 
 Handler_0x1d90.exit3.i9:                          ; preds = %Handler_0x1a30.exit1.i8
-  %540 = load i64, ptr %396, align 1, !alias.scope !2805
-  %541 = load i32, ptr %397, align 1, !alias.scope !2808
-  %542 = zext i32 %541 to i64
-  %543 = load i32, ptr %398, align 1, !alias.scope !2811
-  %544 = trunc i32 %543 to i8
-  %545 = getelementptr i8, ptr %4, i64 %540
-  %546 = getelementptr i8, ptr %545, i64 %542
-  store i8 %544, ptr %546, align 1, !alias.scope !2814
-  %547 = zext i32 %531 to i64
-  switch i64 %440, label %583 [
-    i64 0, label %548
-    i64 1, label %550
-    i64 2, label %552
-    i64 3, label %554
-    i64 4, label %556
-    i64 5, label %558
-    i64 6, label %561
-    i64 7, label %572
+  %557 = load i64, ptr %396, align 1, !alias.scope !2967
+  %558 = load i32, ptr %397, align 1, !alias.scope !2970
+  %559 = zext i32 %558 to i64
+  %560 = load i32, ptr %398, align 1, !alias.scope !2973
+  %561 = trunc i32 %560 to i8
+  %562 = getelementptr i8, ptr %4, i64 %557
+  %563 = getelementptr i8, ptr %562, i64 %559
+  store i8 %561, ptr %563, align 1, !alias.scope !2976
+  %564 = zext i32 %548 to i64
+  switch i64 %457, label %600 [
+    i64 0, label %565
+    i64 1, label %567
+    i64 2, label %569
+    i64 3, label %571
+    i64 4, label %573
+    i64 5, label %575
+    i64 6, label %578
+    i64 7, label %589
   ]
 
-548:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %549 = add i32 %531, %489
+565:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %566 = add i32 %548, %506
   br label %Handler_0x1a30.exit4.i10
 
-550:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %551 = sub i32 %531, %489
+567:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %568 = sub i32 %548, %506
   br label %Handler_0x1a30.exit4.i10
 
-552:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %553 = and i32 %531, %489
+569:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %570 = and i32 %548, %506
   br label %Handler_0x1a30.exit4.i10
 
-554:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %555 = or i32 %531, %489
+571:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %572 = or i32 %548, %506
   br label %Handler_0x1a30.exit4.i10
 
-556:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %557 = xor i32 %531, %489
+573:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %574 = xor i32 %548, %506
   br label %Handler_0x1a30.exit4.i10
 
-558:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %559 = and i32 %531, 65535
-  %560 = xor i32 %559, 65535
+575:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %576 = and i32 %548, 65535
+  %577 = xor i32 %576, 65535
   br label %Handler_0x1a30.exit4.i10
 
-561:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %562 = and i32 %489, 15
-  %563 = trunc nuw nsw i32 %562 to i8
-  switch i8 %563, label %564 [
+578:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %579 = and i32 %506, 15
+  %580 = trunc nuw nsw i32 %579 to i8
+  switch i8 %580, label %581 [
     i8 0, label %Handler_0x1a30.exit4.i10
-    i8 1, label %569
+    i8 1, label %586
   ]
 
-564:                                              ; preds = %561
-  %565 = add nsw i32 %562, -1
-  %566 = zext nneg i32 %565 to i64
-  %567 = shl nuw nsw i64 %547, %566
-  %568 = trunc i64 %567 to i32
-  br label %569
+581:                                              ; preds = %578
+  %582 = add nsw i32 %579, -1
+  %583 = zext nneg i32 %582 to i64
+  %584 = shl nuw nsw i64 %564, %583
+  %585 = trunc i64 %584 to i32
+  br label %586
 
-569:                                              ; preds = %564, %561
-  %570 = phi i32 [ %568, %564 ], [ %531, %561 ]
-  %571 = shl i32 %570, 1
+586:                                              ; preds = %581, %578
+  %587 = phi i32 [ %585, %581 ], [ %548, %578 ]
+  %588 = shl i32 %587, 1
   br label %Handler_0x1a30.exit4.i10
 
-572:                                              ; preds = %Handler_0x1d90.exit3.i9
-  %573 = and i32 %489, 15
-  %574 = trunc nuw nsw i32 %573 to i8
-  switch i8 %574, label %577 [
+589:                                              ; preds = %Handler_0x1d90.exit3.i9
+  %590 = and i32 %506, 15
+  %591 = trunc nuw nsw i32 %590 to i8
+  switch i8 %591, label %594 [
     i8 0, label %Handler_0x1a30.exit4.i10
-    i8 1, label %575
+    i8 1, label %592
   ]
 
-575:                                              ; preds = %572
-  %576 = lshr i32 %531, 1
+592:                                              ; preds = %589
+  %593 = lshr i32 %548, 1
   br label %Handler_0x1a30.exit4.i10
 
-577:                                              ; preds = %572
-  %578 = add nsw i32 %573, -1
-  %579 = zext nneg i32 %578 to i64
-  %580 = lshr i64 %547, %579
-  %581 = lshr i64 %580, 1
-  %582 = trunc nuw nsw i64 %581 to i32
+594:                                              ; preds = %589
+  %595 = add nsw i32 %590, -1
+  %596 = zext nneg i32 %595 to i64
+  %597 = lshr i64 %564, %596
+  %598 = lshr i64 %597, 1
+  %599 = trunc nuw nsw i64 %598 to i32
   br label %Handler_0x1a30.exit4.i10
 
-583:                                              ; preds = %Handler_0x1d90.exit3.i9
+600:                                              ; preds = %Handler_0x1d90.exit3.i9
   unreachable
 
-Handler_0x1a30.exit4.i10:                         ; preds = %577, %575, %572, %569, %561, %558, %556, %554, %552, %550, %548
-  %584 = phi i32 [ %576, %575 ], [ %549, %548 ], [ %551, %550 ], [ %553, %552 ], [ %555, %554 ], [ %557, %556 ], [ %560, %558 ], [ %531, %561 ], [ %571, %569 ], [ %531, %572 ], [ %582, %577 ]
-  store i32 %584, ptr %233, align 1, !alias.scope !2817
-  store i32 8, ptr %192, align 1, !alias.scope !2820
-  %585 = zext i32 %428 to i64
-  %586 = load i64, ptr %399, align 1, !alias.scope !2823
-  %587 = add i64 %586, -6368
-  %588 = tail call i64 @llvm.fshl.i64(i64 %587, i64 %587, i64 60)
-  switch i64 %588, label %624 [
-    i64 0, label %589
-    i64 1, label %591
-    i64 2, label %593
-    i64 3, label %595
-    i64 4, label %597
-    i64 5, label %599
-    i64 6, label %602
-    i64 7, label %613
+Handler_0x1a30.exit4.i10:                         ; preds = %594, %592, %589, %586, %578, %575, %573, %571, %569, %567, %565
+  %601 = phi i32 [ %593, %592 ], [ %566, %565 ], [ %568, %567 ], [ %570, %569 ], [ %572, %571 ], [ %574, %573 ], [ %577, %575 ], [ %548, %578 ], [ %588, %586 ], [ %548, %589 ], [ %599, %594 ]
+  store i32 %601, ptr %233, align 1, !alias.scope !2979
+  store i32 8, ptr %192, align 1, !alias.scope !2982
+  %602 = zext i32 %444 to i64
+  %603 = load i64, ptr %399, align 1, !alias.scope !2985
+  %604 = add i64 %603, -6368
+  %605 = tail call i64 @llvm.fshl.i64(i64 %604, i64 %604, i64 60)
+  switch i64 %605, label %641 [
+    i64 0, label %606
+    i64 1, label %608
+    i64 2, label %610
+    i64 3, label %612
+    i64 4, label %614
+    i64 5, label %616
+    i64 6, label %619
+    i64 7, label %630
   ]
 
-589:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %590 = add i32 %489, %428
+606:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %607 = add i32 %506, %444
   br label %Handler_0x1a30.exit5.i11
 
-591:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %592 = sub i32 %428, %489
+608:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %609 = sub i32 %444, %506
   br label %Handler_0x1a30.exit5.i11
 
-593:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %594 = and i32 %489, %428
+610:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %611 = and i32 %506, %444
   br label %Handler_0x1a30.exit5.i11
 
-595:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %596 = or i32 %489, %428
+612:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %613 = or i32 %506, %444
   br label %Handler_0x1a30.exit5.i11
 
-597:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %598 = xor i32 %489, %428
+614:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %615 = xor i32 %506, %444
   br label %Handler_0x1a30.exit5.i11
 
-599:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %600 = and i32 %428, 65535
-  %601 = xor i32 %600, 65535
+616:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %617 = and i32 %444, 65535
+  %618 = xor i32 %617, 65535
   br label %Handler_0x1a30.exit5.i11
 
-602:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %603 = and i32 %489, 15
-  %604 = trunc nuw nsw i32 %603 to i8
-  switch i8 %604, label %605 [
+619:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %620 = and i32 %506, 15
+  %621 = trunc nuw nsw i32 %620 to i8
+  switch i8 %621, label %622 [
     i8 0, label %Handler_0x1a30.exit5.i11
-    i8 1, label %610
+    i8 1, label %627
   ]
 
-605:                                              ; preds = %602
-  %606 = add nsw i32 %603, -1
-  %607 = zext nneg i32 %606 to i64
-  %608 = shl nuw nsw i64 %585, %607
-  %609 = trunc i64 %608 to i32
-  br label %610
+622:                                              ; preds = %619
+  %623 = add nsw i32 %620, -1
+  %624 = zext nneg i32 %623 to i64
+  %625 = shl nuw nsw i64 %602, %624
+  %626 = trunc i64 %625 to i32
+  br label %627
 
-610:                                              ; preds = %605, %602
-  %611 = phi i32 [ %609, %605 ], [ %428, %602 ]
-  %612 = shl i32 %611, 1
+627:                                              ; preds = %622, %619
+  %628 = phi i32 [ %626, %622 ], [ %444, %619 ]
+  %629 = shl i32 %628, 1
   br label %Handler_0x1a30.exit5.i11
 
-613:                                              ; preds = %Handler_0x1a30.exit4.i10
-  %614 = and i32 %489, 15
-  %615 = trunc nuw nsw i32 %614 to i8
-  switch i8 %615, label %618 [
+630:                                              ; preds = %Handler_0x1a30.exit4.i10
+  %631 = and i32 %506, 15
+  %632 = trunc nuw nsw i32 %631 to i8
+  switch i8 %632, label %635 [
     i8 0, label %Handler_0x1a30.exit5.i11
-    i8 1, label %616
+    i8 1, label %633
   ]
 
-616:                                              ; preds = %613
-  %617 = lshr i32 %428, 1
+633:                                              ; preds = %630
+  %634 = lshr i32 %444, 1
   br label %Handler_0x1a30.exit5.i11
 
-618:                                              ; preds = %613
-  %619 = add nsw i32 %614, -1
-  %620 = zext nneg i32 %619 to i64
-  %621 = lshr i64 %585, %620
-  %622 = lshr i64 %621, 1
-  %623 = trunc nuw nsw i64 %622 to i32
+635:                                              ; preds = %630
+  %636 = add nsw i32 %631, -1
+  %637 = zext nneg i32 %636 to i64
+  %638 = lshr i64 %602, %637
+  %639 = lshr i64 %638, 1
+  %640 = trunc nuw nsw i64 %639 to i32
   br label %Handler_0x1a30.exit5.i11
 
-624:                                              ; preds = %Handler_0x1a30.exit4.i10
+641:                                              ; preds = %Handler_0x1a30.exit4.i10
   unreachable
 
-Handler_0x1a30.exit5.i11:                         ; preds = %618, %616, %613, %610, %602, %599, %597, %595, %593, %591, %589
-  %625 = phi i32 [ %617, %616 ], [ %590, %589 ], [ %592, %591 ], [ %594, %593 ], [ %596, %595 ], [ %598, %597 ], [ %601, %599 ], [ %428, %602 ], [ %612, %610 ], [ %428, %613 ], [ %623, %618 ]
-  store i32 %625, ptr %193, align 1, !alias.scope !2826
-  %626 = load i64, ptr %396, align 1, !alias.scope !2829
-  %627 = load i32, ptr %400, align 1, !alias.scope !2832
-  %628 = zext i32 %627 to i64
-  %629 = load i32, ptr %401, align 1, !alias.scope !2835
-  %630 = trunc i32 %629 to i8
-  %631 = getelementptr i8, ptr %4, i64 %626
-  %632 = getelementptr i8, ptr %631, i64 %628
-  store i8 %630, ptr %632, align 1, !alias.scope !2838
-  %633 = load i64, ptr %402, align 1, !alias.scope !2841
-  %634 = load i32, ptr %403, align 1, !alias.scope !2844
-  %635 = trunc i32 %634 to i16
-  %636 = getelementptr inbounds nuw i8, ptr %4, i64 %633
-  store i16 %635, ptr %636, align 1, !alias.scope !2847
-  %637 = load i16, ptr %435, align 1, !alias.scope !2850
-  %638 = zext i16 %637 to i32
-  store i32 %638, ptr %10, align 1, !alias.scope !2853
-  store i32 66, ptr %11, align 1, !alias.scope !2856
-  %639 = zext i32 %477 to i64
-  switch i64 %440, label %675 [
-    i64 0, label %640
-    i64 1, label %642
-    i64 2, label %644
-    i64 3, label %646
-    i64 4, label %648
-    i64 5, label %650
-    i64 6, label %653
-    i64 7, label %664
+Handler_0x1a30.exit5.i11:                         ; preds = %635, %633, %630, %627, %619, %616, %614, %612, %610, %608, %606
+  %642 = phi i32 [ %634, %633 ], [ %607, %606 ], [ %609, %608 ], [ %611, %610 ], [ %613, %612 ], [ %615, %614 ], [ %618, %616 ], [ %444, %619 ], [ %629, %627 ], [ %444, %630 ], [ %640, %635 ]
+  store i32 %642, ptr %193, align 1, !alias.scope !2988
+  %643 = load i64, ptr %396, align 1, !alias.scope !2991
+  %644 = load i32, ptr %400, align 1, !alias.scope !2994
+  %645 = zext i32 %644 to i64
+  %646 = load i32, ptr %401, align 1, !alias.scope !2997
+  %647 = trunc i32 %646 to i8
+  %648 = getelementptr i8, ptr %4, i64 %643
+  %649 = getelementptr i8, ptr %648, i64 %645
+  store i8 %647, ptr %649, align 1, !alias.scope !3000
+  %650 = load i64, ptr %402, align 1, !alias.scope !3003
+  %651 = load i32, ptr %403, align 1, !alias.scope !3006
+  %652 = trunc i32 %651 to i16
+  %653 = getelementptr inbounds nuw i8, ptr %4, i64 %650
+  store i16 %652, ptr %653, align 1, !alias.scope !3009
+  %654 = load i16, ptr %452, align 1, !alias.scope !3012
+  %655 = zext i16 %654 to i32
+  store i32 %655, ptr %10, align 1, !alias.scope !3015
+  store i32 66, ptr %11, align 1, !alias.scope !3018
+  %656 = zext i32 %494 to i64
+  switch i64 %457, label %692 [
+    i64 0, label %657
+    i64 1, label %659
+    i64 2, label %661
+    i64 3, label %663
+    i64 4, label %665
+    i64 5, label %667
+    i64 6, label %670
+    i64 7, label %681
   ]
 
-640:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %641 = add i32 %477, %433
+657:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %658 = add i32 %494, %450
   br label %Handler_0x1a30.exit6.i
 
-642:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %643 = sub i32 %477, %433
+659:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %660 = sub i32 %494, %450
   br label %Handler_0x1a30.exit6.i
 
-644:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %645 = and i32 %477, %433
+661:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %662 = and i32 %494, %450
   br label %Handler_0x1a30.exit6.i
 
-646:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %647 = or i32 %477, %433
+663:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %664 = or i32 %494, %450
   br label %Handler_0x1a30.exit6.i
 
-648:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %649 = xor i32 %477, %433
+665:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %666 = xor i32 %494, %450
   br label %Handler_0x1a30.exit6.i
 
-650:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %651 = and i32 %477, 65535
-  %652 = xor i32 %651, 65535
+667:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %668 = and i32 %494, 65535
+  %669 = xor i32 %668, 65535
   br label %Handler_0x1a30.exit6.i
 
-653:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %654 = and i32 %433, 15
-  %655 = trunc nuw nsw i32 %654 to i8
-  switch i8 %655, label %656 [
+670:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %671 = and i32 %450, 15
+  %672 = trunc nuw nsw i32 %671 to i8
+  switch i8 %672, label %673 [
     i8 0, label %Handler_0x1a30.exit6.i
-    i8 1, label %661
+    i8 1, label %678
   ]
 
-656:                                              ; preds = %653
-  %657 = add nsw i32 %654, -1
-  %658 = zext nneg i32 %657 to i64
-  %659 = shl nuw nsw i64 %639, %658
-  %660 = trunc i64 %659 to i32
-  br label %661
+673:                                              ; preds = %670
+  %674 = add nsw i32 %671, -1
+  %675 = zext nneg i32 %674 to i64
+  %676 = shl nuw nsw i64 %656, %675
+  %677 = trunc i64 %676 to i32
+  br label %678
 
-661:                                              ; preds = %656, %653
-  %662 = phi i32 [ %660, %656 ], [ %477, %653 ]
-  %663 = shl i32 %662, 1
+678:                                              ; preds = %673, %670
+  %679 = phi i32 [ %677, %673 ], [ %494, %670 ]
+  %680 = shl i32 %679, 1
   br label %Handler_0x1a30.exit6.i
 
-664:                                              ; preds = %Handler_0x1a30.exit5.i11
-  %665 = and i32 %433, 15
-  %666 = trunc nuw nsw i32 %665 to i8
-  switch i8 %666, label %669 [
+681:                                              ; preds = %Handler_0x1a30.exit5.i11
+  %682 = and i32 %450, 15
+  %683 = trunc nuw nsw i32 %682 to i8
+  switch i8 %683, label %686 [
     i8 0, label %Handler_0x1a30.exit6.i
-    i8 1, label %667
+    i8 1, label %684
   ]
 
-667:                                              ; preds = %664
-  %668 = lshr i32 %477, 1
+684:                                              ; preds = %681
+  %685 = lshr i32 %494, 1
   br label %Handler_0x1a30.exit6.i
 
-669:                                              ; preds = %664
-  %670 = add nsw i32 %665, -1
-  %671 = zext nneg i32 %670 to i64
-  %672 = lshr i64 %639, %671
-  %673 = lshr i64 %672, 1
-  %674 = trunc nuw nsw i64 %673 to i32
+686:                                              ; preds = %681
+  %687 = add nsw i32 %682, -1
+  %688 = zext nneg i32 %687 to i64
+  %689 = lshr i64 %656, %688
+  %690 = lshr i64 %689, 1
+  %691 = trunc nuw nsw i64 %690 to i32
   br label %Handler_0x1a30.exit6.i
 
-675:                                              ; preds = %Handler_0x1a30.exit5.i11
+692:                                              ; preds = %Handler_0x1a30.exit5.i11
   unreachable
 
-Handler_0x1a30.exit6.i:                           ; preds = %669, %667, %664, %661, %653, %650, %648, %646, %644, %642, %640
-  %676 = phi i32 [ %668, %667 ], [ %641, %640 ], [ %643, %642 ], [ %645, %644 ], [ %647, %646 ], [ %649, %648 ], [ %652, %650 ], [ %477, %653 ], [ %663, %661 ], [ %477, %664 ], [ %674, %669 ]
-  store i32 %676, ptr %14, align 1, !alias.scope !2859
-  store i32 %60, ptr %58, align 1, !alias.scope !2862
-  %677 = icmp ult i32 %430, %429
-  br i1 %677, label %__block_stub_0.22.exit, label %inst_0x1dba.i7.i
+Handler_0x1a30.exit6.i:                           ; preds = %686, %684, %681, %678, %670, %667, %665, %663, %661, %659, %657
+  %693 = phi i32 [ %685, %684 ], [ %658, %657 ], [ %660, %659 ], [ %662, %661 ], [ %664, %663 ], [ %666, %665 ], [ %669, %667 ], [ %494, %670 ], [ %680, %678 ], [ %494, %681 ], [ %691, %686 ]
+  store i32 %693, ptr %14, align 1, !alias.scope !3021
+  store i32 %447, ptr %58, align 1, !alias.scope !3024
+  %694 = icmp ult i32 %446, %445
+  br i1 %694, label %__block_stub_0.22.exit, label %inst_0x1dba.i7.i
 
 inst_0x1dba.i7.i:                                 ; preds = %Handler_0x1a30.exit6.i
   tail call void @exit(i32 1) #15
   unreachable
 
 __block_stub_0.22.exit:                           ; preds = %Handler_0x1a30.exit6.i
-  %678 = load i64, ptr %66, align 1, !alias.scope !2865
-  %679 = load i32, ptr %68, align 1, !alias.scope !2868
-  %680 = trunc i32 %679 to i16
-  %681 = getelementptr inbounds nuw i8, ptr %4, i64 %678
-  store i16 %680, ptr %681, align 1, !alias.scope !2871
-  store i16 12, ptr %0, align 2, !alias.scope !2583
-  store i16 14, ptr %1, align 2, !alias.scope !2583
-  store i16 66, ptr %2, align 2, !alias.scope !2583
-  store i16 2, ptr %3, align 2, !alias.scope !2583
-  store i16 81, ptr %4, align 2, !alias.scope !2583
-  %682 = load i16, ptr %435, align 1, !alias.scope !2874
-  %683 = zext i16 %682 to i32
-  store i32 %683, ptr %10, align 1, !alias.scope !2877
-  store i32 2, ptr %11, align 1, !alias.scope !2880
-  %684 = zext i32 %676 to i64
-  switch i64 %440, label %720 [
-    i64 0, label %685
-    i64 1, label %687
-    i64 2, label %689
-    i64 3, label %691
-    i64 4, label %693
-    i64 5, label %695
-    i64 6, label %698
-    i64 7, label %709
+  %695 = load i64, ptr %66, align 1, !alias.scope !3027
+  %696 = load i32, ptr %68, align 1, !alias.scope !3030
+  %697 = trunc i32 %696 to i16
+  %698 = getelementptr inbounds nuw i8, ptr %4, i64 %695
+  store i16 %697, ptr %698, align 1, !alias.scope !3033
+  store i16 12, ptr %0, align 2, !alias.scope !2745
+  store i16 14, ptr %1, align 2, !alias.scope !2745
+  store i16 66, ptr %2, align 2, !alias.scope !2745
+  store i16 2, ptr %3, align 2, !alias.scope !2745
+  store i16 81, ptr %4, align 2, !alias.scope !2745
+  %699 = load i16, ptr %452, align 1, !alias.scope !3036
+  %700 = zext i16 %699 to i32
+  store i32 %700, ptr %10, align 1, !alias.scope !3039
+  store i32 2, ptr %11, align 1, !alias.scope !3042
+  %701 = zext i32 %693 to i64
+  switch i64 %457, label %737 [
+    i64 0, label %702
+    i64 1, label %704
+    i64 2, label %706
+    i64 3, label %708
+    i64 4, label %710
+    i64 5, label %712
+    i64 6, label %715
+    i64 7, label %726
   ]
 
-685:                                              ; preds = %__block_stub_0.22.exit
-  %686 = add i32 %676, %433
+702:                                              ; preds = %__block_stub_0.22.exit
+  %703 = add i32 %693, %450
   br label %Handler_0x1d90.exit.i15
 
-687:                                              ; preds = %__block_stub_0.22.exit
-  %688 = sub i32 %676, %433
+704:                                              ; preds = %__block_stub_0.22.exit
+  %705 = sub i32 %693, %450
   br label %Handler_0x1d90.exit.i15
 
-689:                                              ; preds = %__block_stub_0.22.exit
-  %690 = and i32 %676, %433
+706:                                              ; preds = %__block_stub_0.22.exit
+  %707 = and i32 %693, %450
   br label %Handler_0x1d90.exit.i15
 
-691:                                              ; preds = %__block_stub_0.22.exit
-  %692 = or i32 %676, %433
+708:                                              ; preds = %__block_stub_0.22.exit
+  %709 = or i32 %693, %450
   br label %Handler_0x1d90.exit.i15
 
-693:                                              ; preds = %__block_stub_0.22.exit
-  %694 = xor i32 %676, %433
+710:                                              ; preds = %__block_stub_0.22.exit
+  %711 = xor i32 %693, %450
   br label %Handler_0x1d90.exit.i15
 
-695:                                              ; preds = %__block_stub_0.22.exit
-  %696 = and i32 %676, 65535
-  %697 = xor i32 %696, 65535
+712:                                              ; preds = %__block_stub_0.22.exit
+  %713 = and i32 %693, 65535
+  %714 = xor i32 %713, 65535
   br label %Handler_0x1d90.exit.i15
 
-698:                                              ; preds = %__block_stub_0.22.exit
-  %699 = and i32 %433, 15
-  %700 = trunc nuw nsw i32 %699 to i8
-  switch i8 %700, label %701 [
+715:                                              ; preds = %__block_stub_0.22.exit
+  %716 = and i32 %450, 15
+  %717 = trunc nuw nsw i32 %716 to i8
+  switch i8 %717, label %718 [
     i8 0, label %Handler_0x1d90.exit.i15
-    i8 1, label %706
+    i8 1, label %723
   ]
 
-701:                                              ; preds = %698
-  %702 = add nsw i32 %699, -1
-  %703 = zext nneg i32 %702 to i64
-  %704 = shl nuw nsw i64 %684, %703
-  %705 = trunc i64 %704 to i32
-  br label %706
+718:                                              ; preds = %715
+  %719 = add nsw i32 %716, -1
+  %720 = zext nneg i32 %719 to i64
+  %721 = shl nuw nsw i64 %701, %720
+  %722 = trunc i64 %721 to i32
+  br label %723
 
-706:                                              ; preds = %701, %698
-  %707 = phi i32 [ %705, %701 ], [ %676, %698 ]
-  %708 = shl i32 %707, 1
+723:                                              ; preds = %718, %715
+  %724 = phi i32 [ %722, %718 ], [ %693, %715 ]
+  %725 = shl i32 %724, 1
   br label %Handler_0x1d90.exit.i15
 
-709:                                              ; preds = %__block_stub_0.22.exit
-  %710 = and i32 %433, 15
-  %711 = trunc nuw nsw i32 %710 to i8
-  switch i8 %711, label %714 [
+726:                                              ; preds = %__block_stub_0.22.exit
+  %727 = and i32 %450, 15
+  %728 = trunc nuw nsw i32 %727 to i8
+  switch i8 %728, label %731 [
     i8 0, label %Handler_0x1d90.exit.i15
-    i8 1, label %712
+    i8 1, label %729
   ]
 
-712:                                              ; preds = %709
-  %713 = lshr i32 %676, 1
+729:                                              ; preds = %726
+  %730 = lshr i32 %693, 1
   br label %Handler_0x1d90.exit.i15
 
-714:                                              ; preds = %709
-  %715 = add nsw i32 %710, -1
-  %716 = zext nneg i32 %715 to i64
-  %717 = lshr i64 %684, %716
-  %718 = lshr i64 %717, 1
-  %719 = trunc nuw nsw i64 %718 to i32
+731:                                              ; preds = %726
+  %732 = add nsw i32 %727, -1
+  %733 = zext nneg i32 %732 to i64
+  %734 = lshr i64 %701, %733
+  %735 = lshr i64 %734, 1
+  %736 = trunc nuw nsw i64 %735 to i32
   br label %Handler_0x1d90.exit.i15
 
-720:                                              ; preds = %__block_stub_0.22.exit
+737:                                              ; preds = %__block_stub_0.22.exit
   unreachable
 
-Handler_0x1d90.exit.i15:                          ; preds = %685, %687, %689, %691, %693, %695, %698, %706, %709, %712, %714
-  %721 = phi i32 [ %713, %712 ], [ %686, %685 ], [ %688, %687 ], [ %690, %689 ], [ %692, %691 ], [ %694, %693 ], [ %697, %695 ], [ %676, %698 ], [ %708, %706 ], [ %676, %709 ], [ %719, %714 ]
-  store i32 %721, ptr %14, align 1, !alias.scope !2883
-  store i32 %60, ptr %58, align 1, !alias.scope !2886
-  %722 = load i64, ptr %66, align 1, !alias.scope !2889
-  %723 = load i32, ptr %68, align 1, !alias.scope !2892
-  %724 = trunc i32 %723 to i16
-  %725 = getelementptr inbounds nuw i8, ptr %4, i64 %722
-  store i16 %724, ptr %725, align 1, !alias.scope !2895
-  %726 = load i16, ptr %404, align 1, !alias.scope !2898
-  %727 = zext i16 %726 to i32
-  %728 = load i16, ptr %486, align 1, !alias.scope !2901
-  %729 = zext i16 %728 to i32
-  store i32 %729, ptr %390, align 1, !alias.scope !2904
-  switch i64 %494, label %765 [
-    i64 0, label %730
-    i64 1, label %732
-    i64 2, label %734
-    i64 3, label %736
-    i64 4, label %738
-    i64 5, label %740
-    i64 6, label %743
-    i64 7, label %754
+Handler_0x1d90.exit.i15:                          ; preds = %702, %704, %706, %708, %710, %712, %715, %723, %726, %729, %731
+  %738 = phi i32 [ %730, %729 ], [ %703, %702 ], [ %705, %704 ], [ %707, %706 ], [ %709, %708 ], [ %711, %710 ], [ %714, %712 ], [ %693, %715 ], [ %725, %723 ], [ %693, %726 ], [ %736, %731 ]
+  store i32 %738, ptr %14, align 1, !alias.scope !3045
+  store i32 %447, ptr %58, align 1, !alias.scope !3048
+  %739 = load i64, ptr %66, align 1, !alias.scope !3051
+  %740 = load i32, ptr %68, align 1, !alias.scope !3054
+  %741 = trunc i32 %740 to i16
+  %742 = getelementptr inbounds nuw i8, ptr %4, i64 %739
+  store i16 %741, ptr %742, align 1, !alias.scope !3057
+  %743 = load i16, ptr %404, align 1, !alias.scope !3060
+  %744 = zext i16 %743 to i32
+  %745 = load i16, ptr %503, align 1, !alias.scope !3063
+  %746 = zext i16 %745 to i32
+  store i32 %746, ptr %390, align 1, !alias.scope !3066
+  switch i64 %511, label %782 [
+    i64 0, label %747
+    i64 1, label %749
+    i64 2, label %751
+    i64 3, label %753
+    i64 4, label %755
+    i64 5, label %757
+    i64 6, label %760
+    i64 7, label %771
   ]
 
-730:                                              ; preds = %Handler_0x1d90.exit.i15
-  %731 = add i32 %625, %531
+747:                                              ; preds = %Handler_0x1d90.exit.i15
+  %748 = add i32 %642, %548
   br label %Handler_0x1d90.exit3.i17
 
-732:                                              ; preds = %Handler_0x1d90.exit.i15
-  %733 = sub i32 %531, %625
+749:                                              ; preds = %Handler_0x1d90.exit.i15
+  %750 = sub i32 %548, %642
   br label %Handler_0x1d90.exit3.i17
 
-734:                                              ; preds = %Handler_0x1d90.exit.i15
-  %735 = and i32 %625, %531
+751:                                              ; preds = %Handler_0x1d90.exit.i15
+  %752 = and i32 %642, %548
   br label %Handler_0x1d90.exit3.i17
 
-736:                                              ; preds = %Handler_0x1d90.exit.i15
-  %737 = or i32 %625, %531
+753:                                              ; preds = %Handler_0x1d90.exit.i15
+  %754 = or i32 %642, %548
   br label %Handler_0x1d90.exit3.i17
 
-738:                                              ; preds = %Handler_0x1d90.exit.i15
-  %739 = xor i32 %625, %531
+755:                                              ; preds = %Handler_0x1d90.exit.i15
+  %756 = xor i32 %642, %548
   br label %Handler_0x1d90.exit3.i17
 
-740:                                              ; preds = %Handler_0x1d90.exit.i15
-  %741 = and i32 %531, 65535
-  %742 = xor i32 %741, 65535
+757:                                              ; preds = %Handler_0x1d90.exit.i15
+  %758 = and i32 %548, 65535
+  %759 = xor i32 %758, 65535
   br label %Handler_0x1d90.exit3.i17
 
-743:                                              ; preds = %Handler_0x1d90.exit.i15
-  %744 = and i32 %625, 15
-  %745 = trunc nuw nsw i32 %744 to i8
-  switch i8 %745, label %746 [
+760:                                              ; preds = %Handler_0x1d90.exit.i15
+  %761 = and i32 %642, 15
+  %762 = trunc nuw nsw i32 %761 to i8
+  switch i8 %762, label %763 [
     i8 0, label %Handler_0x1d90.exit3.i17
-    i8 1, label %751
+    i8 1, label %768
   ]
 
-746:                                              ; preds = %743
-  %747 = add nsw i32 %744, -1
-  %748 = zext nneg i32 %747 to i64
-  %749 = shl nuw nsw i64 %547, %748
-  %750 = trunc i64 %749 to i32
-  br label %751
+763:                                              ; preds = %760
+  %764 = add nsw i32 %761, -1
+  %765 = zext nneg i32 %764 to i64
+  %766 = shl nuw nsw i64 %564, %765
+  %767 = trunc i64 %766 to i32
+  br label %768
 
-751:                                              ; preds = %746, %743
-  %752 = phi i32 [ %750, %746 ], [ %531, %743 ]
-  %753 = shl i32 %752, 1
+768:                                              ; preds = %763, %760
+  %769 = phi i32 [ %767, %763 ], [ %548, %760 ]
+  %770 = shl i32 %769, 1
   br label %Handler_0x1d90.exit3.i17
 
-754:                                              ; preds = %Handler_0x1d90.exit.i15
-  %755 = and i32 %625, 15
-  %756 = trunc nuw nsw i32 %755 to i8
-  switch i8 %756, label %759 [
+771:                                              ; preds = %Handler_0x1d90.exit.i15
+  %772 = and i32 %642, 15
+  %773 = trunc nuw nsw i32 %772 to i8
+  switch i8 %773, label %776 [
     i8 0, label %Handler_0x1d90.exit3.i17
-    i8 1, label %757
+    i8 1, label %774
   ]
 
-757:                                              ; preds = %754
-  %758 = lshr i32 %531, 1
+774:                                              ; preds = %771
+  %775 = lshr i32 %548, 1
   br label %Handler_0x1d90.exit3.i17
 
-759:                                              ; preds = %754
-  %760 = add nsw i32 %755, -1
-  %761 = zext nneg i32 %760 to i64
-  %762 = lshr i64 %547, %761
-  %763 = lshr i64 %762, 1
-  %764 = trunc nuw nsw i64 %763 to i32
+776:                                              ; preds = %771
+  %777 = add nsw i32 %772, -1
+  %778 = zext nneg i32 %777 to i64
+  %779 = lshr i64 %564, %778
+  %780 = lshr i64 %779, 1
+  %781 = trunc nuw nsw i64 %780 to i32
   br label %Handler_0x1d90.exit3.i17
 
-765:                                              ; preds = %Handler_0x1d90.exit.i15
+782:                                              ; preds = %Handler_0x1d90.exit.i15
   unreachable
 
-Handler_0x1d90.exit3.i17:                         ; preds = %730, %732, %734, %736, %738, %740, %743, %751, %754, %757, %759
-  %766 = phi i32 [ %758, %757 ], [ %731, %730 ], [ %733, %732 ], [ %735, %734 ], [ %737, %736 ], [ %739, %738 ], [ %742, %740 ], [ %531, %743 ], [ %753, %751 ], [ %531, %754 ], [ %764, %759 ]
-  store i32 %766, ptr %391, align 1, !alias.scope !2907
-  store i32 %533, ptr %393, align 1, !alias.scope !2910
-  %767 = load i64, ptr %396, align 1, !alias.scope !2913
-  %768 = load i32, ptr %397, align 1, !alias.scope !2916
-  %769 = zext i32 %768 to i64
-  %770 = load i32, ptr %398, align 1, !alias.scope !2919
-  %771 = trunc i32 %770 to i8
-  %772 = getelementptr i8, ptr %4, i64 %767
-  %773 = getelementptr i8, ptr %772, i64 %769
-  store i8 %771, ptr %773, align 1, !alias.scope !2922
-  %774 = zext i32 %766 to i64
-  switch i64 %440, label %810 [
-    i64 0, label %775
-    i64 1, label %777
-    i64 2, label %779
-    i64 3, label %781
-    i64 4, label %783
-    i64 5, label %785
-    i64 6, label %788
-    i64 7, label %799
+Handler_0x1d90.exit3.i17:                         ; preds = %747, %749, %751, %753, %755, %757, %760, %768, %771, %774, %776
+  %783 = phi i32 [ %775, %774 ], [ %748, %747 ], [ %750, %749 ], [ %752, %751 ], [ %754, %753 ], [ %756, %755 ], [ %759, %757 ], [ %548, %760 ], [ %770, %768 ], [ %548, %771 ], [ %781, %776 ]
+  store i32 %783, ptr %391, align 1, !alias.scope !3069
+  store i32 %550, ptr %393, align 1, !alias.scope !3072
+  %784 = load i64, ptr %396, align 1, !alias.scope !3075
+  %785 = load i32, ptr %397, align 1, !alias.scope !3078
+  %786 = zext i32 %785 to i64
+  %787 = load i32, ptr %398, align 1, !alias.scope !3081
+  %788 = trunc i32 %787 to i8
+  %789 = getelementptr i8, ptr %4, i64 %784
+  %790 = getelementptr i8, ptr %789, i64 %786
+  store i8 %788, ptr %790, align 1, !alias.scope !3084
+  %791 = zext i32 %783 to i64
+  switch i64 %457, label %827 [
+    i64 0, label %792
+    i64 1, label %794
+    i64 2, label %796
+    i64 3, label %798
+    i64 4, label %800
+    i64 5, label %802
+    i64 6, label %805
+    i64 7, label %816
   ]
 
-775:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %776 = add i32 %766, %625
+792:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %793 = add i32 %783, %642
   br label %Handler_0x1a30.exit4.i18
 
-777:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %778 = sub i32 %766, %625
+794:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %795 = sub i32 %783, %642
   br label %Handler_0x1a30.exit4.i18
 
-779:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %780 = and i32 %766, %625
+796:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %797 = and i32 %783, %642
   br label %Handler_0x1a30.exit4.i18
 
-781:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %782 = or i32 %766, %625
+798:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %799 = or i32 %783, %642
   br label %Handler_0x1a30.exit4.i18
 
-783:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %784 = xor i32 %766, %625
+800:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %801 = xor i32 %783, %642
   br label %Handler_0x1a30.exit4.i18
 
-785:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %786 = and i32 %766, 65535
-  %787 = xor i32 %786, 65535
+802:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %803 = and i32 %783, 65535
+  %804 = xor i32 %803, 65535
   br label %Handler_0x1a30.exit4.i18
 
-788:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %789 = and i32 %625, 15
-  %790 = trunc nuw nsw i32 %789 to i8
-  switch i8 %790, label %791 [
+805:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %806 = and i32 %642, 15
+  %807 = trunc nuw nsw i32 %806 to i8
+  switch i8 %807, label %808 [
     i8 0, label %Handler_0x1a30.exit4.i18
-    i8 1, label %796
+    i8 1, label %813
   ]
 
-791:                                              ; preds = %788
-  %792 = add nsw i32 %789, -1
-  %793 = zext nneg i32 %792 to i64
-  %794 = shl nuw nsw i64 %774, %793
-  %795 = trunc i64 %794 to i32
-  br label %796
+808:                                              ; preds = %805
+  %809 = add nsw i32 %806, -1
+  %810 = zext nneg i32 %809 to i64
+  %811 = shl nuw nsw i64 %791, %810
+  %812 = trunc i64 %811 to i32
+  br label %813
 
-796:                                              ; preds = %791, %788
-  %797 = phi i32 [ %795, %791 ], [ %766, %788 ]
-  %798 = shl i32 %797, 1
+813:                                              ; preds = %808, %805
+  %814 = phi i32 [ %812, %808 ], [ %783, %805 ]
+  %815 = shl i32 %814, 1
   br label %Handler_0x1a30.exit4.i18
 
-799:                                              ; preds = %Handler_0x1d90.exit3.i17
-  %800 = and i32 %625, 15
-  %801 = trunc nuw nsw i32 %800 to i8
-  switch i8 %801, label %804 [
+816:                                              ; preds = %Handler_0x1d90.exit3.i17
+  %817 = and i32 %642, 15
+  %818 = trunc nuw nsw i32 %817 to i8
+  switch i8 %818, label %821 [
     i8 0, label %Handler_0x1a30.exit4.i18
-    i8 1, label %802
+    i8 1, label %819
   ]
 
-802:                                              ; preds = %799
-  %803 = lshr i32 %766, 1
+819:                                              ; preds = %816
+  %820 = lshr i32 %783, 1
   br label %Handler_0x1a30.exit4.i18
 
-804:                                              ; preds = %799
-  %805 = add nsw i32 %800, -1
-  %806 = zext nneg i32 %805 to i64
-  %807 = lshr i64 %774, %806
-  %808 = lshr i64 %807, 1
-  %809 = trunc nuw nsw i64 %808 to i32
+821:                                              ; preds = %816
+  %822 = add nsw i32 %817, -1
+  %823 = zext nneg i32 %822 to i64
+  %824 = lshr i64 %791, %823
+  %825 = lshr i64 %824, 1
+  %826 = trunc nuw nsw i64 %825 to i32
   br label %Handler_0x1a30.exit4.i18
 
-810:                                              ; preds = %Handler_0x1d90.exit3.i17
+827:                                              ; preds = %Handler_0x1d90.exit3.i17
   unreachable
 
-Handler_0x1a30.exit4.i18:                         ; preds = %804, %802, %799, %796, %788, %785, %783, %781, %779, %777, %775
-  %811 = phi i32 [ %803, %802 ], [ %776, %775 ], [ %778, %777 ], [ %780, %779 ], [ %782, %781 ], [ %784, %783 ], [ %787, %785 ], [ %766, %788 ], [ %798, %796 ], [ %766, %799 ], [ %809, %804 ]
-  store i32 %811, ptr %233, align 1, !alias.scope !2925
-  store i32 8, ptr %192, align 1, !alias.scope !2928
-  switch i64 %588, label %847 [
-    i64 0, label %812
-    i64 1, label %814
-    i64 2, label %816
-    i64 3, label %818
-    i64 4, label %820
-    i64 5, label %822
-    i64 6, label %825
-    i64 7, label %836
+Handler_0x1a30.exit4.i18:                         ; preds = %821, %819, %816, %813, %805, %802, %800, %798, %796, %794, %792
+  %828 = phi i32 [ %820, %819 ], [ %793, %792 ], [ %795, %794 ], [ %797, %796 ], [ %799, %798 ], [ %801, %800 ], [ %804, %802 ], [ %783, %805 ], [ %815, %813 ], [ %783, %816 ], [ %826, %821 ]
+  store i32 %828, ptr %233, align 1, !alias.scope !3087
+  store i32 8, ptr %192, align 1, !alias.scope !3090
+  switch i64 %605, label %864 [
+    i64 0, label %829
+    i64 1, label %831
+    i64 2, label %833
+    i64 3, label %835
+    i64 4, label %837
+    i64 5, label %839
+    i64 6, label %842
+    i64 7, label %853
   ]
 
-812:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %813 = add i32 %625, %428
+829:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %830 = add i32 %642, %444
   br label %__block_stub_0.12.exit
 
-814:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %815 = sub i32 %428, %625
+831:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %832 = sub i32 %444, %642
   br label %__block_stub_0.12.exit
 
-816:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %817 = and i32 %625, %428
+833:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %834 = and i32 %642, %444
   br label %__block_stub_0.12.exit
 
-818:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %819 = or i32 %625, %428
+835:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %836 = or i32 %642, %444
   br label %__block_stub_0.12.exit
 
-820:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %821 = xor i32 %625, %428
+837:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %838 = xor i32 %642, %444
   br label %__block_stub_0.12.exit
 
-822:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %823 = and i32 %428, 65535
-  %824 = xor i32 %823, 65535
+839:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %840 = and i32 %444, 65535
+  %841 = xor i32 %840, 65535
   br label %__block_stub_0.12.exit
 
-825:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %826 = and i32 %625, 15
-  %827 = trunc nuw nsw i32 %826 to i8
-  switch i8 %827, label %828 [
+842:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %843 = and i32 %642, 15
+  %844 = trunc nuw nsw i32 %843 to i8
+  switch i8 %844, label %845 [
     i8 0, label %__block_stub_0.12.exit
-    i8 1, label %833
+    i8 1, label %850
   ]
 
-828:                                              ; preds = %825
-  %829 = add nsw i32 %826, -1
-  %830 = zext nneg i32 %829 to i64
-  %831 = shl nuw nsw i64 %585, %830
-  %832 = trunc i64 %831 to i32
-  br label %833
+845:                                              ; preds = %842
+  %846 = add nsw i32 %843, -1
+  %847 = zext nneg i32 %846 to i64
+  %848 = shl nuw nsw i64 %602, %847
+  %849 = trunc i64 %848 to i32
+  br label %850
 
-833:                                              ; preds = %828, %825
-  %834 = phi i32 [ %832, %828 ], [ %428, %825 ]
-  %835 = shl i32 %834, 1
+850:                                              ; preds = %845, %842
+  %851 = phi i32 [ %849, %845 ], [ %444, %842 ]
+  %852 = shl i32 %851, 1
   br label %__block_stub_0.12.exit
 
-836:                                              ; preds = %Handler_0x1a30.exit4.i18
-  %837 = and i32 %625, 15
-  %838 = trunc nuw nsw i32 %837 to i8
-  switch i8 %838, label %841 [
+853:                                              ; preds = %Handler_0x1a30.exit4.i18
+  %854 = and i32 %642, 15
+  %855 = trunc nuw nsw i32 %854 to i8
+  switch i8 %855, label %858 [
     i8 0, label %__block_stub_0.12.exit
-    i8 1, label %839
+    i8 1, label %856
   ]
 
-839:                                              ; preds = %836
-  %840 = lshr i32 %428, 1
+856:                                              ; preds = %853
+  %857 = lshr i32 %444, 1
   br label %__block_stub_0.12.exit
 
-841:                                              ; preds = %836
-  %842 = add nsw i32 %837, -1
-  %843 = zext nneg i32 %842 to i64
-  %844 = lshr i64 %585, %843
-  %845 = lshr i64 %844, 1
-  %846 = trunc nuw nsw i64 %845 to i32
+858:                                              ; preds = %853
+  %859 = add nsw i32 %854, -1
+  %860 = zext nneg i32 %859 to i64
+  %861 = lshr i64 %602, %860
+  %862 = lshr i64 %861, 1
+  %863 = trunc nuw nsw i64 %862 to i32
   br label %__block_stub_0.12.exit
 
-847:                                              ; preds = %Handler_0x1a30.exit4.i18
+864:                                              ; preds = %Handler_0x1a30.exit4.i18
   unreachable
 
-__block_stub_0.12.exit:                           ; preds = %812, %814, %816, %818, %820, %822, %825, %833, %836, %839, %841
-  %848 = phi i32 [ %840, %839 ], [ %813, %812 ], [ %815, %814 ], [ %817, %816 ], [ %819, %818 ], [ %821, %820 ], [ %824, %822 ], [ %428, %825 ], [ %835, %833 ], [ %428, %836 ], [ %846, %841 ]
-  store i32 %848, ptr %193, align 1, !alias.scope !2931
-  %849 = load i64, ptr %396, align 1, !alias.scope !2934
-  %850 = load i32, ptr %400, align 1, !alias.scope !2937
-  %851 = zext i32 %850 to i64
-  %852 = load i32, ptr %401, align 1, !alias.scope !2940
-  %853 = trunc i32 %852 to i8
-  %854 = getelementptr i8, ptr %4, i64 %849
-  %855 = getelementptr i8, ptr %854, i64 %851
-  store i8 %853, ptr %855, align 1, !alias.scope !2943
-  %856 = load i64, ptr %402, align 1, !alias.scope !2946
-  %857 = load i32, ptr %403, align 1, !alias.scope !2949
-  %858 = trunc i32 %857 to i16
-  %859 = getelementptr inbounds nuw i8, ptr %4, i64 %856
-  store i16 %858, ptr %859, align 1, !alias.scope !2952
-  %860 = load i16, ptr %435, align 1, !alias.scope !2955
-  %861 = zext i16 %860 to i32
-  store i32 %861, ptr %10, align 1, !alias.scope !2958
-  %862 = zext i32 %721 to i64
-  switch i64 %440, label %903 [
-    i64 0, label %904
-    i64 1, label %915
-    i64 2, label %926
-    i64 3, label %936
-    i64 4, label %946
-    i64 5, label %955
-    i64 6, label %863
-    i64 7, label %883
+__block_stub_0.12.exit:                           ; preds = %829, %831, %833, %835, %837, %839, %842, %850, %853, %856, %858
+  %865 = phi i32 [ %857, %856 ], [ %830, %829 ], [ %832, %831 ], [ %834, %833 ], [ %836, %835 ], [ %838, %837 ], [ %841, %839 ], [ %444, %842 ], [ %852, %850 ], [ %444, %853 ], [ %863, %858 ]
+  store i32 %865, ptr %193, align 1, !alias.scope !3093
+  %866 = load i64, ptr %396, align 1, !alias.scope !3096
+  %867 = load i32, ptr %400, align 1, !alias.scope !3099
+  %868 = zext i32 %867 to i64
+  %869 = load i32, ptr %401, align 1, !alias.scope !3102
+  %870 = trunc i32 %869 to i8
+  %871 = getelementptr i8, ptr %4, i64 %866
+  %872 = getelementptr i8, ptr %871, i64 %868
+  store i8 %870, ptr %872, align 1, !alias.scope !3105
+  %873 = load i64, ptr %402, align 1, !alias.scope !3108
+  %874 = load i32, ptr %403, align 1, !alias.scope !3111
+  %875 = trunc i32 %874 to i16
+  %876 = getelementptr inbounds nuw i8, ptr %4, i64 %873
+  store i16 %875, ptr %876, align 1, !alias.scope !3114
+  %877 = load i16, ptr %452, align 1, !alias.scope !3117
+  %878 = zext i16 %877 to i32
+  store i32 %878, ptr %10, align 1, !alias.scope !3120
+  %879 = zext i32 %738 to i64
+  switch i64 %457, label %920 [
+    i64 0, label %921
+    i64 1, label %932
+    i64 2, label %943
+    i64 3, label %953
+    i64 4, label %963
+    i64 5, label %972
+    i64 6, label %880
+    i64 7, label %900
   ]
 
-863:                                              ; preds = %__block_stub_0.12.exit
-  %864 = and i32 %433, 15
-  %865 = trunc nuw nsw i32 %864 to i8
-  switch i8 %865, label %965 [
-    i8 0, label %.thread218
-    i8 1, label %.thread220
+880:                                              ; preds = %__block_stub_0.12.exit
+  %881 = and i32 %450, 15
+  %882 = trunc nuw nsw i32 %881 to i8
+  switch i8 %882, label %982 [
+    i8 0, label %.thread193
+    i8 1, label %.thread195
   ]
 
-.thread220:                                       ; preds = %863
-  %866 = shl i32 %721, 1
-  %867 = load i64, ptr %66, align 1, !alias.scope !2961
-  %868 = load i32, ptr %68, align 1, !alias.scope !2964
-  %869 = trunc i32 %868 to i16
-  %870 = getelementptr inbounds nuw i8, ptr %4, i64 %867
-  store i16 %869, ptr %870, align 1, !alias.scope !2967
-  %871 = load i16, ptr %405, align 1, !alias.scope !2970
-  %872 = load i32, ptr %76, align 1, !alias.scope !2973
-  %873 = load i16, ptr %435, align 1, !alias.scope !2976
-  %874 = zext i16 %873 to i32
-  store i32 %874, ptr %10, align 1, !alias.scope !2979
-  br label %980
+.thread195:                                       ; preds = %880
+  %883 = shl i32 %738, 1
+  %884 = load i64, ptr %66, align 1, !alias.scope !3123
+  %885 = load i32, ptr %68, align 1, !alias.scope !3126
+  %886 = trunc i32 %885 to i16
+  %887 = getelementptr inbounds nuw i8, ptr %4, i64 %884
+  store i16 %886, ptr %887, align 1, !alias.scope !3129
+  %888 = load i16, ptr %405, align 1, !alias.scope !3132
+  %889 = load i32, ptr %76, align 1, !alias.scope !3135
+  %890 = load i16, ptr %452, align 1, !alias.scope !3138
+  %891 = zext i16 %890 to i32
+  store i32 %891, ptr %10, align 1, !alias.scope !3141
+  br label %997
 
-.thread218:                                       ; preds = %863
-  %875 = load i64, ptr %66, align 1, !alias.scope !2961
-  %876 = load i32, ptr %68, align 1, !alias.scope !2964
-  %877 = trunc i32 %876 to i16
-  %878 = getelementptr inbounds nuw i8, ptr %4, i64 %875
-  store i16 %877, ptr %878, align 1, !alias.scope !2967
-  %879 = load i16, ptr %405, align 1, !alias.scope !2970
-  %880 = load i32, ptr %76, align 1, !alias.scope !2973
-  %881 = load i16, ptr %435, align 1, !alias.scope !2976
-  %882 = zext i16 %881 to i32
-  store i32 %882, ptr %10, align 1, !alias.scope !2979
+.thread193:                                       ; preds = %880
+  %892 = load i64, ptr %66, align 1, !alias.scope !3123
+  %893 = load i32, ptr %68, align 1, !alias.scope !3126
+  %894 = trunc i32 %893 to i16
+  %895 = getelementptr inbounds nuw i8, ptr %4, i64 %892
+  store i16 %894, ptr %895, align 1, !alias.scope !3129
+  %896 = load i16, ptr %405, align 1, !alias.scope !3132
+  %897 = load i32, ptr %76, align 1, !alias.scope !3135
+  %898 = load i16, ptr %452, align 1, !alias.scope !3138
+  %899 = zext i16 %898 to i32
+  store i32 %899, ptr %10, align 1, !alias.scope !3141
   br label %Handler_0x1d90.exit.i26
 
-883:                                              ; preds = %__block_stub_0.12.exit
-  %884 = and i32 %433, 15
-  %885 = trunc nuw nsw i32 %884 to i8
-  switch i8 %885, label %985 [
-    i8 0, label %.thread221
-    i8 1, label %.thread223
+900:                                              ; preds = %__block_stub_0.12.exit
+  %901 = and i32 %450, 15
+  %902 = trunc nuw nsw i32 %901 to i8
+  switch i8 %902, label %1002 [
+    i8 0, label %.thread196
+    i8 1, label %.thread198
   ]
 
-.thread221:                                       ; preds = %883
-  %886 = load i64, ptr %66, align 1, !alias.scope !2961
-  %887 = load i32, ptr %68, align 1, !alias.scope !2964
-  %888 = trunc i32 %887 to i16
-  %889 = getelementptr inbounds nuw i8, ptr %4, i64 %886
-  store i16 %888, ptr %889, align 1, !alias.scope !2967
-  %890 = load i16, ptr %405, align 1, !alias.scope !2970
-  %891 = load i32, ptr %76, align 1, !alias.scope !2973
-  %892 = load i16, ptr %435, align 1, !alias.scope !2976
-  %893 = zext i16 %892 to i32
-  store i32 %893, ptr %10, align 1, !alias.scope !2979
+.thread196:                                       ; preds = %900
+  %903 = load i64, ptr %66, align 1, !alias.scope !3123
+  %904 = load i32, ptr %68, align 1, !alias.scope !3126
+  %905 = trunc i32 %904 to i16
+  %906 = getelementptr inbounds nuw i8, ptr %4, i64 %903
+  store i16 %905, ptr %906, align 1, !alias.scope !3129
+  %907 = load i16, ptr %405, align 1, !alias.scope !3132
+  %908 = load i32, ptr %76, align 1, !alias.scope !3135
+  %909 = load i16, ptr %452, align 1, !alias.scope !3138
+  %910 = zext i16 %909 to i32
+  store i32 %910, ptr %10, align 1, !alias.scope !3141
   br label %Handler_0x1d90.exit.i26
 
-.thread223:                                       ; preds = %883
-  %894 = lshr i32 %721, 2
-  %895 = load i64, ptr %66, align 1, !alias.scope !2961
-  %896 = load i32, ptr %68, align 1, !alias.scope !2964
-  %897 = trunc i32 %896 to i16
-  %898 = getelementptr inbounds nuw i8, ptr %4, i64 %895
-  store i16 %897, ptr %898, align 1, !alias.scope !2967
-  %899 = load i16, ptr %405, align 1, !alias.scope !2970
-  %900 = load i32, ptr %76, align 1, !alias.scope !2973
-  %901 = load i16, ptr %435, align 1, !alias.scope !2976
-  %902 = zext i16 %901 to i32
-  store i32 %902, ptr %10, align 1, !alias.scope !2979
+.thread198:                                       ; preds = %900
+  %911 = lshr i32 %738, 2
+  %912 = load i64, ptr %66, align 1, !alias.scope !3123
+  %913 = load i32, ptr %68, align 1, !alias.scope !3126
+  %914 = trunc i32 %913 to i16
+  %915 = getelementptr inbounds nuw i8, ptr %4, i64 %912
+  store i16 %914, ptr %915, align 1, !alias.scope !3129
+  %916 = load i16, ptr %405, align 1, !alias.scope !3132
+  %917 = load i32, ptr %76, align 1, !alias.scope !3135
+  %918 = load i16, ptr %452, align 1, !alias.scope !3138
+  %919 = zext i16 %918 to i32
+  store i32 %919, ptr %10, align 1, !alias.scope !3141
   br label %Handler_0x1d90.exit.i26
 
-903:                                              ; preds = %__block_stub_0.12.exit
+920:                                              ; preds = %__block_stub_0.12.exit
   unreachable
 
-904:                                              ; preds = %__block_stub_0.12.exit
-  %905 = load i64, ptr %66, align 1, !alias.scope !2961
-  %906 = load i32, ptr %68, align 1, !alias.scope !2964
-  %907 = trunc i32 %906 to i16
-  %908 = getelementptr inbounds nuw i8, ptr %4, i64 %905
-  store i16 %907, ptr %908, align 1, !alias.scope !2967
-  %909 = load i16, ptr %405, align 1, !alias.scope !2970
-  %910 = load i32, ptr %76, align 1, !alias.scope !2973
-  %911 = load i16, ptr %435, align 1, !alias.scope !2976
-  %912 = zext i16 %911 to i32
-  store i32 %912, ptr %10, align 1, !alias.scope !2979
-  %913 = shl i32 %433, 1
-  %914 = add i32 %721, %913
+921:                                              ; preds = %__block_stub_0.12.exit
+  %922 = load i64, ptr %66, align 1, !alias.scope !3123
+  %923 = load i32, ptr %68, align 1, !alias.scope !3126
+  %924 = trunc i32 %923 to i16
+  %925 = getelementptr inbounds nuw i8, ptr %4, i64 %922
+  store i16 %924, ptr %925, align 1, !alias.scope !3129
+  %926 = load i16, ptr %405, align 1, !alias.scope !3132
+  %927 = load i32, ptr %76, align 1, !alias.scope !3135
+  %928 = load i16, ptr %452, align 1, !alias.scope !3138
+  %929 = zext i16 %928 to i32
+  store i32 %929, ptr %10, align 1, !alias.scope !3141
+  %930 = shl i32 %450, 1
+  %931 = add i32 %738, %930
   br label %Handler_0x1d90.exit.i26
 
-915:                                              ; preds = %__block_stub_0.12.exit
-  %916 = load i64, ptr %66, align 1, !alias.scope !2961
-  %917 = load i32, ptr %68, align 1, !alias.scope !2964
-  %918 = trunc i32 %917 to i16
-  %919 = getelementptr inbounds nuw i8, ptr %4, i64 %916
-  store i16 %918, ptr %919, align 1, !alias.scope !2967
-  %920 = load i16, ptr %405, align 1, !alias.scope !2970
-  %921 = load i32, ptr %76, align 1, !alias.scope !2973
-  %922 = load i16, ptr %435, align 1, !alias.scope !2976
-  %923 = zext i16 %922 to i32
-  store i32 %923, ptr %10, align 1, !alias.scope !2979
-  %924 = shl i32 %433, 1
-  %925 = sub i32 %721, %924
+932:                                              ; preds = %__block_stub_0.12.exit
+  %933 = load i64, ptr %66, align 1, !alias.scope !3123
+  %934 = load i32, ptr %68, align 1, !alias.scope !3126
+  %935 = trunc i32 %934 to i16
+  %936 = getelementptr inbounds nuw i8, ptr %4, i64 %933
+  store i16 %935, ptr %936, align 1, !alias.scope !3129
+  %937 = load i16, ptr %405, align 1, !alias.scope !3132
+  %938 = load i32, ptr %76, align 1, !alias.scope !3135
+  %939 = load i16, ptr %452, align 1, !alias.scope !3138
+  %940 = zext i16 %939 to i32
+  store i32 %940, ptr %10, align 1, !alias.scope !3141
+  %941 = shl i32 %450, 1
+  %942 = sub i32 %738, %941
   br label %Handler_0x1d90.exit.i26
 
-926:                                              ; preds = %__block_stub_0.12.exit
-  %927 = and i32 %721, %433
-  %928 = load i64, ptr %66, align 1, !alias.scope !2961
-  %929 = load i32, ptr %68, align 1, !alias.scope !2964
-  %930 = trunc i32 %929 to i16
-  %931 = getelementptr inbounds nuw i8, ptr %4, i64 %928
-  store i16 %930, ptr %931, align 1, !alias.scope !2967
-  %932 = load i16, ptr %405, align 1, !alias.scope !2970
-  %933 = load i32, ptr %76, align 1, !alias.scope !2973
-  %934 = load i16, ptr %435, align 1, !alias.scope !2976
-  %935 = zext i16 %934 to i32
-  store i32 %935, ptr %10, align 1, !alias.scope !2979
+943:                                              ; preds = %__block_stub_0.12.exit
+  %944 = and i32 %738, %450
+  %945 = load i64, ptr %66, align 1, !alias.scope !3123
+  %946 = load i32, ptr %68, align 1, !alias.scope !3126
+  %947 = trunc i32 %946 to i16
+  %948 = getelementptr inbounds nuw i8, ptr %4, i64 %945
+  store i16 %947, ptr %948, align 1, !alias.scope !3129
+  %949 = load i16, ptr %405, align 1, !alias.scope !3132
+  %950 = load i32, ptr %76, align 1, !alias.scope !3135
+  %951 = load i16, ptr %452, align 1, !alias.scope !3138
+  %952 = zext i16 %951 to i32
+  store i32 %952, ptr %10, align 1, !alias.scope !3141
   br label %Handler_0x1d90.exit.i26
 
-936:                                              ; preds = %__block_stub_0.12.exit
-  %937 = or i32 %721, %433
-  %938 = load i64, ptr %66, align 1, !alias.scope !2961
-  %939 = load i32, ptr %68, align 1, !alias.scope !2964
-  %940 = trunc i32 %939 to i16
-  %941 = getelementptr inbounds nuw i8, ptr %4, i64 %938
-  store i16 %940, ptr %941, align 1, !alias.scope !2967
-  %942 = load i16, ptr %405, align 1, !alias.scope !2970
-  %943 = load i32, ptr %76, align 1, !alias.scope !2973
-  %944 = load i16, ptr %435, align 1, !alias.scope !2976
-  %945 = zext i16 %944 to i32
-  store i32 %945, ptr %10, align 1, !alias.scope !2979
+953:                                              ; preds = %__block_stub_0.12.exit
+  %954 = or i32 %738, %450
+  %955 = load i64, ptr %66, align 1, !alias.scope !3123
+  %956 = load i32, ptr %68, align 1, !alias.scope !3126
+  %957 = trunc i32 %956 to i16
+  %958 = getelementptr inbounds nuw i8, ptr %4, i64 %955
+  store i16 %957, ptr %958, align 1, !alias.scope !3129
+  %959 = load i16, ptr %405, align 1, !alias.scope !3132
+  %960 = load i32, ptr %76, align 1, !alias.scope !3135
+  %961 = load i16, ptr %452, align 1, !alias.scope !3138
+  %962 = zext i16 %961 to i32
+  store i32 %962, ptr %10, align 1, !alias.scope !3141
   br label %Handler_0x1d90.exit.i26
 
-946:                                              ; preds = %__block_stub_0.12.exit
-  %947 = load i64, ptr %66, align 1, !alias.scope !2961
-  %948 = load i32, ptr %68, align 1, !alias.scope !2964
-  %949 = trunc i32 %948 to i16
-  %950 = getelementptr inbounds nuw i8, ptr %4, i64 %947
-  store i16 %949, ptr %950, align 1, !alias.scope !2967
-  %951 = load i16, ptr %405, align 1, !alias.scope !2970
-  %952 = load i32, ptr %76, align 1, !alias.scope !2973
-  %953 = load i16, ptr %435, align 1, !alias.scope !2976
-  %954 = zext i16 %953 to i32
-  store i32 %954, ptr %10, align 1, !alias.scope !2979
+963:                                              ; preds = %__block_stub_0.12.exit
+  %964 = load i64, ptr %66, align 1, !alias.scope !3123
+  %965 = load i32, ptr %68, align 1, !alias.scope !3126
+  %966 = trunc i32 %965 to i16
+  %967 = getelementptr inbounds nuw i8, ptr %4, i64 %964
+  store i16 %966, ptr %967, align 1, !alias.scope !3129
+  %968 = load i16, ptr %405, align 1, !alias.scope !3132
+  %969 = load i32, ptr %76, align 1, !alias.scope !3135
+  %970 = load i16, ptr %452, align 1, !alias.scope !3138
+  %971 = zext i16 %970 to i32
+  store i32 %971, ptr %10, align 1, !alias.scope !3141
   br label %Handler_0x1d90.exit.i26
 
-955:                                              ; preds = %__block_stub_0.12.exit
-  %956 = and i32 %721, 65535
-  %957 = load i64, ptr %66, align 1, !alias.scope !2961
-  %958 = load i32, ptr %68, align 1, !alias.scope !2964
-  %959 = trunc i32 %958 to i16
-  %960 = getelementptr inbounds nuw i8, ptr %4, i64 %957
-  store i16 %959, ptr %960, align 1, !alias.scope !2967
-  %961 = load i16, ptr %405, align 1, !alias.scope !2970
-  %962 = load i32, ptr %76, align 1, !alias.scope !2973
-  %963 = load i16, ptr %435, align 1, !alias.scope !2976
-  %964 = zext i16 %963 to i32
-  store i32 %964, ptr %10, align 1, !alias.scope !2979
+972:                                              ; preds = %__block_stub_0.12.exit
+  %973 = and i32 %738, 65535
+  %974 = load i64, ptr %66, align 1, !alias.scope !3123
+  %975 = load i32, ptr %68, align 1, !alias.scope !3126
+  %976 = trunc i32 %975 to i16
+  %977 = getelementptr inbounds nuw i8, ptr %4, i64 %974
+  store i16 %976, ptr %977, align 1, !alias.scope !3129
+  %978 = load i16, ptr %405, align 1, !alias.scope !3132
+  %979 = load i32, ptr %76, align 1, !alias.scope !3135
+  %980 = load i16, ptr %452, align 1, !alias.scope !3138
+  %981 = zext i16 %980 to i32
+  store i32 %981, ptr %10, align 1, !alias.scope !3141
   br label %Handler_0x1d90.exit.i26
 
-965:                                              ; preds = %863
-  %966 = add nsw i32 %864, -1
-  %967 = zext nneg i32 %966 to i64
-  %968 = shl nuw nsw i64 %862, %967
-  %969 = shl nuw i64 %968, 1
-  %970 = load i64, ptr %66, align 1, !alias.scope !2961
-  %971 = load i32, ptr %68, align 1, !alias.scope !2964
-  %972 = trunc i32 %971 to i16
-  %973 = getelementptr inbounds nuw i8, ptr %4, i64 %970
-  store i16 %972, ptr %973, align 1, !alias.scope !2967
-  %974 = load i16, ptr %405, align 1, !alias.scope !2970
-  %975 = load i32, ptr %76, align 1, !alias.scope !2973
-  %976 = load i16, ptr %435, align 1, !alias.scope !2976
-  %977 = zext i16 %976 to i32
-  store i32 %977, ptr %10, align 1, !alias.scope !2979
-  %978 = shl i64 %969, %967
-  %979 = trunc i64 %978 to i32
-  br label %980
+982:                                              ; preds = %880
+  %983 = add nsw i32 %881, -1
+  %984 = zext nneg i32 %983 to i64
+  %985 = shl nuw nsw i64 %879, %984
+  %986 = shl nuw i64 %985, 1
+  %987 = load i64, ptr %66, align 1, !alias.scope !3123
+  %988 = load i32, ptr %68, align 1, !alias.scope !3126
+  %989 = trunc i32 %988 to i16
+  %990 = getelementptr inbounds nuw i8, ptr %4, i64 %987
+  store i16 %989, ptr %990, align 1, !alias.scope !3129
+  %991 = load i16, ptr %405, align 1, !alias.scope !3132
+  %992 = load i32, ptr %76, align 1, !alias.scope !3135
+  %993 = load i16, ptr %452, align 1, !alias.scope !3138
+  %994 = zext i16 %993 to i32
+  store i32 %994, ptr %10, align 1, !alias.scope !3141
+  %995 = shl i64 %986, %984
+  %996 = trunc i64 %995 to i32
+  br label %997
 
-980:                                              ; preds = %.thread220, %965
-  %981 = phi i32 [ %975, %965 ], [ %872, %.thread220 ]
-  %982 = phi i16 [ %974, %965 ], [ %871, %.thread220 ]
-  %983 = phi i32 [ %979, %965 ], [ %866, %.thread220 ]
-  %984 = shl i32 %983, 1
+997:                                              ; preds = %.thread195, %982
+  %998 = phi i32 [ %992, %982 ], [ %889, %.thread195 ]
+  %999 = phi i16 [ %991, %982 ], [ %888, %.thread195 ]
+  %1000 = phi i32 [ %996, %982 ], [ %883, %.thread195 ]
+  %1001 = shl i32 %1000, 1
   br label %Handler_0x1d90.exit.i26
 
-985:                                              ; preds = %883
-  %986 = add nsw i32 %884, -1
-  %987 = zext nneg i32 %986 to i64
-  %988 = lshr i64 %862, %987
-  %989 = lshr i64 %988, 1
-  %990 = load i64, ptr %66, align 1, !alias.scope !2961
-  %991 = load i32, ptr %68, align 1, !alias.scope !2964
-  %992 = trunc i32 %991 to i16
-  %993 = getelementptr inbounds nuw i8, ptr %4, i64 %990
-  store i16 %992, ptr %993, align 1, !alias.scope !2967
-  %994 = load i16, ptr %405, align 1, !alias.scope !2970
-  %995 = load i32, ptr %76, align 1, !alias.scope !2973
-  %996 = load i16, ptr %435, align 1, !alias.scope !2976
-  %997 = zext i16 %996 to i32
-  store i32 %997, ptr %10, align 1, !alias.scope !2979
-  %998 = lshr i64 %989, %987
-  %999 = lshr i64 %998, 1
-  %1000 = trunc nuw nsw i64 %999 to i32
+1002:                                             ; preds = %900
+  %1003 = add nsw i32 %901, -1
+  %1004 = zext nneg i32 %1003 to i64
+  %1005 = lshr i64 %879, %1004
+  %1006 = lshr i64 %1005, 1
+  %1007 = load i64, ptr %66, align 1, !alias.scope !3123
+  %1008 = load i32, ptr %68, align 1, !alias.scope !3126
+  %1009 = trunc i32 %1008 to i16
+  %1010 = getelementptr inbounds nuw i8, ptr %4, i64 %1007
+  store i16 %1009, ptr %1010, align 1, !alias.scope !3129
+  %1011 = load i16, ptr %405, align 1, !alias.scope !3132
+  %1012 = load i32, ptr %76, align 1, !alias.scope !3135
+  %1013 = load i16, ptr %452, align 1, !alias.scope !3138
+  %1014 = zext i16 %1013 to i32
+  store i32 %1014, ptr %10, align 1, !alias.scope !3141
+  %1015 = lshr i64 %1006, %1004
+  %1016 = lshr i64 %1015, 1
+  %1017 = trunc nuw nsw i64 %1016 to i32
   br label %Handler_0x1d90.exit.i26
 
-Handler_0x1d90.exit.i26:                          ; preds = %.thread221, %.thread218, %904, %915, %926, %936, %946, %955, %980, %.thread223, %985
-  %1001 = phi i32 [ %900, %.thread223 ], [ %910, %904 ], [ %921, %915 ], [ %933, %926 ], [ %943, %936 ], [ %952, %946 ], [ %962, %955 ], [ %891, %.thread221 ], [ %981, %980 ], [ %880, %.thread218 ], [ %995, %985 ]
-  %1002 = phi i16 [ %899, %.thread223 ], [ %909, %904 ], [ %920, %915 ], [ %932, %926 ], [ %942, %936 ], [ %951, %946 ], [ %961, %955 ], [ %890, %.thread221 ], [ %982, %980 ], [ %879, %.thread218 ], [ %994, %985 ]
-  %1003 = phi i32 [ %894, %.thread223 ], [ %914, %904 ], [ %925, %915 ], [ %927, %926 ], [ %937, %936 ], [ %721, %946 ], [ %956, %955 ], [ %721, %.thread221 ], [ %984, %980 ], [ %721, %.thread218 ], [ %1000, %985 ]
-  %1004 = zext i16 %1002 to i32
-  %1005 = trunc i32 %1001 to i16
-  %1006 = load i64, ptr %66, align 1, !alias.scope !2982
-  %1007 = load i32, ptr %68, align 1, !alias.scope !2985
-  %1008 = trunc i32 %1007 to i16
-  %1009 = getelementptr inbounds nuw i8, ptr %4, i64 %1006
-  store i16 %1008, ptr %1009, align 1, !alias.scope !2988
-  %1010 = load i32, ptr %129, align 1, !alias.scope !2991
-  %1011 = and i32 %1010, 255
-  %1012 = load i32, ptr %132, align 1, !alias.scope !2994
-  %1013 = load i64, ptr %241, align 1, !alias.scope !2997
-  %1014 = add i64 %1013, -6368
-  %1015 = tail call i64 @llvm.fshl.i64(i64 %1014, i64 %1014, i64 60)
-  switch i64 %1015, label %1051 [
-    i64 0, label %1016
-    i64 1, label %1018
-    i64 2, label %1020
-    i64 3, label %1022
-    i64 4, label %1024
-    i64 5, label %1026
-    i64 6, label %1029
-    i64 7, label %1040
+Handler_0x1d90.exit.i26:                          ; preds = %.thread196, %.thread193, %921, %932, %943, %953, %963, %972, %997, %.thread198, %1002
+  %1018 = phi i32 [ %917, %.thread198 ], [ %927, %921 ], [ %938, %932 ], [ %950, %943 ], [ %960, %953 ], [ %969, %963 ], [ %979, %972 ], [ %908, %.thread196 ], [ %998, %997 ], [ %897, %.thread193 ], [ %1012, %1002 ]
+  %1019 = phi i16 [ %916, %.thread198 ], [ %926, %921 ], [ %937, %932 ], [ %949, %943 ], [ %959, %953 ], [ %968, %963 ], [ %978, %972 ], [ %907, %.thread196 ], [ %999, %997 ], [ %896, %.thread193 ], [ %1011, %1002 ]
+  %1020 = phi i32 [ %911, %.thread198 ], [ %931, %921 ], [ %942, %932 ], [ %944, %943 ], [ %954, %953 ], [ %738, %963 ], [ %973, %972 ], [ %738, %.thread196 ], [ %1001, %997 ], [ %738, %.thread193 ], [ %1017, %1002 ]
+  %1021 = zext i16 %1019 to i32
+  %1022 = trunc i32 %1018 to i16
+  %1023 = load i64, ptr %66, align 1, !alias.scope !3144
+  %1024 = load i32, ptr %68, align 1, !alias.scope !3147
+  %1025 = trunc i32 %1024 to i16
+  %1026 = getelementptr inbounds nuw i8, ptr %4, i64 %1023
+  store i16 %1025, ptr %1026, align 1, !alias.scope !3150
+  %1027 = load i32, ptr %129, align 1, !alias.scope !3153
+  %1028 = and i32 %1027, 255
+  %1029 = load i32, ptr %132, align 1, !alias.scope !3156
+  %1030 = load i64, ptr %241, align 1, !alias.scope !3159
+  %1031 = add i64 %1030, -6368
+  %1032 = tail call i64 @llvm.fshl.i64(i64 %1031, i64 %1031, i64 60)
+  switch i64 %1032, label %1068 [
+    i64 0, label %1033
+    i64 1, label %1035
+    i64 2, label %1037
+    i64 3, label %1039
+    i64 4, label %1041
+    i64 5, label %1043
+    i64 6, label %1046
+    i64 7, label %1057
   ]
 
-1016:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1017 = add i32 %1012, %428
+1033:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1034 = add i32 %1029, %444
   br label %__block_stub_0.10.exit
 
-1018:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1019 = sub i32 %428, %1012
+1035:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1036 = sub i32 %444, %1029
   br label %__block_stub_0.10.exit
 
-1020:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1021 = and i32 %1012, %428
+1037:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1038 = and i32 %1029, %444
   br label %__block_stub_0.10.exit
 
-1022:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1023 = or i32 %1012, %428
+1039:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1040 = or i32 %1029, %444
   br label %__block_stub_0.10.exit
 
-1024:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1025 = xor i32 %1012, %428
+1041:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1042 = xor i32 %1029, %444
   br label %__block_stub_0.10.exit
 
-1026:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1027 = and i32 %428, 65535
-  %1028 = xor i32 %1027, 65535
+1043:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1044 = and i32 %444, 65535
+  %1045 = xor i32 %1044, 65535
   br label %__block_stub_0.10.exit
 
-1029:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1030 = and i32 %1012, 15
-  %1031 = trunc nuw nsw i32 %1030 to i8
-  switch i8 %1031, label %1032 [
+1046:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1047 = and i32 %1029, 15
+  %1048 = trunc nuw nsw i32 %1047 to i8
+  switch i8 %1048, label %1049 [
     i8 0, label %__block_stub_0.10.exit
-    i8 1, label %1037
+    i8 1, label %1054
   ]
 
-1032:                                             ; preds = %1029
-  %1033 = add nsw i32 %1030, -1
-  %1034 = zext nneg i32 %1033 to i64
-  %1035 = shl nuw nsw i64 %585, %1034
-  %1036 = trunc i64 %1035 to i32
-  br label %1037
+1049:                                             ; preds = %1046
+  %1050 = add nsw i32 %1047, -1
+  %1051 = zext nneg i32 %1050 to i64
+  %1052 = shl nuw nsw i64 %602, %1051
+  %1053 = trunc i64 %1052 to i32
+  br label %1054
 
-1037:                                             ; preds = %1032, %1029
-  %1038 = phi i32 [ %1036, %1032 ], [ %428, %1029 ]
-  %1039 = shl i32 %1038, 1
+1054:                                             ; preds = %1049, %1046
+  %1055 = phi i32 [ %1053, %1049 ], [ %444, %1046 ]
+  %1056 = shl i32 %1055, 1
   br label %__block_stub_0.10.exit
 
-1040:                                             ; preds = %Handler_0x1d90.exit.i26
-  %1041 = and i32 %1012, 15
-  %1042 = trunc nuw nsw i32 %1041 to i8
-  switch i8 %1042, label %1045 [
+1057:                                             ; preds = %Handler_0x1d90.exit.i26
+  %1058 = and i32 %1029, 15
+  %1059 = trunc nuw nsw i32 %1058 to i8
+  switch i8 %1059, label %1062 [
     i8 0, label %__block_stub_0.10.exit
-    i8 1, label %1043
+    i8 1, label %1060
   ]
 
-1043:                                             ; preds = %1040
-  %1044 = lshr i32 %428, 1
+1060:                                             ; preds = %1057
+  %1061 = lshr i32 %444, 1
   br label %__block_stub_0.10.exit
 
-1045:                                             ; preds = %1040
-  %1046 = add nsw i32 %1041, -1
-  %1047 = zext nneg i32 %1046 to i64
-  %1048 = lshr i64 %585, %1047
-  %1049 = lshr i64 %1048, 1
-  %1050 = trunc nuw nsw i64 %1049 to i32
+1062:                                             ; preds = %1057
+  %1063 = add nsw i32 %1058, -1
+  %1064 = zext nneg i32 %1063 to i64
+  %1065 = lshr i64 %602, %1064
+  %1066 = lshr i64 %1065, 1
+  %1067 = trunc nuw nsw i64 %1066 to i32
   br label %__block_stub_0.10.exit
 
-1051:                                             ; preds = %Handler_0x1d90.exit.i26
+1068:                                             ; preds = %Handler_0x1d90.exit.i26
   unreachable
 
-__block_stub_0.10.exit:                           ; preds = %1016, %1018, %1020, %1022, %1024, %1026, %1029, %1037, %1040, %1043, %1045
-  %1052 = phi i32 [ %1044, %1043 ], [ %1017, %1016 ], [ %1019, %1018 ], [ %1021, %1020 ], [ %1023, %1022 ], [ %1025, %1024 ], [ %1028, %1026 ], [ %428, %1029 ], [ %1039, %1037 ], [ %428, %1040 ], [ %1050, %1045 ]
-  %1053 = load i32, ptr %407, align 1
-  %1054 = lshr i32 %1053, 15
-  %1055 = trunc i32 %1054 to i8
-  %1056 = and i8 %1055, 1
-  %1057 = lshr i32 %1053, 16
-  %1058 = trunc i32 %1057 to i8
-  %1059 = and i8 %1058, 1
-  store i16 %1005, ptr %406, align 1, !alias.scope !3000
-  %1060 = load i16, ptr %435, align 1, !alias.scope !3003
-  %1061 = zext i16 %1060 to i32
-  store i32 %1061, ptr %10, align 1, !alias.scope !3006
-  %1062 = zext i32 %1003 to i64
-  switch i64 %440, label %1098 [
-    i64 0, label %1063
-    i64 1, label %1065
-    i64 2, label %1067
-    i64 3, label %1069
-    i64 4, label %1071
-    i64 5, label %1073
-    i64 6, label %1076
-    i64 7, label %1087
+__block_stub_0.10.exit:                           ; preds = %1033, %1035, %1037, %1039, %1041, %1043, %1046, %1054, %1057, %1060, %1062
+  %1069 = phi i32 [ %1061, %1060 ], [ %1034, %1033 ], [ %1036, %1035 ], [ %1038, %1037 ], [ %1040, %1039 ], [ %1042, %1041 ], [ %1045, %1043 ], [ %444, %1046 ], [ %1056, %1054 ], [ %444, %1057 ], [ %1067, %1062 ]
+  %1070 = load i32, ptr %407, align 1
+  %1071 = lshr i32 %1070, 15
+  %1072 = trunc i32 %1071 to i8
+  %1073 = and i8 %1072, 1
+  %1074 = lshr i32 %1070, 16
+  %1075 = trunc i32 %1074 to i8
+  %1076 = and i8 %1075, 1
+  store i16 %1022, ptr %406, align 1, !alias.scope !3162
+  %1077 = load i16, ptr %452, align 1, !alias.scope !3165
+  %1078 = zext i16 %1077 to i32
+  store i32 %1078, ptr %10, align 1, !alias.scope !3168
+  %1079 = zext i32 %1020 to i64
+  switch i64 %457, label %1115 [
+    i64 0, label %1080
+    i64 1, label %1082
+    i64 2, label %1084
+    i64 3, label %1086
+    i64 4, label %1088
+    i64 5, label %1090
+    i64 6, label %1093
+    i64 7, label %1104
   ]
 
-1063:                                             ; preds = %__block_stub_0.10.exit
-  %1064 = add i32 %1003, %433
+1080:                                             ; preds = %__block_stub_0.10.exit
+  %1081 = add i32 %1020, %450
   br label %Handler_0x1d90.exit.i30
 
-1065:                                             ; preds = %__block_stub_0.10.exit
-  %1066 = sub i32 %1003, %433
+1082:                                             ; preds = %__block_stub_0.10.exit
+  %1083 = sub i32 %1020, %450
   br label %Handler_0x1d90.exit.i30
 
-1067:                                             ; preds = %__block_stub_0.10.exit
-  %1068 = and i32 %1003, %433
+1084:                                             ; preds = %__block_stub_0.10.exit
+  %1085 = and i32 %1020, %450
   br label %Handler_0x1d90.exit.i30
 
-1069:                                             ; preds = %__block_stub_0.10.exit
-  %1070 = or i32 %1003, %433
+1086:                                             ; preds = %__block_stub_0.10.exit
+  %1087 = or i32 %1020, %450
   br label %Handler_0x1d90.exit.i30
 
-1071:                                             ; preds = %__block_stub_0.10.exit
-  %1072 = xor i32 %1003, %433
+1088:                                             ; preds = %__block_stub_0.10.exit
+  %1089 = xor i32 %1020, %450
   br label %Handler_0x1d90.exit.i30
 
-1073:                                             ; preds = %__block_stub_0.10.exit
-  %1074 = and i32 %1003, 65535
-  %1075 = xor i32 %1074, 65535
+1090:                                             ; preds = %__block_stub_0.10.exit
+  %1091 = and i32 %1020, 65535
+  %1092 = xor i32 %1091, 65535
   br label %Handler_0x1d90.exit.i30
 
-1076:                                             ; preds = %__block_stub_0.10.exit
-  %1077 = and i32 %433, 15
-  %1078 = trunc nuw nsw i32 %1077 to i8
-  switch i8 %1078, label %1079 [
+1093:                                             ; preds = %__block_stub_0.10.exit
+  %1094 = and i32 %450, 15
+  %1095 = trunc nuw nsw i32 %1094 to i8
+  switch i8 %1095, label %1096 [
     i8 0, label %Handler_0x1d90.exit.i30
-    i8 1, label %1084
+    i8 1, label %1101
   ]
 
-1079:                                             ; preds = %1076
-  %1080 = add nsw i32 %1077, -1
-  %1081 = zext nneg i32 %1080 to i64
-  %1082 = shl nuw nsw i64 %1062, %1081
-  %1083 = trunc i64 %1082 to i32
-  br label %1084
+1096:                                             ; preds = %1093
+  %1097 = add nsw i32 %1094, -1
+  %1098 = zext nneg i32 %1097 to i64
+  %1099 = shl nuw nsw i64 %1079, %1098
+  %1100 = trunc i64 %1099 to i32
+  br label %1101
 
-1084:                                             ; preds = %1079, %1076
-  %1085 = phi i32 [ %1083, %1079 ], [ %1003, %1076 ]
-  %1086 = shl i32 %1085, 1
+1101:                                             ; preds = %1096, %1093
+  %1102 = phi i32 [ %1100, %1096 ], [ %1020, %1093 ]
+  %1103 = shl i32 %1102, 1
   br label %Handler_0x1d90.exit.i30
 
-1087:                                             ; preds = %__block_stub_0.10.exit
-  %1088 = and i32 %433, 15
-  %1089 = trunc nuw nsw i32 %1088 to i8
-  switch i8 %1089, label %1092 [
+1104:                                             ; preds = %__block_stub_0.10.exit
+  %1105 = and i32 %450, 15
+  %1106 = trunc nuw nsw i32 %1105 to i8
+  switch i8 %1106, label %1109 [
     i8 0, label %Handler_0x1d90.exit.i30
-    i8 1, label %1090
+    i8 1, label %1107
   ]
 
-1090:                                             ; preds = %1087
-  %1091 = lshr i32 %1003, 1
+1107:                                             ; preds = %1104
+  %1108 = lshr i32 %1020, 1
   br label %Handler_0x1d90.exit.i30
 
-1092:                                             ; preds = %1087
-  %1093 = add nsw i32 %1088, -1
-  %1094 = zext nneg i32 %1093 to i64
-  %1095 = lshr i64 %1062, %1094
-  %1096 = lshr i64 %1095, 1
-  %1097 = trunc nuw nsw i64 %1096 to i32
+1109:                                             ; preds = %1104
+  %1110 = add nsw i32 %1105, -1
+  %1111 = zext nneg i32 %1110 to i64
+  %1112 = lshr i64 %1079, %1111
+  %1113 = lshr i64 %1112, 1
+  %1114 = trunc nuw nsw i64 %1113 to i32
   br label %Handler_0x1d90.exit.i30
 
-1098:                                             ; preds = %__block_stub_0.10.exit
+1115:                                             ; preds = %__block_stub_0.10.exit
   unreachable
 
-Handler_0x1d90.exit.i30:                          ; preds = %1063, %1065, %1067, %1069, %1071, %1073, %1076, %1084, %1087, %1090, %1092
-  %1099 = phi i32 [ %1091, %1090 ], [ %1064, %1063 ], [ %1066, %1065 ], [ %1068, %1067 ], [ %1070, %1069 ], [ %1072, %1071 ], [ %1075, %1073 ], [ %1003, %1076 ], [ %1086, %1084 ], [ %1003, %1087 ], [ %1097, %1092 ]
-  store i32 %1099, ptr %14, align 1, !alias.scope !3009
-  store i32 %60, ptr %58, align 1, !alias.scope !3012
-  %1100 = load i64, ptr %66, align 1, !alias.scope !3015
-  %1101 = load i32, ptr %68, align 1, !alias.scope !3018
-  %1102 = trunc i32 %1101 to i16
-  %1103 = getelementptr inbounds nuw i8, ptr %4, i64 %1100
-  store i16 %1102, ptr %1103, align 1, !alias.scope !3021
-  store i32 0, ptr %72, align 1, !alias.scope !3024
-  store i32 %1004, ptr %127, align 1, !alias.scope !3027
-  store i32 0, ptr %128, align 1, !alias.scope !3030
-  store i32 %727, ptr %409, align 1, !alias.scope !3033
-  store i32 %1011, ptr %129, align 1, !alias.scope !3036
-  %1104 = zext i32 %1052 to i64
-  %1105 = load i64, ptr %410, align 1, !alias.scope !3039
-  %1106 = add i64 %1105, -6368
-  %1107 = tail call i64 @llvm.fshl.i64(i64 %1106, i64 %1106, i64 60)
-  switch i64 %1107, label %1143 [
-    i64 0, label %1108
-    i64 1, label %1110
-    i64 2, label %1112
-    i64 3, label %1114
-    i64 4, label %1116
-    i64 5, label %1118
-    i64 6, label %1121
-    i64 7, label %1132
+Handler_0x1d90.exit.i30:                          ; preds = %1080, %1082, %1084, %1086, %1088, %1090, %1093, %1101, %1104, %1107, %1109
+  %1116 = phi i32 [ %1108, %1107 ], [ %1081, %1080 ], [ %1083, %1082 ], [ %1085, %1084 ], [ %1087, %1086 ], [ %1089, %1088 ], [ %1092, %1090 ], [ %1020, %1093 ], [ %1103, %1101 ], [ %1020, %1104 ], [ %1114, %1109 ]
+  store i32 %1116, ptr %14, align 1, !alias.scope !3171
+  store i32 %447, ptr %58, align 1, !alias.scope !3174
+  %1117 = load i64, ptr %66, align 1, !alias.scope !3177
+  %1118 = load i32, ptr %68, align 1, !alias.scope !3180
+  %1119 = trunc i32 %1118 to i16
+  %1120 = getelementptr inbounds nuw i8, ptr %4, i64 %1117
+  store i16 %1119, ptr %1120, align 1, !alias.scope !3183
+  store i32 0, ptr %72, align 1, !alias.scope !3186
+  store i32 %1021, ptr %127, align 1, !alias.scope !3189
+  store i32 0, ptr %128, align 1, !alias.scope !3192
+  store i32 %744, ptr %409, align 1, !alias.scope !3195
+  store i32 %1028, ptr %129, align 1, !alias.scope !3198
+  %1121 = zext i32 %1069 to i64
+  %1122 = load i64, ptr %410, align 1, !alias.scope !3201
+  %1123 = add i64 %1122, -6368
+  %1124 = tail call i64 @llvm.fshl.i64(i64 %1123, i64 %1123, i64 60)
+  switch i64 %1124, label %1160 [
+    i64 0, label %1125
+    i64 1, label %1127
+    i64 2, label %1129
+    i64 3, label %1131
+    i64 4, label %1133
+    i64 5, label %1135
+    i64 6, label %1138
+    i64 7, label %1149
   ]
 
-1108:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1109 = add i32 %1052, %1012
+1125:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1126 = add i32 %1069, %1029
   br label %__block_stub_0.16.exit
 
-1110:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1111 = sub i32 %1052, %1012
+1127:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1128 = sub i32 %1069, %1029
   br label %__block_stub_0.16.exit
 
-1112:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1113 = and i32 %1052, %1012
+1129:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1130 = and i32 %1069, %1029
   br label %__block_stub_0.16.exit
 
-1114:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1115 = or i32 %1052, %1012
+1131:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1132 = or i32 %1069, %1029
   br label %__block_stub_0.16.exit
 
-1116:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1117 = xor i32 %1052, %1012
+1133:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1134 = xor i32 %1069, %1029
   br label %__block_stub_0.16.exit
 
-1118:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1119 = and i32 %1052, 65535
-  %1120 = xor i32 %1119, 65535
+1135:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1136 = and i32 %1069, 65535
+  %1137 = xor i32 %1136, 65535
   br label %__block_stub_0.16.exit
 
-1121:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1122 = and i32 %1012, 15
-  %1123 = trunc nuw nsw i32 %1122 to i8
-  switch i8 %1123, label %1124 [
+1138:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1139 = and i32 %1029, 15
+  %1140 = trunc nuw nsw i32 %1139 to i8
+  switch i8 %1140, label %1141 [
     i8 0, label %__block_stub_0.16.exit
-    i8 1, label %1129
+    i8 1, label %1146
   ]
 
-1124:                                             ; preds = %1121
-  %1125 = add nsw i32 %1122, -1
-  %1126 = zext nneg i32 %1125 to i64
-  %1127 = shl nuw nsw i64 %1104, %1126
-  %1128 = trunc i64 %1127 to i32
-  br label %1129
+1141:                                             ; preds = %1138
+  %1142 = add nsw i32 %1139, -1
+  %1143 = zext nneg i32 %1142 to i64
+  %1144 = shl nuw nsw i64 %1121, %1143
+  %1145 = trunc i64 %1144 to i32
+  br label %1146
 
-1129:                                             ; preds = %1124, %1121
-  %1130 = phi i32 [ %1128, %1124 ], [ %1052, %1121 ]
-  %1131 = shl i32 %1130, 1
+1146:                                             ; preds = %1141, %1138
+  %1147 = phi i32 [ %1145, %1141 ], [ %1069, %1138 ]
+  %1148 = shl i32 %1147, 1
   br label %__block_stub_0.16.exit
 
-1132:                                             ; preds = %Handler_0x1d90.exit.i30
-  %1133 = and i32 %1012, 15
-  %1134 = trunc nuw nsw i32 %1133 to i8
-  switch i8 %1134, label %1137 [
+1149:                                             ; preds = %Handler_0x1d90.exit.i30
+  %1150 = and i32 %1029, 15
+  %1151 = trunc nuw nsw i32 %1150 to i8
+  switch i8 %1151, label %1154 [
     i8 0, label %__block_stub_0.16.exit
-    i8 1, label %1135
+    i8 1, label %1152
   ]
 
-1135:                                             ; preds = %1132
-  %1136 = lshr i32 %1052, 1
+1152:                                             ; preds = %1149
+  %1153 = lshr i32 %1069, 1
   br label %__block_stub_0.16.exit
 
-1137:                                             ; preds = %1132
-  %1138 = add nsw i32 %1133, -1
-  %1139 = zext nneg i32 %1138 to i64
-  %1140 = lshr i64 %1104, %1139
-  %1141 = lshr i64 %1140, 1
-  %1142 = trunc nuw nsw i64 %1141 to i32
+1154:                                             ; preds = %1149
+  %1155 = add nsw i32 %1150, -1
+  %1156 = zext nneg i32 %1155 to i64
+  %1157 = lshr i64 %1121, %1156
+  %1158 = lshr i64 %1157, 1
+  %1159 = trunc nuw nsw i64 %1158 to i32
   br label %__block_stub_0.16.exit
 
-1143:                                             ; preds = %Handler_0x1d90.exit.i30
+1160:                                             ; preds = %Handler_0x1d90.exit.i30
   unreachable
 
-__block_stub_0.16.exit:                           ; preds = %1108, %1110, %1112, %1114, %1116, %1118, %1121, %1129, %1132, %1135, %1137
-  %1144 = phi i32 [ %1136, %1135 ], [ %1109, %1108 ], [ %1111, %1110 ], [ %1113, %1112 ], [ %1115, %1114 ], [ %1117, %1116 ], [ %1120, %1118 ], [ %1052, %1121 ], [ %1131, %1129 ], [ %1052, %1132 ], [ %1142, %1137 ]
-  store i32 %1144, ptr %134, align 1, !alias.scope !3042
-  %1145 = and i32 %1053, 65535
-  %1146 = icmp eq i32 %1145, 0
-  %1147 = zext i1 %1146 to i8
-  store i8 %1147, ptr %333, align 1, !alias.scope !3045
-  store i8 %1056, ptr %338, align 1, !alias.scope !3048
-  store i8 %1059, ptr %408, align 1, !alias.scope !3051
-  store i32 %75, ptr %73, align 1, !alias.scope !3054
-  store i16 %1005, ptr %342, align 1, !alias.scope !3057
-  store i16 12, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  store i16 7, ptr %2, align 2, !alias.scope !2583
-  store i16 2, ptr %3, align 2, !alias.scope !2583
-  store i16 90, ptr %4, align 2, !alias.scope !2583
-  %1148 = load i64, ptr %5, align 1, !alias.scope !3060
-  %1149 = getelementptr inbounds nuw i8, ptr %4, i64 %1148
-  %1150 = load i16, ptr %1149, align 1, !alias.scope !3063
-  %1151 = zext i16 %1150 to i32
-  store i32 %1151, ptr %10, align 1, !alias.scope !3066
-  store i32 2, ptr %11, align 1, !alias.scope !3069
-  %1152 = load i32, ptr %12, align 1, !alias.scope !3072
-  %1153 = zext i32 %1099 to i64
-  %1154 = load i64, ptr %17, align 1, !alias.scope !3075
-  %1155 = add i64 %1154, -6368
-  %1156 = tail call i64 @llvm.fshl.i64(i64 %1155, i64 %1155, i64 60)
-  switch i64 %1156, label %1192 [
-    i64 0, label %1157
-    i64 1, label %1159
-    i64 2, label %1161
-    i64 3, label %1163
-    i64 4, label %1165
-    i64 5, label %1167
-    i64 6, label %1170
-    i64 7, label %1181
+__block_stub_0.16.exit:                           ; preds = %1125, %1127, %1129, %1131, %1133, %1135, %1138, %1146, %1149, %1152, %1154
+  %1161 = phi i32 [ %1153, %1152 ], [ %1126, %1125 ], [ %1128, %1127 ], [ %1130, %1129 ], [ %1132, %1131 ], [ %1134, %1133 ], [ %1137, %1135 ], [ %1069, %1138 ], [ %1148, %1146 ], [ %1069, %1149 ], [ %1159, %1154 ]
+  store i32 %1161, ptr %134, align 1, !alias.scope !3204
+  %1162 = and i32 %1070, 65535
+  %1163 = icmp eq i32 %1162, 0
+  %1164 = zext i1 %1163 to i8
+  store i8 %1164, ptr %333, align 1, !alias.scope !3207
+  store i8 %1073, ptr %338, align 1, !alias.scope !3210
+  store i8 %1076, ptr %408, align 1, !alias.scope !3213
+  store i32 %443, ptr %73, align 1, !alias.scope !3216
+  store i16 %1022, ptr %342, align 1, !alias.scope !3219
+  store i16 12, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 7, ptr %2, align 2, !alias.scope !2745
+  store i16 2, ptr %3, align 2, !alias.scope !2745
+  store i16 90, ptr %4, align 2, !alias.scope !2745
+  %1165 = load i64, ptr %5, align 1, !alias.scope !3222
+  %1166 = getelementptr inbounds nuw i8, ptr %4, i64 %1165
+  %1167 = load i16, ptr %1166, align 1, !alias.scope !3225
+  %1168 = zext i16 %1167 to i32
+  store i32 %1168, ptr %10, align 1, !alias.scope !3228
+  store i32 2, ptr %11, align 1, !alias.scope !3231
+  %1169 = load i32, ptr %12, align 1, !alias.scope !3234
+  %1170 = zext i32 %1116 to i64
+  %1171 = load i64, ptr %17, align 1, !alias.scope !3237
+  %1172 = add i64 %1171, -6368
+  %1173 = tail call i64 @llvm.fshl.i64(i64 %1172, i64 %1172, i64 60)
+  switch i64 %1173, label %1209 [
+    i64 0, label %1174
+    i64 1, label %1176
+    i64 2, label %1178
+    i64 3, label %1180
+    i64 4, label %1182
+    i64 5, label %1184
+    i64 6, label %1187
+    i64 7, label %1198
   ]
 
-1157:                                             ; preds = %__block_stub_0.16.exit
-  %1158 = add i32 %1152, %1099
+1174:                                             ; preds = %__block_stub_0.16.exit
+  %1175 = add i32 %1169, %1116
   br label %Handler_0x1a30.exit.i33
 
-1159:                                             ; preds = %__block_stub_0.16.exit
-  %1160 = sub i32 %1099, %1152
+1176:                                             ; preds = %__block_stub_0.16.exit
+  %1177 = sub i32 %1116, %1169
   br label %Handler_0x1a30.exit.i33
 
-1161:                                             ; preds = %__block_stub_0.16.exit
-  %1162 = and i32 %1152, %1099
+1178:                                             ; preds = %__block_stub_0.16.exit
+  %1179 = and i32 %1169, %1116
   br label %Handler_0x1a30.exit.i33
 
-1163:                                             ; preds = %__block_stub_0.16.exit
-  %1164 = or i32 %1152, %1099
+1180:                                             ; preds = %__block_stub_0.16.exit
+  %1181 = or i32 %1169, %1116
   br label %Handler_0x1a30.exit.i33
 
-1165:                                             ; preds = %__block_stub_0.16.exit
-  %1166 = xor i32 %1152, %1099
+1182:                                             ; preds = %__block_stub_0.16.exit
+  %1183 = xor i32 %1169, %1116
   br label %Handler_0x1a30.exit.i33
 
-1167:                                             ; preds = %__block_stub_0.16.exit
-  %1168 = and i32 %1099, 65535
-  %1169 = xor i32 %1168, 65535
+1184:                                             ; preds = %__block_stub_0.16.exit
+  %1185 = and i32 %1116, 65535
+  %1186 = xor i32 %1185, 65535
   br label %Handler_0x1a30.exit.i33
 
-1170:                                             ; preds = %__block_stub_0.16.exit
-  %1171 = and i32 %1152, 15
-  %1172 = trunc nuw nsw i32 %1171 to i8
-  switch i8 %1172, label %1173 [
+1187:                                             ; preds = %__block_stub_0.16.exit
+  %1188 = and i32 %1169, 15
+  %1189 = trunc nuw nsw i32 %1188 to i8
+  switch i8 %1189, label %1190 [
     i8 0, label %Handler_0x1a30.exit.i33
-    i8 1, label %1178
+    i8 1, label %1195
   ]
 
-1173:                                             ; preds = %1170
-  %1174 = add nsw i32 %1171, -1
-  %1175 = zext nneg i32 %1174 to i64
-  %1176 = shl nuw nsw i64 %1153, %1175
-  %1177 = trunc i64 %1176 to i32
-  br label %1178
+1190:                                             ; preds = %1187
+  %1191 = add nsw i32 %1188, -1
+  %1192 = zext nneg i32 %1191 to i64
+  %1193 = shl nuw nsw i64 %1170, %1192
+  %1194 = trunc i64 %1193 to i32
+  br label %1195
 
-1178:                                             ; preds = %1173, %1170
-  %1179 = phi i32 [ %1177, %1173 ], [ %1099, %1170 ]
-  %1180 = shl i32 %1179, 1
+1195:                                             ; preds = %1190, %1187
+  %1196 = phi i32 [ %1194, %1190 ], [ %1116, %1187 ]
+  %1197 = shl i32 %1196, 1
   br label %Handler_0x1a30.exit.i33
 
-1181:                                             ; preds = %__block_stub_0.16.exit
-  %1182 = and i32 %1152, 15
-  %1183 = trunc nuw nsw i32 %1182 to i8
-  switch i8 %1183, label %1186 [
+1198:                                             ; preds = %__block_stub_0.16.exit
+  %1199 = and i32 %1169, 15
+  %1200 = trunc nuw nsw i32 %1199 to i8
+  switch i8 %1200, label %1203 [
     i8 0, label %Handler_0x1a30.exit.i33
-    i8 1, label %1184
+    i8 1, label %1201
   ]
 
-1184:                                             ; preds = %1181
-  %1185 = lshr i32 %1099, 1
+1201:                                             ; preds = %1198
+  %1202 = lshr i32 %1116, 1
   br label %Handler_0x1a30.exit.i33
 
-1186:                                             ; preds = %1181
-  %1187 = add nsw i32 %1182, -1
-  %1188 = zext nneg i32 %1187 to i64
-  %1189 = lshr i64 %1153, %1188
-  %1190 = lshr i64 %1189, 1
-  %1191 = trunc nuw nsw i64 %1190 to i32
+1203:                                             ; preds = %1198
+  %1204 = add nsw i32 %1199, -1
+  %1205 = zext nneg i32 %1204 to i64
+  %1206 = lshr i64 %1170, %1205
+  %1207 = lshr i64 %1206, 1
+  %1208 = trunc nuw nsw i64 %1207 to i32
   br label %Handler_0x1a30.exit.i33
 
-1192:                                             ; preds = %__block_stub_0.16.exit
+1209:                                             ; preds = %__block_stub_0.16.exit
   unreachable
 
-Handler_0x1a30.exit.i33:                          ; preds = %1186, %1184, %1181, %1178, %1170, %1167, %1165, %1163, %1161, %1159, %1157
-  %1193 = phi i32 [ %1185, %1184 ], [ %1158, %1157 ], [ %1160, %1159 ], [ %1162, %1161 ], [ %1164, %1163 ], [ %1166, %1165 ], [ %1169, %1167 ], [ %1099, %1170 ], [ %1180, %1178 ], [ %1099, %1181 ], [ %1191, %1186 ]
-  store i32 %1193, ptr %14, align 1, !alias.scope !3078
-  store i32 %60, ptr %58, align 1, !alias.scope !3081
-  %1194 = load i32, ptr %61, align 1, !alias.scope !3084
-  %1195 = load i32, ptr %63, align 1, !alias.scope !3087
-  %1196 = icmp ugt i32 %1194, %1195
-  br i1 %1196, label %inst_0x1dba.i.i35, label %__block_stub_0.14.exit
+Handler_0x1a30.exit.i33:                          ; preds = %1203, %1201, %1198, %1195, %1187, %1184, %1182, %1180, %1178, %1176, %1174
+  %1210 = phi i32 [ %1202, %1201 ], [ %1175, %1174 ], [ %1177, %1176 ], [ %1179, %1178 ], [ %1181, %1180 ], [ %1183, %1182 ], [ %1186, %1184 ], [ %1116, %1187 ], [ %1197, %1195 ], [ %1116, %1198 ], [ %1208, %1203 ]
+  store i32 %1210, ptr %14, align 1, !alias.scope !3240
+  store i32 %447, ptr %58, align 1, !alias.scope !3243
+  %1211 = load i32, ptr %61, align 1, !alias.scope !3246
+  %1212 = load i32, ptr %63, align 1, !alias.scope !3249
+  %1213 = icmp ugt i32 %1211, %1212
+  br i1 %1213, label %inst_0x1dba.i.i35, label %__block_stub_0.14.exit
 
 inst_0x1dba.i.i35:                                ; preds = %Handler_0x1a30.exit.i33
-  tail call void @exit(i32 1) #15, !noalias !3090
+  tail call void @exit(i32 1) #15, !noalias !3252
   unreachable
 
 __block_stub_0.14.exit:                           ; preds = %Handler_0x1a30.exit.i33
-  %1197 = load i64, ptr %66, align 1, !alias.scope !3093
-  %1198 = load i32, ptr %68, align 1, !alias.scope !3096
-  %1199 = trunc i32 %1198 to i16
-  %1200 = getelementptr inbounds nuw i8, ptr %4, i64 %1197
-  store i16 %1199, ptr %1200, align 1, !alias.scope !3099
-  %1201 = load i16, ptr %1149, align 1, !alias.scope !3102
-  %1202 = zext i16 %1201 to i32
-  store i32 %1202, ptr %10, align 1, !alias.scope !3105
-  store i32 3, ptr %11, align 1, !alias.scope !3108
-  %1203 = zext i32 %1193 to i64
-  switch i64 %1156, label %1239 [
-    i64 0, label %1204
-    i64 1, label %1206
-    i64 2, label %1208
-    i64 3, label %1210
-    i64 4, label %1212
-    i64 5, label %1214
-    i64 6, label %1217
-    i64 7, label %1228
+  %1214 = load i64, ptr %66, align 1, !alias.scope !3255
+  %1215 = load i32, ptr %68, align 1, !alias.scope !3258
+  %1216 = trunc i32 %1215 to i16
+  %1217 = getelementptr inbounds nuw i8, ptr %4, i64 %1214
+  store i16 %1216, ptr %1217, align 1, !alias.scope !3261
+  %1218 = load i16, ptr %1166, align 1, !alias.scope !3264
+  %1219 = zext i16 %1218 to i32
+  store i32 %1219, ptr %10, align 1, !alias.scope !3267
+  store i32 3, ptr %11, align 1, !alias.scope !3270
+  %1220 = zext i32 %1210 to i64
+  switch i64 %1173, label %1256 [
+    i64 0, label %1221
+    i64 1, label %1223
+    i64 2, label %1225
+    i64 3, label %1227
+    i64 4, label %1229
+    i64 5, label %1231
+    i64 6, label %1234
+    i64 7, label %1245
   ]
 
-1204:                                             ; preds = %__block_stub_0.14.exit
-  %1205 = add i32 %1193, %1152
+1221:                                             ; preds = %__block_stub_0.14.exit
+  %1222 = add i32 %1210, %1169
   br label %Handler_0x1d90.exit.i37
 
-1206:                                             ; preds = %__block_stub_0.14.exit
-  %1207 = sub i32 %1193, %1152
+1223:                                             ; preds = %__block_stub_0.14.exit
+  %1224 = sub i32 %1210, %1169
   br label %Handler_0x1d90.exit.i37
 
-1208:                                             ; preds = %__block_stub_0.14.exit
-  %1209 = and i32 %1193, %1152
+1225:                                             ; preds = %__block_stub_0.14.exit
+  %1226 = and i32 %1210, %1169
   br label %Handler_0x1d90.exit.i37
 
-1210:                                             ; preds = %__block_stub_0.14.exit
-  %1211 = or i32 %1193, %1152
+1227:                                             ; preds = %__block_stub_0.14.exit
+  %1228 = or i32 %1210, %1169
   br label %Handler_0x1d90.exit.i37
 
-1212:                                             ; preds = %__block_stub_0.14.exit
-  %1213 = xor i32 %1193, %1152
+1229:                                             ; preds = %__block_stub_0.14.exit
+  %1230 = xor i32 %1210, %1169
   br label %Handler_0x1d90.exit.i37
 
-1214:                                             ; preds = %__block_stub_0.14.exit
-  %1215 = and i32 %1193, 65535
-  %1216 = xor i32 %1215, 65535
+1231:                                             ; preds = %__block_stub_0.14.exit
+  %1232 = and i32 %1210, 65535
+  %1233 = xor i32 %1232, 65535
   br label %Handler_0x1d90.exit.i37
 
-1217:                                             ; preds = %__block_stub_0.14.exit
-  %1218 = and i32 %1152, 15
-  %1219 = trunc nuw nsw i32 %1218 to i8
-  switch i8 %1219, label %1220 [
+1234:                                             ; preds = %__block_stub_0.14.exit
+  %1235 = and i32 %1169, 15
+  %1236 = trunc nuw nsw i32 %1235 to i8
+  switch i8 %1236, label %1237 [
     i8 0, label %Handler_0x1d90.exit.i37
-    i8 1, label %1225
+    i8 1, label %1242
   ]
 
-1220:                                             ; preds = %1217
-  %1221 = add nsw i32 %1218, -1
-  %1222 = zext nneg i32 %1221 to i64
-  %1223 = shl nuw nsw i64 %1203, %1222
-  %1224 = trunc i64 %1223 to i32
-  br label %1225
+1237:                                             ; preds = %1234
+  %1238 = add nsw i32 %1235, -1
+  %1239 = zext nneg i32 %1238 to i64
+  %1240 = shl nuw nsw i64 %1220, %1239
+  %1241 = trunc i64 %1240 to i32
+  br label %1242
 
-1225:                                             ; preds = %1220, %1217
-  %1226 = phi i32 [ %1224, %1220 ], [ %1193, %1217 ]
-  %1227 = shl i32 %1226, 1
+1242:                                             ; preds = %1237, %1234
+  %1243 = phi i32 [ %1241, %1237 ], [ %1210, %1234 ]
+  %1244 = shl i32 %1243, 1
   br label %Handler_0x1d90.exit.i37
 
-1228:                                             ; preds = %__block_stub_0.14.exit
-  %1229 = and i32 %1152, 15
-  %1230 = trunc nuw nsw i32 %1229 to i8
-  switch i8 %1230, label %1233 [
+1245:                                             ; preds = %__block_stub_0.14.exit
+  %1246 = and i32 %1169, 15
+  %1247 = trunc nuw nsw i32 %1246 to i8
+  switch i8 %1247, label %1250 [
     i8 0, label %Handler_0x1d90.exit.i37
-    i8 1, label %1231
+    i8 1, label %1248
   ]
 
-1231:                                             ; preds = %1228
-  %1232 = lshr i32 %1193, 1
+1248:                                             ; preds = %1245
+  %1249 = lshr i32 %1210, 1
   br label %Handler_0x1d90.exit.i37
 
-1233:                                             ; preds = %1228
-  %1234 = add nsw i32 %1229, -1
-  %1235 = zext nneg i32 %1234 to i64
-  %1236 = lshr i64 %1203, %1235
-  %1237 = lshr i64 %1236, 1
-  %1238 = trunc nuw nsw i64 %1237 to i32
+1250:                                             ; preds = %1245
+  %1251 = add nsw i32 %1246, -1
+  %1252 = zext nneg i32 %1251 to i64
+  %1253 = lshr i64 %1220, %1252
+  %1254 = lshr i64 %1253, 1
+  %1255 = trunc nuw nsw i64 %1254 to i32
   br label %Handler_0x1d90.exit.i37
 
-1239:                                             ; preds = %__block_stub_0.14.exit
+1256:                                             ; preds = %__block_stub_0.14.exit
   unreachable
 
-Handler_0x1d90.exit.i37:                          ; preds = %1204, %1206, %1208, %1210, %1212, %1214, %1217, %1225, %1228, %1231, %1233
-  %1240 = phi i32 [ %1232, %1231 ], [ %1205, %1204 ], [ %1207, %1206 ], [ %1209, %1208 ], [ %1211, %1210 ], [ %1213, %1212 ], [ %1216, %1214 ], [ %1193, %1217 ], [ %1227, %1225 ], [ %1193, %1228 ], [ %1238, %1233 ]
-  %1241 = load i64, ptr %66, align 1, !alias.scope !3111
-  %1242 = load i32, ptr %68, align 1, !alias.scope !3114
-  %1243 = trunc i32 %1242 to i16
-  %1244 = getelementptr inbounds nuw i8, ptr %4, i64 %1241
-  store i16 %1243, ptr %1244, align 1, !alias.scope !3117
-  store i32 %727, ptr %127, align 1, !alias.scope !3120
-  %1245 = zext i32 %1144 to i64
-  switch i64 %588, label %1281 [
-    i64 0, label %1246
-    i64 1, label %1248
-    i64 2, label %1250
-    i64 3, label %1252
-    i64 4, label %1254
-    i64 5, label %1256
-    i64 6, label %1259
-    i64 7, label %1270
+Handler_0x1d90.exit.i37:                          ; preds = %1221, %1223, %1225, %1227, %1229, %1231, %1234, %1242, %1245, %1248, %1250
+  %1257 = phi i32 [ %1249, %1248 ], [ %1222, %1221 ], [ %1224, %1223 ], [ %1226, %1225 ], [ %1228, %1227 ], [ %1230, %1229 ], [ %1233, %1231 ], [ %1210, %1234 ], [ %1244, %1242 ], [ %1210, %1245 ], [ %1255, %1250 ]
+  %1258 = load i64, ptr %66, align 1, !alias.scope !3273
+  %1259 = load i32, ptr %68, align 1, !alias.scope !3276
+  %1260 = trunc i32 %1259 to i16
+  %1261 = getelementptr inbounds nuw i8, ptr %4, i64 %1258
+  store i16 %1260, ptr %1261, align 1, !alias.scope !3279
+  store i32 %744, ptr %127, align 1, !alias.scope !3282
+  %1262 = zext i32 %1161 to i64
+  switch i64 %605, label %1298 [
+    i64 0, label %1263
+    i64 1, label %1265
+    i64 2, label %1267
+    i64 3, label %1269
+    i64 4, label %1271
+    i64 5, label %1273
+    i64 6, label %1276
+    i64 7, label %1287
   ]
 
-1246:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1247 = add i32 %1144, %1012
+1263:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1264 = add i32 %1161, %1029
   br label %__block_stub_0.23.exit
 
-1248:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1249 = sub i32 %1144, %1012
+1265:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1266 = sub i32 %1161, %1029
   br label %__block_stub_0.23.exit
 
-1250:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1251 = and i32 %1144, %1012
+1267:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1268 = and i32 %1161, %1029
   br label %__block_stub_0.23.exit
 
-1252:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1253 = or i32 %1144, %1012
+1269:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1270 = or i32 %1161, %1029
   br label %__block_stub_0.23.exit
 
-1254:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1255 = xor i32 %1144, %1012
+1271:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1272 = xor i32 %1161, %1029
   br label %__block_stub_0.23.exit
 
-1256:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1257 = and i32 %1144, 65535
-  %1258 = xor i32 %1257, 65535
+1273:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1274 = and i32 %1161, 65535
+  %1275 = xor i32 %1274, 65535
   br label %__block_stub_0.23.exit
 
-1259:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1260 = and i32 %1012, 15
-  %1261 = trunc nuw nsw i32 %1260 to i8
-  switch i8 %1261, label %1262 [
+1276:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1277 = and i32 %1029, 15
+  %1278 = trunc nuw nsw i32 %1277 to i8
+  switch i8 %1278, label %1279 [
     i8 0, label %__block_stub_0.23.exit
-    i8 1, label %1267
+    i8 1, label %1284
   ]
 
-1262:                                             ; preds = %1259
-  %1263 = add nsw i32 %1260, -1
-  %1264 = zext nneg i32 %1263 to i64
-  %1265 = shl nuw nsw i64 %1245, %1264
-  %1266 = trunc i64 %1265 to i32
-  br label %1267
+1279:                                             ; preds = %1276
+  %1280 = add nsw i32 %1277, -1
+  %1281 = zext nneg i32 %1280 to i64
+  %1282 = shl nuw nsw i64 %1262, %1281
+  %1283 = trunc i64 %1282 to i32
+  br label %1284
 
-1267:                                             ; preds = %1262, %1259
-  %1268 = phi i32 [ %1266, %1262 ], [ %1144, %1259 ]
-  %1269 = shl i32 %1268, 1
+1284:                                             ; preds = %1279, %1276
+  %1285 = phi i32 [ %1283, %1279 ], [ %1161, %1276 ]
+  %1286 = shl i32 %1285, 1
   br label %__block_stub_0.23.exit
 
-1270:                                             ; preds = %Handler_0x1d90.exit.i37
-  %1271 = and i32 %1012, 15
-  %1272 = trunc nuw nsw i32 %1271 to i8
-  switch i8 %1272, label %1275 [
+1287:                                             ; preds = %Handler_0x1d90.exit.i37
+  %1288 = and i32 %1029, 15
+  %1289 = trunc nuw nsw i32 %1288 to i8
+  switch i8 %1289, label %1292 [
     i8 0, label %__block_stub_0.23.exit
-    i8 1, label %1273
+    i8 1, label %1290
   ]
 
-1273:                                             ; preds = %1270
-  %1274 = lshr i32 %1144, 1
+1290:                                             ; preds = %1287
+  %1291 = lshr i32 %1161, 1
   br label %__block_stub_0.23.exit
 
-1275:                                             ; preds = %1270
-  %1276 = add nsw i32 %1271, -1
-  %1277 = zext nneg i32 %1276 to i64
-  %1278 = lshr i64 %1245, %1277
-  %1279 = lshr i64 %1278, 1
-  %1280 = trunc nuw nsw i64 %1279 to i32
+1292:                                             ; preds = %1287
+  %1293 = add nsw i32 %1288, -1
+  %1294 = zext nneg i32 %1293 to i64
+  %1295 = lshr i64 %1262, %1294
+  %1296 = lshr i64 %1295, 1
+  %1297 = trunc nuw nsw i64 %1296 to i32
   br label %__block_stub_0.23.exit
 
-1281:                                             ; preds = %Handler_0x1d90.exit.i37
+1298:                                             ; preds = %Handler_0x1d90.exit.i37
   unreachable
 
-__block_stub_0.23.exit:                           ; preds = %1246, %1248, %1250, %1252, %1254, %1256, %1259, %1267, %1270, %1273, %1275
-  %1282 = phi i32 [ %1274, %1273 ], [ %1247, %1246 ], [ %1249, %1248 ], [ %1251, %1250 ], [ %1253, %1252 ], [ %1255, %1254 ], [ %1258, %1256 ], [ %1144, %1259 ], [ %1269, %1267 ], [ %1144, %1270 ], [ %1280, %1275 ]
-  store i32 %75, ptr %73, align 1, !alias.scope !3123
-  store i16 %1005, ptr %406, align 1, !alias.scope !3126
-  %1283 = load i16, ptr %1149, align 1, !alias.scope !3129
-  %1284 = zext i16 %1283 to i32
-  store i32 %1284, ptr %10, align 1, !alias.scope !3132
-  %1285 = zext i32 %1240 to i64
-  switch i64 %1156, label %1321 [
-    i64 0, label %1286
-    i64 1, label %1288
-    i64 2, label %1290
-    i64 3, label %1292
-    i64 4, label %1294
-    i64 5, label %1296
-    i64 6, label %1299
-    i64 7, label %1310
+__block_stub_0.23.exit:                           ; preds = %1263, %1265, %1267, %1269, %1271, %1273, %1276, %1284, %1287, %1290, %1292
+  %1299 = phi i32 [ %1291, %1290 ], [ %1264, %1263 ], [ %1266, %1265 ], [ %1268, %1267 ], [ %1270, %1269 ], [ %1272, %1271 ], [ %1275, %1273 ], [ %1161, %1276 ], [ %1286, %1284 ], [ %1161, %1287 ], [ %1297, %1292 ]
+  store i32 %443, ptr %73, align 1, !alias.scope !3285
+  store i16 %1022, ptr %406, align 1, !alias.scope !3288
+  %1300 = load i16, ptr %1166, align 1, !alias.scope !3291
+  %1301 = zext i16 %1300 to i32
+  store i32 %1301, ptr %10, align 1, !alias.scope !3294
+  %1302 = zext i32 %1257 to i64
+  switch i64 %1173, label %1338 [
+    i64 0, label %1303
+    i64 1, label %1305
+    i64 2, label %1307
+    i64 3, label %1309
+    i64 4, label %1311
+    i64 5, label %1313
+    i64 6, label %1316
+    i64 7, label %1327
   ]
 
-1286:                                             ; preds = %__block_stub_0.23.exit
-  %1287 = add i32 %1240, %1152
+1303:                                             ; preds = %__block_stub_0.23.exit
+  %1304 = add i32 %1257, %1169
   br label %Handler_0x1d90.exit.i41
 
-1288:                                             ; preds = %__block_stub_0.23.exit
-  %1289 = sub i32 %1240, %1152
+1305:                                             ; preds = %__block_stub_0.23.exit
+  %1306 = sub i32 %1257, %1169
   br label %Handler_0x1d90.exit.i41
 
-1290:                                             ; preds = %__block_stub_0.23.exit
-  %1291 = and i32 %1240, %1152
+1307:                                             ; preds = %__block_stub_0.23.exit
+  %1308 = and i32 %1257, %1169
   br label %Handler_0x1d90.exit.i41
 
-1292:                                             ; preds = %__block_stub_0.23.exit
-  %1293 = or i32 %1240, %1152
+1309:                                             ; preds = %__block_stub_0.23.exit
+  %1310 = or i32 %1257, %1169
   br label %Handler_0x1d90.exit.i41
 
-1294:                                             ; preds = %__block_stub_0.23.exit
-  %1295 = xor i32 %1240, %1152
+1311:                                             ; preds = %__block_stub_0.23.exit
+  %1312 = xor i32 %1257, %1169
   br label %Handler_0x1d90.exit.i41
 
-1296:                                             ; preds = %__block_stub_0.23.exit
-  %1297 = and i32 %1240, 65535
-  %1298 = xor i32 %1297, 65535
+1313:                                             ; preds = %__block_stub_0.23.exit
+  %1314 = and i32 %1257, 65535
+  %1315 = xor i32 %1314, 65535
   br label %Handler_0x1d90.exit.i41
 
-1299:                                             ; preds = %__block_stub_0.23.exit
-  %1300 = and i32 %1152, 15
-  %1301 = trunc nuw nsw i32 %1300 to i8
-  switch i8 %1301, label %1302 [
+1316:                                             ; preds = %__block_stub_0.23.exit
+  %1317 = and i32 %1169, 15
+  %1318 = trunc nuw nsw i32 %1317 to i8
+  switch i8 %1318, label %1319 [
     i8 0, label %Handler_0x1d90.exit.i41
-    i8 1, label %1307
+    i8 1, label %1324
   ]
 
-1302:                                             ; preds = %1299
-  %1303 = add nsw i32 %1300, -1
-  %1304 = zext nneg i32 %1303 to i64
-  %1305 = shl nuw nsw i64 %1285, %1304
-  %1306 = trunc i64 %1305 to i32
-  br label %1307
+1319:                                             ; preds = %1316
+  %1320 = add nsw i32 %1317, -1
+  %1321 = zext nneg i32 %1320 to i64
+  %1322 = shl nuw nsw i64 %1302, %1321
+  %1323 = trunc i64 %1322 to i32
+  br label %1324
 
-1307:                                             ; preds = %1302, %1299
-  %1308 = phi i32 [ %1306, %1302 ], [ %1240, %1299 ]
-  %1309 = shl i32 %1308, 1
+1324:                                             ; preds = %1319, %1316
+  %1325 = phi i32 [ %1323, %1319 ], [ %1257, %1316 ]
+  %1326 = shl i32 %1325, 1
   br label %Handler_0x1d90.exit.i41
 
-1310:                                             ; preds = %__block_stub_0.23.exit
-  %1311 = and i32 %1152, 15
-  %1312 = trunc nuw nsw i32 %1311 to i8
-  switch i8 %1312, label %1315 [
+1327:                                             ; preds = %__block_stub_0.23.exit
+  %1328 = and i32 %1169, 15
+  %1329 = trunc nuw nsw i32 %1328 to i8
+  switch i8 %1329, label %1332 [
     i8 0, label %Handler_0x1d90.exit.i41
-    i8 1, label %1313
+    i8 1, label %1330
   ]
 
-1313:                                             ; preds = %1310
-  %1314 = lshr i32 %1240, 1
+1330:                                             ; preds = %1327
+  %1331 = lshr i32 %1257, 1
   br label %Handler_0x1d90.exit.i41
 
-1315:                                             ; preds = %1310
-  %1316 = add nsw i32 %1311, -1
-  %1317 = zext nneg i32 %1316 to i64
-  %1318 = lshr i64 %1285, %1317
-  %1319 = lshr i64 %1318, 1
-  %1320 = trunc nuw nsw i64 %1319 to i32
+1332:                                             ; preds = %1327
+  %1333 = add nsw i32 %1328, -1
+  %1334 = zext nneg i32 %1333 to i64
+  %1335 = lshr i64 %1302, %1334
+  %1336 = lshr i64 %1335, 1
+  %1337 = trunc nuw nsw i64 %1336 to i32
   br label %Handler_0x1d90.exit.i41
 
-1321:                                             ; preds = %__block_stub_0.23.exit
+1338:                                             ; preds = %__block_stub_0.23.exit
   unreachable
 
-Handler_0x1d90.exit.i41:                          ; preds = %1286, %1288, %1290, %1292, %1294, %1296, %1299, %1307, %1310, %1313, %1315
-  %1322 = phi i32 [ %1314, %1313 ], [ %1287, %1286 ], [ %1289, %1288 ], [ %1291, %1290 ], [ %1293, %1292 ], [ %1295, %1294 ], [ %1298, %1296 ], [ %1240, %1299 ], [ %1309, %1307 ], [ %1240, %1310 ], [ %1320, %1315 ]
-  %1323 = load i64, ptr %66, align 1, !alias.scope !3135
-  %1324 = load i32, ptr %68, align 1, !alias.scope !3138
-  %1325 = trunc i32 %1324 to i16
-  %1326 = getelementptr inbounds nuw i8, ptr %4, i64 %1323
-  store i16 %1325, ptr %1326, align 1, !alias.scope !3141
-  store i32 0, ptr %72, align 1, !alias.scope !3144
-  store i32 0, ptr %128, align 1, !alias.scope !3147
-  store i32 %727, ptr %409, align 1, !alias.scope !3150
-  store i32 %1011, ptr %129, align 1, !alias.scope !3153
-  %1327 = zext i32 %1282 to i64
-  switch i64 %1107, label %1363 [
-    i64 0, label %1328
-    i64 1, label %1330
-    i64 2, label %1332
-    i64 3, label %1334
-    i64 4, label %1336
-    i64 5, label %1338
-    i64 6, label %1341
-    i64 7, label %1352
+Handler_0x1d90.exit.i41:                          ; preds = %1303, %1305, %1307, %1309, %1311, %1313, %1316, %1324, %1327, %1330, %1332
+  %1339 = phi i32 [ %1331, %1330 ], [ %1304, %1303 ], [ %1306, %1305 ], [ %1308, %1307 ], [ %1310, %1309 ], [ %1312, %1311 ], [ %1315, %1313 ], [ %1257, %1316 ], [ %1326, %1324 ], [ %1257, %1327 ], [ %1337, %1332 ]
+  %1340 = load i64, ptr %66, align 1, !alias.scope !3297
+  %1341 = load i32, ptr %68, align 1, !alias.scope !3300
+  %1342 = trunc i32 %1341 to i16
+  %1343 = getelementptr inbounds nuw i8, ptr %4, i64 %1340
+  store i16 %1342, ptr %1343, align 1, !alias.scope !3303
+  store i32 0, ptr %72, align 1, !alias.scope !3306
+  store i32 0, ptr %128, align 1, !alias.scope !3309
+  store i32 %744, ptr %409, align 1, !alias.scope !3312
+  store i32 %1028, ptr %129, align 1, !alias.scope !3315
+  %1344 = zext i32 %1299 to i64
+  switch i64 %1124, label %1380 [
+    i64 0, label %1345
+    i64 1, label %1347
+    i64 2, label %1349
+    i64 3, label %1351
+    i64 4, label %1353
+    i64 5, label %1355
+    i64 6, label %1358
+    i64 7, label %1369
   ]
 
-1328:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1329 = add i32 %1282, %1012
+1345:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1346 = add i32 %1299, %1029
   br label %__block_stub_0.8.exit
 
-1330:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1331 = sub i32 %1282, %1012
+1347:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1348 = sub i32 %1299, %1029
   br label %__block_stub_0.8.exit
 
-1332:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1333 = and i32 %1282, %1012
+1349:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1350 = and i32 %1299, %1029
   br label %__block_stub_0.8.exit
 
-1334:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1335 = or i32 %1282, %1012
+1351:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1352 = or i32 %1299, %1029
   br label %__block_stub_0.8.exit
 
-1336:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1337 = xor i32 %1282, %1012
+1353:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1354 = xor i32 %1299, %1029
   br label %__block_stub_0.8.exit
 
-1338:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1339 = and i32 %1282, 65535
-  %1340 = xor i32 %1339, 65535
+1355:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1356 = and i32 %1299, 65535
+  %1357 = xor i32 %1356, 65535
   br label %__block_stub_0.8.exit
 
-1341:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1342 = and i32 %1012, 15
-  %1343 = trunc nuw nsw i32 %1342 to i8
-  switch i8 %1343, label %1344 [
+1358:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1359 = and i32 %1029, 15
+  %1360 = trunc nuw nsw i32 %1359 to i8
+  switch i8 %1360, label %1361 [
     i8 0, label %__block_stub_0.8.exit
-    i8 1, label %1349
+    i8 1, label %1366
   ]
 
-1344:                                             ; preds = %1341
-  %1345 = add nsw i32 %1342, -1
-  %1346 = zext nneg i32 %1345 to i64
-  %1347 = shl nuw nsw i64 %1327, %1346
-  %1348 = trunc i64 %1347 to i32
-  br label %1349
+1361:                                             ; preds = %1358
+  %1362 = add nsw i32 %1359, -1
+  %1363 = zext nneg i32 %1362 to i64
+  %1364 = shl nuw nsw i64 %1344, %1363
+  %1365 = trunc i64 %1364 to i32
+  br label %1366
 
-1349:                                             ; preds = %1344, %1341
-  %1350 = phi i32 [ %1348, %1344 ], [ %1282, %1341 ]
-  %1351 = shl i32 %1350, 1
+1366:                                             ; preds = %1361, %1358
+  %1367 = phi i32 [ %1365, %1361 ], [ %1299, %1358 ]
+  %1368 = shl i32 %1367, 1
   br label %__block_stub_0.8.exit
 
-1352:                                             ; preds = %Handler_0x1d90.exit.i41
-  %1353 = and i32 %1012, 15
-  %1354 = trunc nuw nsw i32 %1353 to i8
-  switch i8 %1354, label %1357 [
+1369:                                             ; preds = %Handler_0x1d90.exit.i41
+  %1370 = and i32 %1029, 15
+  %1371 = trunc nuw nsw i32 %1370 to i8
+  switch i8 %1371, label %1374 [
     i8 0, label %__block_stub_0.8.exit
-    i8 1, label %1355
+    i8 1, label %1372
   ]
 
-1355:                                             ; preds = %1352
-  %1356 = lshr i32 %1282, 1
+1372:                                             ; preds = %1369
+  %1373 = lshr i32 %1299, 1
   br label %__block_stub_0.8.exit
 
-1357:                                             ; preds = %1352
-  %1358 = add nsw i32 %1353, -1
-  %1359 = zext nneg i32 %1358 to i64
-  %1360 = lshr i64 %1327, %1359
-  %1361 = lshr i64 %1360, 1
-  %1362 = trunc nuw nsw i64 %1361 to i32
+1374:                                             ; preds = %1369
+  %1375 = add nsw i32 %1370, -1
+  %1376 = zext nneg i32 %1375 to i64
+  %1377 = lshr i64 %1344, %1376
+  %1378 = lshr i64 %1377, 1
+  %1379 = trunc nuw nsw i64 %1378 to i32
   br label %__block_stub_0.8.exit
 
-1363:                                             ; preds = %Handler_0x1d90.exit.i41
+1380:                                             ; preds = %Handler_0x1d90.exit.i41
   unreachable
 
-__block_stub_0.8.exit:                            ; preds = %1328, %1330, %1332, %1334, %1336, %1338, %1341, %1349, %1352, %1355, %1357
-  %1364 = phi i32 [ %1356, %1355 ], [ %1329, %1328 ], [ %1331, %1330 ], [ %1333, %1332 ], [ %1335, %1334 ], [ %1337, %1336 ], [ %1340, %1338 ], [ %1282, %1341 ], [ %1351, %1349 ], [ %1282, %1352 ], [ %1362, %1357 ]
-  store i32 %1364, ptr %134, align 1, !alias.scope !3156
-  store i8 %1147, ptr %333, align 1, !alias.scope !3159
-  store i8 %1056, ptr %338, align 1, !alias.scope !3162
-  store i8 %1059, ptr %408, align 1, !alias.scope !3165
-  store i16 %1005, ptr %342, align 1, !alias.scope !3168
-  %1365 = load i16, ptr %1149, align 1, !alias.scope !3171
-  %1366 = zext i16 %1365 to i32
-  store i32 %1366, ptr %10, align 1, !alias.scope !3174
-  %1367 = zext i32 %1322 to i64
-  switch i64 %1156, label %1403 [
-    i64 0, label %1368
-    i64 1, label %1370
-    i64 2, label %1372
-    i64 3, label %1374
-    i64 4, label %1376
-    i64 5, label %1378
-    i64 6, label %1381
-    i64 7, label %1392
+__block_stub_0.8.exit:                            ; preds = %1345, %1347, %1349, %1351, %1353, %1355, %1358, %1366, %1369, %1372, %1374
+  %1381 = phi i32 [ %1373, %1372 ], [ %1346, %1345 ], [ %1348, %1347 ], [ %1350, %1349 ], [ %1352, %1351 ], [ %1354, %1353 ], [ %1357, %1355 ], [ %1299, %1358 ], [ %1368, %1366 ], [ %1299, %1369 ], [ %1379, %1374 ]
+  store i32 %1381, ptr %134, align 1, !alias.scope !3318
+  store i8 %1164, ptr %333, align 1, !alias.scope !3321
+  store i8 %1073, ptr %338, align 1, !alias.scope !3324
+  store i8 %1076, ptr %408, align 1, !alias.scope !3327
+  store i16 %1022, ptr %342, align 1, !alias.scope !3330
+  %1382 = load i16, ptr %1166, align 1, !alias.scope !3333
+  %1383 = zext i16 %1382 to i32
+  store i32 %1383, ptr %10, align 1, !alias.scope !3336
+  %1384 = zext i32 %1339 to i64
+  switch i64 %1173, label %1420 [
+    i64 0, label %1385
+    i64 1, label %1387
+    i64 2, label %1389
+    i64 3, label %1391
+    i64 4, label %1393
+    i64 5, label %1395
+    i64 6, label %1398
+    i64 7, label %1409
   ]
 
-1368:                                             ; preds = %__block_stub_0.8.exit
-  %1369 = add i32 %1322, %1152
+1385:                                             ; preds = %__block_stub_0.8.exit
+  %1386 = add i32 %1339, %1169
   br label %__block_stub_0.7.exit
 
-1370:                                             ; preds = %__block_stub_0.8.exit
-  %1371 = sub i32 %1322, %1152
+1387:                                             ; preds = %__block_stub_0.8.exit
+  %1388 = sub i32 %1339, %1169
   br label %__block_stub_0.7.exit
 
-1372:                                             ; preds = %__block_stub_0.8.exit
-  %1373 = and i32 %1322, %1152
+1389:                                             ; preds = %__block_stub_0.8.exit
+  %1390 = and i32 %1339, %1169
   br label %__block_stub_0.7.exit
 
-1374:                                             ; preds = %__block_stub_0.8.exit
-  %1375 = or i32 %1322, %1152
+1391:                                             ; preds = %__block_stub_0.8.exit
+  %1392 = or i32 %1339, %1169
   br label %__block_stub_0.7.exit
 
-1376:                                             ; preds = %__block_stub_0.8.exit
-  %1377 = xor i32 %1322, %1152
+1393:                                             ; preds = %__block_stub_0.8.exit
+  %1394 = xor i32 %1339, %1169
   br label %__block_stub_0.7.exit
 
-1378:                                             ; preds = %__block_stub_0.8.exit
-  %1379 = and i32 %1322, 65535
-  %1380 = xor i32 %1379, 65535
+1395:                                             ; preds = %__block_stub_0.8.exit
+  %1396 = and i32 %1339, 65535
+  %1397 = xor i32 %1396, 65535
   br label %__block_stub_0.7.exit
 
-1381:                                             ; preds = %__block_stub_0.8.exit
-  %1382 = and i32 %1152, 15
-  %1383 = trunc nuw nsw i32 %1382 to i8
-  switch i8 %1383, label %1384 [
+1398:                                             ; preds = %__block_stub_0.8.exit
+  %1399 = and i32 %1169, 15
+  %1400 = trunc nuw nsw i32 %1399 to i8
+  switch i8 %1400, label %1401 [
     i8 0, label %__block_stub_0.7.exit
-    i8 1, label %1389
+    i8 1, label %1406
   ]
 
-1384:                                             ; preds = %1381
-  %1385 = add nsw i32 %1382, -1
-  %1386 = zext nneg i32 %1385 to i64
-  %1387 = shl nuw nsw i64 %1367, %1386
-  %1388 = trunc i64 %1387 to i32
-  br label %1389
+1401:                                             ; preds = %1398
+  %1402 = add nsw i32 %1399, -1
+  %1403 = zext nneg i32 %1402 to i64
+  %1404 = shl nuw nsw i64 %1384, %1403
+  %1405 = trunc i64 %1404 to i32
+  br label %1406
 
-1389:                                             ; preds = %1384, %1381
-  %1390 = phi i32 [ %1388, %1384 ], [ %1322, %1381 ]
-  %1391 = shl i32 %1390, 1
+1406:                                             ; preds = %1401, %1398
+  %1407 = phi i32 [ %1405, %1401 ], [ %1339, %1398 ]
+  %1408 = shl i32 %1407, 1
   br label %__block_stub_0.7.exit
 
-1392:                                             ; preds = %__block_stub_0.8.exit
-  %1393 = and i32 %1152, 15
-  %1394 = trunc nuw nsw i32 %1393 to i8
-  switch i8 %1394, label %1397 [
+1409:                                             ; preds = %__block_stub_0.8.exit
+  %1410 = and i32 %1169, 15
+  %1411 = trunc nuw nsw i32 %1410 to i8
+  switch i8 %1411, label %1414 [
     i8 0, label %__block_stub_0.7.exit
-    i8 1, label %1395
+    i8 1, label %1412
   ]
 
-1395:                                             ; preds = %1392
-  %1396 = lshr i32 %1322, 1
+1412:                                             ; preds = %1409
+  %1413 = lshr i32 %1339, 1
   br label %__block_stub_0.7.exit
 
-1397:                                             ; preds = %1392
-  %1398 = add nsw i32 %1393, -1
-  %1399 = zext nneg i32 %1398 to i64
-  %1400 = lshr i64 %1367, %1399
-  %1401 = lshr i64 %1400, 1
-  %1402 = trunc nuw nsw i64 %1401 to i32
+1414:                                             ; preds = %1409
+  %1415 = add nsw i32 %1410, -1
+  %1416 = zext nneg i32 %1415 to i64
+  %1417 = lshr i64 %1384, %1416
+  %1418 = lshr i64 %1417, 1
+  %1419 = trunc nuw nsw i64 %1418 to i32
   br label %__block_stub_0.7.exit
 
-1403:                                             ; preds = %__block_stub_0.8.exit
+1420:                                             ; preds = %__block_stub_0.8.exit
   unreachable
 
-__block_stub_0.7.exit:                            ; preds = %1368, %1370, %1372, %1374, %1376, %1378, %1381, %1389, %1392, %1395, %1397
-  %1404 = phi i32 [ %1396, %1395 ], [ %1369, %1368 ], [ %1371, %1370 ], [ %1373, %1372 ], [ %1375, %1374 ], [ %1377, %1376 ], [ %1380, %1378 ], [ %1322, %1381 ], [ %1391, %1389 ], [ %1322, %1392 ], [ %1402, %1397 ]
-  store i32 %1404, ptr %14, align 1, !alias.scope !3177
-  store i32 %60, ptr %58, align 1, !alias.scope !3180
-  %1405 = load i64, ptr %66, align 1, !alias.scope !3183
-  %1406 = load i32, ptr %68, align 1, !alias.scope !3186
-  %1407 = trunc i32 %1406 to i16
-  %1408 = getelementptr inbounds nuw i8, ptr %4, i64 %1405
-  store i16 %1407, ptr %1408, align 1, !alias.scope !3189
-  store i16 12, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  store i16 8, ptr %2, align 2, !alias.scope !2583
-  store i16 3, ptr %3, align 2, !alias.scope !2583
-  store i16 99, ptr %4, align 2, !alias.scope !2583
-  %1409 = load i16, ptr %1149, align 1, !alias.scope !3192
-  %1410 = zext i16 %1409 to i32
-  store i32 %1410, ptr %10, align 1, !alias.scope !3195
-  %1411 = zext i32 %1404 to i64
-  switch i64 %1156, label %1447 [
-    i64 0, label %1412
-    i64 1, label %1414
-    i64 2, label %1416
-    i64 3, label %1418
-    i64 4, label %1420
-    i64 5, label %1422
-    i64 6, label %1425
-    i64 7, label %1436
+__block_stub_0.7.exit:                            ; preds = %1385, %1387, %1389, %1391, %1393, %1395, %1398, %1406, %1409, %1412, %1414
+  %1421 = phi i32 [ %1413, %1412 ], [ %1386, %1385 ], [ %1388, %1387 ], [ %1390, %1389 ], [ %1392, %1391 ], [ %1394, %1393 ], [ %1397, %1395 ], [ %1339, %1398 ], [ %1408, %1406 ], [ %1339, %1409 ], [ %1419, %1414 ]
+  store i32 %1421, ptr %14, align 1, !alias.scope !3339
+  store i32 %447, ptr %58, align 1, !alias.scope !3342
+  %1422 = load i64, ptr %66, align 1, !alias.scope !3345
+  %1423 = load i32, ptr %68, align 1, !alias.scope !3348
+  %1424 = trunc i32 %1423 to i16
+  %1425 = getelementptr inbounds nuw i8, ptr %4, i64 %1422
+  store i16 %1424, ptr %1425, align 1, !alias.scope !3351
+  store i16 12, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 8, ptr %2, align 2, !alias.scope !2745
+  store i16 3, ptr %3, align 2, !alias.scope !2745
+  store i16 99, ptr %4, align 2, !alias.scope !2745
+  %1426 = load i16, ptr %1166, align 1, !alias.scope !3354
+  %1427 = zext i16 %1426 to i32
+  store i32 %1427, ptr %10, align 1, !alias.scope !3357
+  %1428 = zext i32 %1421 to i64
+  switch i64 %1173, label %1464 [
+    i64 0, label %1429
+    i64 1, label %1431
+    i64 2, label %1433
+    i64 3, label %1435
+    i64 4, label %1437
+    i64 5, label %1439
+    i64 6, label %1442
+    i64 7, label %1453
   ]
 
-1412:                                             ; preds = %__block_stub_0.7.exit
-  %1413 = add i32 %1404, %1152
+1429:                                             ; preds = %__block_stub_0.7.exit
+  %1430 = add i32 %1421, %1169
   br label %Handler_0x1d90.exit.i48
 
-1414:                                             ; preds = %__block_stub_0.7.exit
-  %1415 = sub i32 %1404, %1152
+1431:                                             ; preds = %__block_stub_0.7.exit
+  %1432 = sub i32 %1421, %1169
   br label %Handler_0x1d90.exit.i48
 
-1416:                                             ; preds = %__block_stub_0.7.exit
-  %1417 = and i32 %1404, %1152
+1433:                                             ; preds = %__block_stub_0.7.exit
+  %1434 = and i32 %1421, %1169
   br label %Handler_0x1d90.exit.i48
 
-1418:                                             ; preds = %__block_stub_0.7.exit
-  %1419 = or i32 %1404, %1152
+1435:                                             ; preds = %__block_stub_0.7.exit
+  %1436 = or i32 %1421, %1169
   br label %Handler_0x1d90.exit.i48
 
-1420:                                             ; preds = %__block_stub_0.7.exit
-  %1421 = xor i32 %1404, %1152
+1437:                                             ; preds = %__block_stub_0.7.exit
+  %1438 = xor i32 %1421, %1169
   br label %Handler_0x1d90.exit.i48
 
-1422:                                             ; preds = %__block_stub_0.7.exit
-  %1423 = and i32 %1404, 65535
-  %1424 = xor i32 %1423, 65535
+1439:                                             ; preds = %__block_stub_0.7.exit
+  %1440 = and i32 %1421, 65535
+  %1441 = xor i32 %1440, 65535
   br label %Handler_0x1d90.exit.i48
 
-1425:                                             ; preds = %__block_stub_0.7.exit
-  %1426 = and i32 %1152, 15
-  %1427 = trunc nuw nsw i32 %1426 to i8
-  switch i8 %1427, label %1428 [
+1442:                                             ; preds = %__block_stub_0.7.exit
+  %1443 = and i32 %1169, 15
+  %1444 = trunc nuw nsw i32 %1443 to i8
+  switch i8 %1444, label %1445 [
     i8 0, label %Handler_0x1d90.exit.i48
-    i8 1, label %1433
+    i8 1, label %1450
   ]
 
-1428:                                             ; preds = %1425
-  %1429 = add nsw i32 %1426, -1
-  %1430 = zext nneg i32 %1429 to i64
-  %1431 = shl nuw nsw i64 %1411, %1430
-  %1432 = trunc i64 %1431 to i32
-  br label %1433
+1445:                                             ; preds = %1442
+  %1446 = add nsw i32 %1443, -1
+  %1447 = zext nneg i32 %1446 to i64
+  %1448 = shl nuw nsw i64 %1428, %1447
+  %1449 = trunc i64 %1448 to i32
+  br label %1450
 
-1433:                                             ; preds = %1428, %1425
-  %1434 = phi i32 [ %1432, %1428 ], [ %1404, %1425 ]
-  %1435 = shl i32 %1434, 1
+1450:                                             ; preds = %1445, %1442
+  %1451 = phi i32 [ %1449, %1445 ], [ %1421, %1442 ]
+  %1452 = shl i32 %1451, 1
   br label %Handler_0x1d90.exit.i48
 
-1436:                                             ; preds = %__block_stub_0.7.exit
-  %1437 = and i32 %1152, 15
-  %1438 = trunc nuw nsw i32 %1437 to i8
-  switch i8 %1438, label %1441 [
+1453:                                             ; preds = %__block_stub_0.7.exit
+  %1454 = and i32 %1169, 15
+  %1455 = trunc nuw nsw i32 %1454 to i8
+  switch i8 %1455, label %1458 [
     i8 0, label %Handler_0x1d90.exit.i48
-    i8 1, label %1439
+    i8 1, label %1456
   ]
 
-1439:                                             ; preds = %1436
-  %1440 = lshr i32 %1404, 1
+1456:                                             ; preds = %1453
+  %1457 = lshr i32 %1421, 1
   br label %Handler_0x1d90.exit.i48
 
-1441:                                             ; preds = %1436
-  %1442 = add nsw i32 %1437, -1
-  %1443 = zext nneg i32 %1442 to i64
-  %1444 = lshr i64 %1411, %1443
-  %1445 = lshr i64 %1444, 1
-  %1446 = trunc nuw nsw i64 %1445 to i32
+1458:                                             ; preds = %1453
+  %1459 = add nsw i32 %1454, -1
+  %1460 = zext nneg i32 %1459 to i64
+  %1461 = lshr i64 %1428, %1460
+  %1462 = lshr i64 %1461, 1
+  %1463 = trunc nuw nsw i64 %1462 to i32
   br label %Handler_0x1d90.exit.i48
 
-1447:                                             ; preds = %__block_stub_0.7.exit
+1464:                                             ; preds = %__block_stub_0.7.exit
   unreachable
 
-Handler_0x1d90.exit.i48:                          ; preds = %1412, %1414, %1416, %1418, %1420, %1422, %1425, %1433, %1436, %1439, %1441
-  %1448 = phi i32 [ %1440, %1439 ], [ %1413, %1412 ], [ %1415, %1414 ], [ %1417, %1416 ], [ %1419, %1418 ], [ %1421, %1420 ], [ %1424, %1422 ], [ %1404, %1425 ], [ %1435, %1433 ], [ %1404, %1436 ], [ %1446, %1441 ]
-  %1449 = load i64, ptr %66, align 1, !alias.scope !3198
-  %1450 = load i32, ptr %68, align 1, !alias.scope !3201
-  %1451 = trunc i32 %1450 to i16
-  %1452 = getelementptr inbounds nuw i8, ptr %4, i64 %1449
-  store i16 %1451, ptr %1452, align 1, !alias.scope !3204
-  %1453 = zext i32 %1364 to i64
-  switch i64 %1015, label %1489 [
-    i64 0, label %1454
-    i64 1, label %1456
-    i64 2, label %1458
-    i64 3, label %1460
-    i64 4, label %1462
-    i64 5, label %1464
-    i64 6, label %1467
-    i64 7, label %1478
+Handler_0x1d90.exit.i48:                          ; preds = %1429, %1431, %1433, %1435, %1437, %1439, %1442, %1450, %1453, %1456, %1458
+  %1465 = phi i32 [ %1457, %1456 ], [ %1430, %1429 ], [ %1432, %1431 ], [ %1434, %1433 ], [ %1436, %1435 ], [ %1438, %1437 ], [ %1441, %1439 ], [ %1421, %1442 ], [ %1452, %1450 ], [ %1421, %1453 ], [ %1463, %1458 ]
+  %1466 = load i64, ptr %66, align 1, !alias.scope !3360
+  %1467 = load i32, ptr %68, align 1, !alias.scope !3363
+  %1468 = trunc i32 %1467 to i16
+  %1469 = getelementptr inbounds nuw i8, ptr %4, i64 %1466
+  store i16 %1468, ptr %1469, align 1, !alias.scope !3366
+  %1470 = zext i32 %1381 to i64
+  switch i64 %1032, label %1506 [
+    i64 0, label %1471
+    i64 1, label %1473
+    i64 2, label %1475
+    i64 3, label %1477
+    i64 4, label %1479
+    i64 5, label %1481
+    i64 6, label %1484
+    i64 7, label %1495
   ]
 
-1454:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1455 = add i32 %1364, %1012
+1471:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1472 = add i32 %1381, %1029
   br label %__block_stub_0.6.exit
 
-1456:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1457 = sub i32 %1364, %1012
+1473:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1474 = sub i32 %1381, %1029
   br label %__block_stub_0.6.exit
 
-1458:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1459 = and i32 %1364, %1012
+1475:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1476 = and i32 %1381, %1029
   br label %__block_stub_0.6.exit
 
-1460:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1461 = or i32 %1364, %1012
+1477:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1478 = or i32 %1381, %1029
   br label %__block_stub_0.6.exit
 
-1462:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1463 = xor i32 %1364, %1012
+1479:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1480 = xor i32 %1381, %1029
   br label %__block_stub_0.6.exit
 
-1464:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1465 = and i32 %1364, 65535
-  %1466 = xor i32 %1465, 65535
+1481:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1482 = and i32 %1381, 65535
+  %1483 = xor i32 %1482, 65535
   br label %__block_stub_0.6.exit
 
-1467:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1468 = and i32 %1012, 15
-  %1469 = trunc nuw nsw i32 %1468 to i8
-  switch i8 %1469, label %1470 [
+1484:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1485 = and i32 %1029, 15
+  %1486 = trunc nuw nsw i32 %1485 to i8
+  switch i8 %1486, label %1487 [
     i8 0, label %__block_stub_0.6.exit
-    i8 1, label %1475
+    i8 1, label %1492
   ]
 
-1470:                                             ; preds = %1467
-  %1471 = add nsw i32 %1468, -1
-  %1472 = zext nneg i32 %1471 to i64
-  %1473 = shl nuw nsw i64 %1453, %1472
-  %1474 = trunc i64 %1473 to i32
-  br label %1475
+1487:                                             ; preds = %1484
+  %1488 = add nsw i32 %1485, -1
+  %1489 = zext nneg i32 %1488 to i64
+  %1490 = shl nuw nsw i64 %1470, %1489
+  %1491 = trunc i64 %1490 to i32
+  br label %1492
 
-1475:                                             ; preds = %1470, %1467
-  %1476 = phi i32 [ %1474, %1470 ], [ %1364, %1467 ]
-  %1477 = shl i32 %1476, 1
+1492:                                             ; preds = %1487, %1484
+  %1493 = phi i32 [ %1491, %1487 ], [ %1381, %1484 ]
+  %1494 = shl i32 %1493, 1
   br label %__block_stub_0.6.exit
 
-1478:                                             ; preds = %Handler_0x1d90.exit.i48
-  %1479 = and i32 %1012, 15
-  %1480 = trunc nuw nsw i32 %1479 to i8
-  switch i8 %1480, label %1483 [
+1495:                                             ; preds = %Handler_0x1d90.exit.i48
+  %1496 = and i32 %1029, 15
+  %1497 = trunc nuw nsw i32 %1496 to i8
+  switch i8 %1497, label %1500 [
     i8 0, label %__block_stub_0.6.exit
-    i8 1, label %1481
+    i8 1, label %1498
   ]
 
-1481:                                             ; preds = %1478
-  %1482 = lshr i32 %1364, 1
+1498:                                             ; preds = %1495
+  %1499 = lshr i32 %1381, 1
   br label %__block_stub_0.6.exit
 
-1483:                                             ; preds = %1478
-  %1484 = add nsw i32 %1479, -1
-  %1485 = zext nneg i32 %1484 to i64
-  %1486 = lshr i64 %1453, %1485
-  %1487 = lshr i64 %1486, 1
-  %1488 = trunc nuw nsw i64 %1487 to i32
+1500:                                             ; preds = %1495
+  %1501 = add nsw i32 %1496, -1
+  %1502 = zext nneg i32 %1501 to i64
+  %1503 = lshr i64 %1470, %1502
+  %1504 = lshr i64 %1503, 1
+  %1505 = trunc nuw nsw i64 %1504 to i32
   br label %__block_stub_0.6.exit
 
-1489:                                             ; preds = %Handler_0x1d90.exit.i48
+1506:                                             ; preds = %Handler_0x1d90.exit.i48
   unreachable
 
-__block_stub_0.6.exit:                            ; preds = %1454, %1456, %1458, %1460, %1462, %1464, %1467, %1475, %1478, %1481, %1483
-  %1490 = phi i32 [ %1482, %1481 ], [ %1455, %1454 ], [ %1457, %1456 ], [ %1459, %1458 ], [ %1461, %1460 ], [ %1463, %1462 ], [ %1466, %1464 ], [ %1364, %1467 ], [ %1477, %1475 ], [ %1364, %1478 ], [ %1488, %1483 ]
-  store i16 %1005, ptr %406, align 1, !alias.scope !3207
-  %1491 = load i16, ptr %1149, align 1, !alias.scope !3210
-  %1492 = zext i16 %1491 to i32
-  store i32 %1492, ptr %10, align 1, !alias.scope !3213
-  %1493 = zext i32 %1448 to i64
-  switch i64 %1156, label %1529 [
-    i64 0, label %1494
-    i64 1, label %1496
-    i64 2, label %1498
-    i64 3, label %1500
-    i64 4, label %1502
-    i64 5, label %1504
-    i64 6, label %1507
-    i64 7, label %1518
+__block_stub_0.6.exit:                            ; preds = %1471, %1473, %1475, %1477, %1479, %1481, %1484, %1492, %1495, %1498, %1500
+  %1507 = phi i32 [ %1499, %1498 ], [ %1472, %1471 ], [ %1474, %1473 ], [ %1476, %1475 ], [ %1478, %1477 ], [ %1480, %1479 ], [ %1483, %1481 ], [ %1381, %1484 ], [ %1494, %1492 ], [ %1381, %1495 ], [ %1505, %1500 ]
+  store i16 %1022, ptr %406, align 1, !alias.scope !3369
+  %1508 = load i16, ptr %1166, align 1, !alias.scope !3372
+  %1509 = zext i16 %1508 to i32
+  store i32 %1509, ptr %10, align 1, !alias.scope !3375
+  %1510 = zext i32 %1465 to i64
+  switch i64 %1173, label %1546 [
+    i64 0, label %1511
+    i64 1, label %1513
+    i64 2, label %1515
+    i64 3, label %1517
+    i64 4, label %1519
+    i64 5, label %1521
+    i64 6, label %1524
+    i64 7, label %1535
   ]
 
-1494:                                             ; preds = %__block_stub_0.6.exit
-  %1495 = add i32 %1448, %1152
+1511:                                             ; preds = %__block_stub_0.6.exit
+  %1512 = add i32 %1465, %1169
   br label %Handler_0x1d90.exit.i52
 
-1496:                                             ; preds = %__block_stub_0.6.exit
-  %1497 = sub i32 %1448, %1152
+1513:                                             ; preds = %__block_stub_0.6.exit
+  %1514 = sub i32 %1465, %1169
   br label %Handler_0x1d90.exit.i52
 
-1498:                                             ; preds = %__block_stub_0.6.exit
-  %1499 = and i32 %1448, %1152
+1515:                                             ; preds = %__block_stub_0.6.exit
+  %1516 = and i32 %1465, %1169
   br label %Handler_0x1d90.exit.i52
 
-1500:                                             ; preds = %__block_stub_0.6.exit
-  %1501 = or i32 %1448, %1152
+1517:                                             ; preds = %__block_stub_0.6.exit
+  %1518 = or i32 %1465, %1169
   br label %Handler_0x1d90.exit.i52
 
-1502:                                             ; preds = %__block_stub_0.6.exit
-  %1503 = xor i32 %1448, %1152
+1519:                                             ; preds = %__block_stub_0.6.exit
+  %1520 = xor i32 %1465, %1169
   br label %Handler_0x1d90.exit.i52
 
-1504:                                             ; preds = %__block_stub_0.6.exit
-  %1505 = and i32 %1448, 65535
-  %1506 = xor i32 %1505, 65535
+1521:                                             ; preds = %__block_stub_0.6.exit
+  %1522 = and i32 %1465, 65535
+  %1523 = xor i32 %1522, 65535
   br label %Handler_0x1d90.exit.i52
 
-1507:                                             ; preds = %__block_stub_0.6.exit
-  %1508 = and i32 %1152, 15
-  %1509 = trunc nuw nsw i32 %1508 to i8
-  switch i8 %1509, label %1510 [
+1524:                                             ; preds = %__block_stub_0.6.exit
+  %1525 = and i32 %1169, 15
+  %1526 = trunc nuw nsw i32 %1525 to i8
+  switch i8 %1526, label %1527 [
     i8 0, label %Handler_0x1d90.exit.i52
-    i8 1, label %1515
+    i8 1, label %1532
   ]
 
-1510:                                             ; preds = %1507
-  %1511 = add nsw i32 %1508, -1
-  %1512 = zext nneg i32 %1511 to i64
-  %1513 = shl nuw nsw i64 %1493, %1512
-  %1514 = trunc i64 %1513 to i32
-  br label %1515
+1527:                                             ; preds = %1524
+  %1528 = add nsw i32 %1525, -1
+  %1529 = zext nneg i32 %1528 to i64
+  %1530 = shl nuw nsw i64 %1510, %1529
+  %1531 = trunc i64 %1530 to i32
+  br label %1532
 
-1515:                                             ; preds = %1510, %1507
-  %1516 = phi i32 [ %1514, %1510 ], [ %1448, %1507 ]
-  %1517 = shl i32 %1516, 1
+1532:                                             ; preds = %1527, %1524
+  %1533 = phi i32 [ %1531, %1527 ], [ %1465, %1524 ]
+  %1534 = shl i32 %1533, 1
   br label %Handler_0x1d90.exit.i52
 
-1518:                                             ; preds = %__block_stub_0.6.exit
-  %1519 = and i32 %1152, 15
-  %1520 = trunc nuw nsw i32 %1519 to i8
-  switch i8 %1520, label %1523 [
+1535:                                             ; preds = %__block_stub_0.6.exit
+  %1536 = and i32 %1169, 15
+  %1537 = trunc nuw nsw i32 %1536 to i8
+  switch i8 %1537, label %1540 [
     i8 0, label %Handler_0x1d90.exit.i52
-    i8 1, label %1521
+    i8 1, label %1538
   ]
 
-1521:                                             ; preds = %1518
-  %1522 = lshr i32 %1448, 1
+1538:                                             ; preds = %1535
+  %1539 = lshr i32 %1465, 1
   br label %Handler_0x1d90.exit.i52
 
-1523:                                             ; preds = %1518
-  %1524 = add nsw i32 %1519, -1
-  %1525 = zext nneg i32 %1524 to i64
-  %1526 = lshr i64 %1493, %1525
-  %1527 = lshr i64 %1526, 1
-  %1528 = trunc nuw nsw i64 %1527 to i32
+1540:                                             ; preds = %1535
+  %1541 = add nsw i32 %1536, -1
+  %1542 = zext nneg i32 %1541 to i64
+  %1543 = lshr i64 %1510, %1542
+  %1544 = lshr i64 %1543, 1
+  %1545 = trunc nuw nsw i64 %1544 to i32
   br label %Handler_0x1d90.exit.i52
 
-1529:                                             ; preds = %__block_stub_0.6.exit
+1546:                                             ; preds = %__block_stub_0.6.exit
   unreachable
 
-Handler_0x1d90.exit.i52:                          ; preds = %1494, %1496, %1498, %1500, %1502, %1504, %1507, %1515, %1518, %1521, %1523
-  %1530 = phi i32 [ %1522, %1521 ], [ %1495, %1494 ], [ %1497, %1496 ], [ %1499, %1498 ], [ %1501, %1500 ], [ %1503, %1502 ], [ %1506, %1504 ], [ %1448, %1507 ], [ %1517, %1515 ], [ %1448, %1518 ], [ %1528, %1523 ]
-  %1531 = load i64, ptr %66, align 1, !alias.scope !3216
-  %1532 = load i32, ptr %68, align 1, !alias.scope !3219
-  %1533 = trunc i32 %1532 to i16
-  %1534 = getelementptr inbounds nuw i8, ptr %4, i64 %1531
-  store i16 %1533, ptr %1534, align 1, !alias.scope !3222
-  store i32 0, ptr %72, align 1, !alias.scope !3225
-  store i32 %1004, ptr %127, align 1, !alias.scope !3228
-  store i32 0, ptr %128, align 1, !alias.scope !3231
-  store i32 %727, ptr %409, align 1, !alias.scope !3234
-  store i32 %1011, ptr %129, align 1, !alias.scope !3237
-  %1535 = zext i32 %1490 to i64
-  switch i64 %1107, label %1571 [
-    i64 0, label %1536
-    i64 1, label %1538
-    i64 2, label %1540
-    i64 3, label %1542
-    i64 4, label %1544
-    i64 5, label %1546
-    i64 6, label %1549
-    i64 7, label %1560
+Handler_0x1d90.exit.i52:                          ; preds = %1511, %1513, %1515, %1517, %1519, %1521, %1524, %1532, %1535, %1538, %1540
+  %1547 = phi i32 [ %1539, %1538 ], [ %1512, %1511 ], [ %1514, %1513 ], [ %1516, %1515 ], [ %1518, %1517 ], [ %1520, %1519 ], [ %1523, %1521 ], [ %1465, %1524 ], [ %1534, %1532 ], [ %1465, %1535 ], [ %1545, %1540 ]
+  %1548 = load i64, ptr %66, align 1, !alias.scope !3378
+  %1549 = load i32, ptr %68, align 1, !alias.scope !3381
+  %1550 = trunc i32 %1549 to i16
+  %1551 = getelementptr inbounds nuw i8, ptr %4, i64 %1548
+  store i16 %1550, ptr %1551, align 1, !alias.scope !3384
+  store i32 0, ptr %72, align 1, !alias.scope !3387
+  store i32 %1021, ptr %127, align 1, !alias.scope !3390
+  store i32 0, ptr %128, align 1, !alias.scope !3393
+  store i32 %744, ptr %409, align 1, !alias.scope !3396
+  store i32 %1028, ptr %129, align 1, !alias.scope !3399
+  %1552 = zext i32 %1507 to i64
+  switch i64 %1124, label %1588 [
+    i64 0, label %1553
+    i64 1, label %1555
+    i64 2, label %1557
+    i64 3, label %1559
+    i64 4, label %1561
+    i64 5, label %1563
+    i64 6, label %1566
+    i64 7, label %1577
   ]
 
-1536:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1537 = add i32 %1490, %1012
+1553:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1554 = add i32 %1507, %1029
   br label %__block_stub_0.5.exit
 
-1538:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1539 = sub i32 %1490, %1012
+1555:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1556 = sub i32 %1507, %1029
   br label %__block_stub_0.5.exit
 
-1540:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1541 = and i32 %1490, %1012
+1557:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1558 = and i32 %1507, %1029
   br label %__block_stub_0.5.exit
 
-1542:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1543 = or i32 %1490, %1012
+1559:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1560 = or i32 %1507, %1029
   br label %__block_stub_0.5.exit
 
-1544:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1545 = xor i32 %1490, %1012
+1561:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1562 = xor i32 %1507, %1029
   br label %__block_stub_0.5.exit
 
-1546:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1547 = and i32 %1490, 65535
-  %1548 = xor i32 %1547, 65535
+1563:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1564 = and i32 %1507, 65535
+  %1565 = xor i32 %1564, 65535
   br label %__block_stub_0.5.exit
 
-1549:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1550 = and i32 %1012, 15
-  %1551 = trunc nuw nsw i32 %1550 to i8
-  switch i8 %1551, label %1552 [
+1566:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1567 = and i32 %1029, 15
+  %1568 = trunc nuw nsw i32 %1567 to i8
+  switch i8 %1568, label %1569 [
     i8 0, label %__block_stub_0.5.exit
-    i8 1, label %1557
+    i8 1, label %1574
   ]
 
-1552:                                             ; preds = %1549
-  %1553 = add nsw i32 %1550, -1
-  %1554 = zext nneg i32 %1553 to i64
-  %1555 = shl nuw nsw i64 %1535, %1554
-  %1556 = trunc i64 %1555 to i32
-  br label %1557
+1569:                                             ; preds = %1566
+  %1570 = add nsw i32 %1567, -1
+  %1571 = zext nneg i32 %1570 to i64
+  %1572 = shl nuw nsw i64 %1552, %1571
+  %1573 = trunc i64 %1572 to i32
+  br label %1574
 
-1557:                                             ; preds = %1552, %1549
-  %1558 = phi i32 [ %1556, %1552 ], [ %1490, %1549 ]
-  %1559 = shl i32 %1558, 1
+1574:                                             ; preds = %1569, %1566
+  %1575 = phi i32 [ %1573, %1569 ], [ %1507, %1566 ]
+  %1576 = shl i32 %1575, 1
   br label %__block_stub_0.5.exit
 
-1560:                                             ; preds = %Handler_0x1d90.exit.i52
-  %1561 = and i32 %1012, 15
-  %1562 = trunc nuw nsw i32 %1561 to i8
-  switch i8 %1562, label %1565 [
+1577:                                             ; preds = %Handler_0x1d90.exit.i52
+  %1578 = and i32 %1029, 15
+  %1579 = trunc nuw nsw i32 %1578 to i8
+  switch i8 %1579, label %1582 [
     i8 0, label %__block_stub_0.5.exit
-    i8 1, label %1563
+    i8 1, label %1580
   ]
 
-1563:                                             ; preds = %1560
-  %1564 = lshr i32 %1490, 1
+1580:                                             ; preds = %1577
+  %1581 = lshr i32 %1507, 1
   br label %__block_stub_0.5.exit
 
-1565:                                             ; preds = %1560
-  %1566 = add nsw i32 %1561, -1
-  %1567 = zext nneg i32 %1566 to i64
-  %1568 = lshr i64 %1535, %1567
-  %1569 = lshr i64 %1568, 1
-  %1570 = trunc nuw nsw i64 %1569 to i32
+1582:                                             ; preds = %1577
+  %1583 = add nsw i32 %1578, -1
+  %1584 = zext nneg i32 %1583 to i64
+  %1585 = lshr i64 %1552, %1584
+  %1586 = lshr i64 %1585, 1
+  %1587 = trunc nuw nsw i64 %1586 to i32
   br label %__block_stub_0.5.exit
 
-1571:                                             ; preds = %Handler_0x1d90.exit.i52
+1588:                                             ; preds = %Handler_0x1d90.exit.i52
   unreachable
 
-__block_stub_0.5.exit:                            ; preds = %1536, %1538, %1540, %1542, %1544, %1546, %1549, %1557, %1560, %1563, %1565
-  %1572 = phi i32 [ %1564, %1563 ], [ %1537, %1536 ], [ %1539, %1538 ], [ %1541, %1540 ], [ %1543, %1542 ], [ %1545, %1544 ], [ %1548, %1546 ], [ %1490, %1549 ], [ %1559, %1557 ], [ %1490, %1560 ], [ %1570, %1565 ]
-  store i32 %1572, ptr %134, align 1, !alias.scope !3240
-  store i8 %1147, ptr %333, align 1, !alias.scope !3243
-  store i8 %1056, ptr %338, align 1, !alias.scope !3246
-  store i8 %1059, ptr %408, align 1, !alias.scope !3249
-  store i32 %75, ptr %73, align 1, !alias.scope !3252
-  store i16 %1005, ptr %342, align 1, !alias.scope !3255
-  %1573 = load i16, ptr %1149, align 1, !alias.scope !3258
-  %1574 = zext i16 %1573 to i32
-  store i32 %1574, ptr %10, align 1, !alias.scope !3261
-  store i32 2, ptr %11, align 1, !alias.scope !3264
-  %1575 = zext i32 %1530 to i64
-  switch i64 %1156, label %1611 [
-    i64 0, label %1576
-    i64 1, label %1578
-    i64 2, label %1580
-    i64 3, label %1582
-    i64 4, label %1584
-    i64 5, label %1586
-    i64 6, label %1589
-    i64 7, label %1600
+__block_stub_0.5.exit:                            ; preds = %1553, %1555, %1557, %1559, %1561, %1563, %1566, %1574, %1577, %1580, %1582
+  %1589 = phi i32 [ %1581, %1580 ], [ %1554, %1553 ], [ %1556, %1555 ], [ %1558, %1557 ], [ %1560, %1559 ], [ %1562, %1561 ], [ %1565, %1563 ], [ %1507, %1566 ], [ %1576, %1574 ], [ %1507, %1577 ], [ %1587, %1582 ]
+  store i32 %1589, ptr %134, align 1, !alias.scope !3402
+  store i8 %1164, ptr %333, align 1, !alias.scope !3405
+  store i8 %1073, ptr %338, align 1, !alias.scope !3408
+  store i8 %1076, ptr %408, align 1, !alias.scope !3411
+  store i32 %443, ptr %73, align 1, !alias.scope !3414
+  store i16 %1022, ptr %342, align 1, !alias.scope !3417
+  %1590 = load i16, ptr %1166, align 1, !alias.scope !3420
+  %1591 = zext i16 %1590 to i32
+  store i32 %1591, ptr %10, align 1, !alias.scope !3423
+  store i32 2, ptr %11, align 1, !alias.scope !3426
+  %1592 = zext i32 %1547 to i64
+  switch i64 %1173, label %1628 [
+    i64 0, label %1593
+    i64 1, label %1595
+    i64 2, label %1597
+    i64 3, label %1599
+    i64 4, label %1601
+    i64 5, label %1603
+    i64 6, label %1606
+    i64 7, label %1617
   ]
 
-1576:                                             ; preds = %__block_stub_0.5.exit
-  %1577 = add i32 %1530, %1152
+1593:                                             ; preds = %__block_stub_0.5.exit
+  %1594 = add i32 %1547, %1169
   br label %Handler_0x1d90.exit.i56
 
-1578:                                             ; preds = %__block_stub_0.5.exit
-  %1579 = sub i32 %1530, %1152
+1595:                                             ; preds = %__block_stub_0.5.exit
+  %1596 = sub i32 %1547, %1169
   br label %Handler_0x1d90.exit.i56
 
-1580:                                             ; preds = %__block_stub_0.5.exit
-  %1581 = and i32 %1530, %1152
+1597:                                             ; preds = %__block_stub_0.5.exit
+  %1598 = and i32 %1547, %1169
   br label %Handler_0x1d90.exit.i56
 
-1582:                                             ; preds = %__block_stub_0.5.exit
-  %1583 = or i32 %1530, %1152
+1599:                                             ; preds = %__block_stub_0.5.exit
+  %1600 = or i32 %1547, %1169
   br label %Handler_0x1d90.exit.i56
 
-1584:                                             ; preds = %__block_stub_0.5.exit
-  %1585 = xor i32 %1530, %1152
+1601:                                             ; preds = %__block_stub_0.5.exit
+  %1602 = xor i32 %1547, %1169
   br label %Handler_0x1d90.exit.i56
 
-1586:                                             ; preds = %__block_stub_0.5.exit
-  %1587 = and i32 %1530, 65535
-  %1588 = xor i32 %1587, 65535
+1603:                                             ; preds = %__block_stub_0.5.exit
+  %1604 = and i32 %1547, 65535
+  %1605 = xor i32 %1604, 65535
   br label %Handler_0x1d90.exit.i56
 
-1589:                                             ; preds = %__block_stub_0.5.exit
-  %1590 = and i32 %1152, 15
-  %1591 = trunc nuw nsw i32 %1590 to i8
-  switch i8 %1591, label %1592 [
+1606:                                             ; preds = %__block_stub_0.5.exit
+  %1607 = and i32 %1169, 15
+  %1608 = trunc nuw nsw i32 %1607 to i8
+  switch i8 %1608, label %1609 [
     i8 0, label %Handler_0x1d90.exit.i56
-    i8 1, label %1597
+    i8 1, label %1614
   ]
 
-1592:                                             ; preds = %1589
-  %1593 = add nsw i32 %1590, -1
-  %1594 = zext nneg i32 %1593 to i64
-  %1595 = shl nuw nsw i64 %1575, %1594
-  %1596 = trunc i64 %1595 to i32
-  br label %1597
+1609:                                             ; preds = %1606
+  %1610 = add nsw i32 %1607, -1
+  %1611 = zext nneg i32 %1610 to i64
+  %1612 = shl nuw nsw i64 %1592, %1611
+  %1613 = trunc i64 %1612 to i32
+  br label %1614
 
-1597:                                             ; preds = %1592, %1589
-  %1598 = phi i32 [ %1596, %1592 ], [ %1530, %1589 ]
-  %1599 = shl i32 %1598, 1
+1614:                                             ; preds = %1609, %1606
+  %1615 = phi i32 [ %1613, %1609 ], [ %1547, %1606 ]
+  %1616 = shl i32 %1615, 1
   br label %Handler_0x1d90.exit.i56
 
-1600:                                             ; preds = %__block_stub_0.5.exit
-  %1601 = and i32 %1152, 15
-  %1602 = trunc nuw nsw i32 %1601 to i8
-  switch i8 %1602, label %1605 [
+1617:                                             ; preds = %__block_stub_0.5.exit
+  %1618 = and i32 %1169, 15
+  %1619 = trunc nuw nsw i32 %1618 to i8
+  switch i8 %1619, label %1622 [
     i8 0, label %Handler_0x1d90.exit.i56
-    i8 1, label %1603
+    i8 1, label %1620
   ]
 
-1603:                                             ; preds = %1600
-  %1604 = lshr i32 %1530, 1
+1620:                                             ; preds = %1617
+  %1621 = lshr i32 %1547, 1
   br label %Handler_0x1d90.exit.i56
 
-1605:                                             ; preds = %1600
-  %1606 = add nsw i32 %1601, -1
-  %1607 = zext nneg i32 %1606 to i64
-  %1608 = lshr i64 %1575, %1607
-  %1609 = lshr i64 %1608, 1
-  %1610 = trunc nuw nsw i64 %1609 to i32
+1622:                                             ; preds = %1617
+  %1623 = add nsw i32 %1618, -1
+  %1624 = zext nneg i32 %1623 to i64
+  %1625 = lshr i64 %1592, %1624
+  %1626 = lshr i64 %1625, 1
+  %1627 = trunc nuw nsw i64 %1626 to i32
   br label %Handler_0x1d90.exit.i56
 
-1611:                                             ; preds = %__block_stub_0.5.exit
+1628:                                             ; preds = %__block_stub_0.5.exit
   unreachable
 
-Handler_0x1d90.exit.i56:                          ; preds = %1576, %1578, %1580, %1582, %1584, %1586, %1589, %1597, %1600, %1603, %1605
-  %1612 = phi i32 [ %1604, %1603 ], [ %1577, %1576 ], [ %1579, %1578 ], [ %1581, %1580 ], [ %1583, %1582 ], [ %1585, %1584 ], [ %1588, %1586 ], [ %1530, %1589 ], [ %1599, %1597 ], [ %1530, %1600 ], [ %1610, %1605 ]
-  store i32 %1612, ptr %14, align 1, !alias.scope !3267
-  store i32 %60, ptr %58, align 1, !alias.scope !3270
-  %1613 = load i64, ptr %66, align 1, !alias.scope !3273
-  %1614 = load i32, ptr %68, align 1, !alias.scope !3276
-  %1615 = trunc i32 %1614 to i16
-  %1616 = getelementptr inbounds nuw i8, ptr %4, i64 %1613
-  store i16 %1615, ptr %1616, align 1, !alias.scope !3279
-  %1617 = load i64, ptr %389, align 1, !alias.scope !3282
-  %1618 = getelementptr inbounds nuw i8, ptr %4, i64 %1617
-  %1619 = load i16, ptr %1618, align 1, !alias.scope !3285
-  %1620 = zext i16 %1619 to i32
-  store i32 %1620, ptr %390, align 1, !alias.scope !3288
-  %1621 = load i32, ptr %394, align 1, !alias.scope !3291
-  %1622 = zext i32 %1621 to i64
-  %1623 = add nuw nsw i64 %1622, 2
-  %1624 = load i32, ptr %395, align 1, !alias.scope !3294
-  %1625 = zext i32 %1624 to i64
-  %1626 = icmp samesign ugt i64 %1623, %1625
-  br i1 %1626, label %inst_0x1dba.i1.i, label %Handler_0x1d90.exit2.i
+Handler_0x1d90.exit.i56:                          ; preds = %1593, %1595, %1597, %1599, %1601, %1603, %1606, %1614, %1617, %1620, %1622
+  %1629 = phi i32 [ %1621, %1620 ], [ %1594, %1593 ], [ %1596, %1595 ], [ %1598, %1597 ], [ %1600, %1599 ], [ %1602, %1601 ], [ %1605, %1603 ], [ %1547, %1606 ], [ %1616, %1614 ], [ %1547, %1617 ], [ %1627, %1622 ]
+  store i32 %1629, ptr %14, align 1, !alias.scope !3429
+  store i32 %447, ptr %58, align 1, !alias.scope !3432
+  %1630 = load i64, ptr %66, align 1, !alias.scope !3435
+  %1631 = load i32, ptr %68, align 1, !alias.scope !3438
+  %1632 = trunc i32 %1631 to i16
+  %1633 = getelementptr inbounds nuw i8, ptr %4, i64 %1630
+  store i16 %1632, ptr %1633, align 1, !alias.scope !3441
+  %1634 = load i64, ptr %389, align 1, !alias.scope !3444
+  %1635 = getelementptr inbounds nuw i8, ptr %4, i64 %1634
+  %1636 = load i16, ptr %1635, align 1, !alias.scope !3447
+  %1637 = zext i16 %1636 to i32
+  store i32 %1637, ptr %390, align 1, !alias.scope !3450
+  %1638 = load i32, ptr %394, align 1, !alias.scope !3453
+  %1639 = zext i32 %1638 to i64
+  %1640 = add nuw nsw i64 %1639, 2
+  %1641 = load i32, ptr %395, align 1, !alias.scope !3456
+  %1642 = zext i32 %1641 to i64
+  %1643 = icmp samesign ugt i64 %1640, %1642
+  br i1 %1643, label %inst_0x1dba.i1.i, label %Handler_0x1d90.exit2.i
 
 inst_0x1dba.i1.i:                                 ; preds = %Handler_0x1d90.exit.i56
   tail call void @exit(i32 1) #15
   unreachable
 
 Handler_0x1d90.exit2.i:                           ; preds = %Handler_0x1d90.exit.i56
-  %1627 = load i32, ptr %411, align 1, !alias.scope !3297
-  %1628 = zext i32 %1627 to i64
-  %1629 = load i64, ptr %412, align 1, !alias.scope !3300
-  %1630 = getelementptr i8, ptr %4, i64 %1629
-  %1631 = getelementptr i8, ptr %1630, i64 %1628
-  %1632 = load i8, ptr %1631, align 1, !alias.scope !3303
-  %1633 = zext i8 %1632 to i32
-  store i32 %1633, ptr %182, align 1, !alias.scope !3306
-  switch i64 %1156, label %1669 [
-    i64 0, label %1634
-    i64 1, label %1636
-    i64 2, label %1638
-    i64 3, label %1640
-    i64 4, label %1642
-    i64 5, label %1644
-    i64 6, label %1647
-    i64 7, label %1658
+  %1644 = load i32, ptr %411, align 1, !alias.scope !3459
+  %1645 = zext i32 %1644 to i64
+  %1646 = load i64, ptr %412, align 1, !alias.scope !3462
+  %1647 = getelementptr i8, ptr %4, i64 %1646
+  %1648 = getelementptr i8, ptr %1647, i64 %1645
+  %1649 = load i8, ptr %1648, align 1, !alias.scope !3465
+  %1650 = zext i8 %1649 to i32
+  store i32 %1650, ptr %182, align 1, !alias.scope !3468
+  switch i64 %1173, label %1686 [
+    i64 0, label %1651
+    i64 1, label %1653
+    i64 2, label %1655
+    i64 3, label %1657
+    i64 4, label %1659
+    i64 5, label %1661
+    i64 6, label %1664
+    i64 7, label %1675
   ]
 
-1634:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1635 = add i32 %848, %766
+1651:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1652 = add i32 %865, %783
   br label %Handler_0x1a30.exit3.i
 
-1636:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1637 = sub i32 %766, %848
+1653:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1654 = sub i32 %783, %865
   br label %Handler_0x1a30.exit3.i
 
-1638:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1639 = and i32 %848, %766
+1655:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1656 = and i32 %865, %783
   br label %Handler_0x1a30.exit3.i
 
-1640:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1641 = or i32 %848, %766
+1657:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1658 = or i32 %865, %783
   br label %Handler_0x1a30.exit3.i
 
-1642:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1643 = xor i32 %848, %766
+1659:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1660 = xor i32 %865, %783
   br label %Handler_0x1a30.exit3.i
 
-1644:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1645 = and i32 %766, 65535
-  %1646 = xor i32 %1645, 65535
+1661:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1662 = and i32 %783, 65535
+  %1663 = xor i32 %1662, 65535
   br label %Handler_0x1a30.exit3.i
 
-1647:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1648 = and i32 %848, 15
-  %1649 = trunc nuw nsw i32 %1648 to i8
-  switch i8 %1649, label %1650 [
+1664:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1665 = and i32 %865, 15
+  %1666 = trunc nuw nsw i32 %1665 to i8
+  switch i8 %1666, label %1667 [
     i8 0, label %Handler_0x1a30.exit3.i
-    i8 1, label %1655
+    i8 1, label %1672
   ]
 
-1650:                                             ; preds = %1647
-  %1651 = add nsw i32 %1648, -1
-  %1652 = zext nneg i32 %1651 to i64
-  %1653 = shl nuw nsw i64 %774, %1652
-  %1654 = trunc i64 %1653 to i32
-  br label %1655
+1667:                                             ; preds = %1664
+  %1668 = add nsw i32 %1665, -1
+  %1669 = zext nneg i32 %1668 to i64
+  %1670 = shl nuw nsw i64 %791, %1669
+  %1671 = trunc i64 %1670 to i32
+  br label %1672
 
-1655:                                             ; preds = %1650, %1647
-  %1656 = phi i32 [ %1654, %1650 ], [ %766, %1647 ]
-  %1657 = shl i32 %1656, 1
+1672:                                             ; preds = %1667, %1664
+  %1673 = phi i32 [ %1671, %1667 ], [ %783, %1664 ]
+  %1674 = shl i32 %1673, 1
   br label %Handler_0x1a30.exit3.i
 
-1658:                                             ; preds = %Handler_0x1d90.exit2.i
-  %1659 = and i32 %848, 15
-  %1660 = trunc nuw nsw i32 %1659 to i8
-  switch i8 %1660, label %1663 [
+1675:                                             ; preds = %Handler_0x1d90.exit2.i
+  %1676 = and i32 %865, 15
+  %1677 = trunc nuw nsw i32 %1676 to i8
+  switch i8 %1677, label %1680 [
     i8 0, label %Handler_0x1a30.exit3.i
-    i8 1, label %1661
+    i8 1, label %1678
   ]
 
-1661:                                             ; preds = %1658
-  %1662 = lshr i32 %766, 1
+1678:                                             ; preds = %1675
+  %1679 = lshr i32 %783, 1
   br label %Handler_0x1a30.exit3.i
 
-1663:                                             ; preds = %1658
-  %1664 = add nsw i32 %1659, -1
-  %1665 = zext nneg i32 %1664 to i64
-  %1666 = lshr i64 %774, %1665
-  %1667 = lshr i64 %1666, 1
-  %1668 = trunc nuw nsw i64 %1667 to i32
+1680:                                             ; preds = %1675
+  %1681 = add nsw i32 %1676, -1
+  %1682 = zext nneg i32 %1681 to i64
+  %1683 = lshr i64 %791, %1682
+  %1684 = lshr i64 %1683, 1
+  %1685 = trunc nuw nsw i64 %1684 to i32
   br label %Handler_0x1a30.exit3.i
 
-1669:                                             ; preds = %Handler_0x1d90.exit2.i
+1686:                                             ; preds = %Handler_0x1d90.exit2.i
   unreachable
 
-Handler_0x1a30.exit3.i:                           ; preds = %1663, %1661, %1658, %1655, %1647, %1644, %1642, %1640, %1638, %1636, %1634
-  %1670 = phi i32 [ %1662, %1661 ], [ %1635, %1634 ], [ %1637, %1636 ], [ %1639, %1638 ], [ %1641, %1640 ], [ %1643, %1642 ], [ %1646, %1644 ], [ %766, %1647 ], [ %1657, %1655 ], [ %766, %1658 ], [ %1668, %1663 ]
-  %1671 = load i32, ptr %234, align 1, !alias.scope !3309
-  %1672 = zext i32 %1671 to i64
-  %1673 = getelementptr i8, ptr %1630, i64 %1672
-  %1674 = load i8, ptr %1673, align 1, !alias.scope !3312
-  %1675 = zext i8 %1674 to i32
-  store i32 %1675, ptr %234, align 1, !alias.scope !3315
-  %1676 = zext i32 %1670 to i64
-  switch i64 %1015, label %1712 [
-    i64 0, label %1677
-    i64 1, label %1679
-    i64 2, label %1681
-    i64 3, label %1683
-    i64 4, label %1685
-    i64 5, label %1687
-    i64 6, label %1690
-    i64 7, label %1701
+Handler_0x1a30.exit3.i:                           ; preds = %1680, %1678, %1675, %1672, %1664, %1661, %1659, %1657, %1655, %1653, %1651
+  %1687 = phi i32 [ %1679, %1678 ], [ %1652, %1651 ], [ %1654, %1653 ], [ %1656, %1655 ], [ %1658, %1657 ], [ %1660, %1659 ], [ %1663, %1661 ], [ %783, %1664 ], [ %1674, %1672 ], [ %783, %1675 ], [ %1685, %1680 ]
+  %1688 = load i32, ptr %234, align 1, !alias.scope !3471
+  %1689 = zext i32 %1688 to i64
+  %1690 = getelementptr i8, ptr %1647, i64 %1689
+  %1691 = load i8, ptr %1690, align 1, !alias.scope !3474
+  %1692 = zext i8 %1691 to i32
+  store i32 %1692, ptr %234, align 1, !alias.scope !3477
+  %1693 = zext i32 %1687 to i64
+  switch i64 %1032, label %1729 [
+    i64 0, label %1694
+    i64 1, label %1696
+    i64 2, label %1698
+    i64 3, label %1700
+    i64 4, label %1702
+    i64 5, label %1704
+    i64 6, label %1707
+    i64 7, label %1718
   ]
 
-1677:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1678 = add i32 %1670, %848
+1694:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1695 = add i32 %1687, %865
   br label %Handler_0x1a30.exit4.i57
 
-1679:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1680 = sub i32 %1670, %848
+1696:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1697 = sub i32 %1687, %865
   br label %Handler_0x1a30.exit4.i57
 
-1681:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1682 = and i32 %1670, %848
+1698:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1699 = and i32 %1687, %865
   br label %Handler_0x1a30.exit4.i57
 
-1683:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1684 = or i32 %1670, %848
+1700:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1701 = or i32 %1687, %865
   br label %Handler_0x1a30.exit4.i57
 
-1685:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1686 = xor i32 %1670, %848
+1702:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1703 = xor i32 %1687, %865
   br label %Handler_0x1a30.exit4.i57
 
-1687:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1688 = and i32 %1670, 65535
-  %1689 = xor i32 %1688, 65535
+1704:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1705 = and i32 %1687, 65535
+  %1706 = xor i32 %1705, 65535
   br label %Handler_0x1a30.exit4.i57
 
-1690:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1691 = and i32 %848, 15
-  %1692 = trunc nuw nsw i32 %1691 to i8
-  switch i8 %1692, label %1693 [
+1707:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1708 = and i32 %865, 15
+  %1709 = trunc nuw nsw i32 %1708 to i8
+  switch i8 %1709, label %1710 [
     i8 0, label %Handler_0x1a30.exit4.i57
-    i8 1, label %1698
+    i8 1, label %1715
   ]
 
-1693:                                             ; preds = %1690
-  %1694 = add nsw i32 %1691, -1
-  %1695 = zext nneg i32 %1694 to i64
-  %1696 = shl nuw nsw i64 %1676, %1695
-  %1697 = trunc i64 %1696 to i32
-  br label %1698
+1710:                                             ; preds = %1707
+  %1711 = add nsw i32 %1708, -1
+  %1712 = zext nneg i32 %1711 to i64
+  %1713 = shl nuw nsw i64 %1693, %1712
+  %1714 = trunc i64 %1713 to i32
+  br label %1715
 
-1698:                                             ; preds = %1693, %1690
-  %1699 = phi i32 [ %1697, %1693 ], [ %1670, %1690 ]
-  %1700 = shl i32 %1699, 1
+1715:                                             ; preds = %1710, %1707
+  %1716 = phi i32 [ %1714, %1710 ], [ %1687, %1707 ]
+  %1717 = shl i32 %1716, 1
   br label %Handler_0x1a30.exit4.i57
 
-1701:                                             ; preds = %Handler_0x1a30.exit3.i
-  %1702 = and i32 %848, 15
-  %1703 = trunc nuw nsw i32 %1702 to i8
-  switch i8 %1703, label %1706 [
+1718:                                             ; preds = %Handler_0x1a30.exit3.i
+  %1719 = and i32 %865, 15
+  %1720 = trunc nuw nsw i32 %1719 to i8
+  switch i8 %1720, label %1723 [
     i8 0, label %Handler_0x1a30.exit4.i57
-    i8 1, label %1704
+    i8 1, label %1721
   ]
 
-1704:                                             ; preds = %1701
-  %1705 = lshr i32 %1670, 1
+1721:                                             ; preds = %1718
+  %1722 = lshr i32 %1687, 1
   br label %Handler_0x1a30.exit4.i57
 
-1706:                                             ; preds = %1701
-  %1707 = add nsw i32 %1702, -1
-  %1708 = zext nneg i32 %1707 to i64
-  %1709 = lshr i64 %1676, %1708
-  %1710 = lshr i64 %1709, 1
-  %1711 = trunc nuw nsw i64 %1710 to i32
+1723:                                             ; preds = %1718
+  %1724 = add nsw i32 %1719, -1
+  %1725 = zext nneg i32 %1724 to i64
+  %1726 = lshr i64 %1693, %1725
+  %1727 = lshr i64 %1726, 1
+  %1728 = trunc nuw nsw i64 %1727 to i32
   br label %Handler_0x1a30.exit4.i57
 
-1712:                                             ; preds = %Handler_0x1a30.exit3.i
+1729:                                             ; preds = %Handler_0x1a30.exit3.i
   unreachable
 
-Handler_0x1a30.exit4.i57:                         ; preds = %1706, %1704, %1701, %1698, %1690, %1687, %1685, %1683, %1681, %1679, %1677
-  %1713 = phi i32 [ %1705, %1704 ], [ %1678, %1677 ], [ %1680, %1679 ], [ %1682, %1681 ], [ %1684, %1683 ], [ %1686, %1685 ], [ %1689, %1687 ], [ %1670, %1690 ], [ %1700, %1698 ], [ %1670, %1701 ], [ %1711, %1706 ]
-  store i32 %1713, ptr %233, align 1, !alias.scope !3318
-  %1714 = zext i32 %1572 to i64
-  %1715 = load i64, ptr %285, align 1, !alias.scope !3321
-  %1716 = add i64 %1715, -6368
-  %1717 = tail call i64 @llvm.fshl.i64(i64 %1716, i64 %1716, i64 60)
-  switch i64 %1717, label %1753 [
-    i64 0, label %1718
-    i64 1, label %1720
-    i64 2, label %1722
-    i64 3, label %1724
-    i64 4, label %1726
-    i64 5, label %1728
-    i64 6, label %1731
-    i64 7, label %1742
+Handler_0x1a30.exit4.i57:                         ; preds = %1723, %1721, %1718, %1715, %1707, %1704, %1702, %1700, %1698, %1696, %1694
+  %1730 = phi i32 [ %1722, %1721 ], [ %1695, %1694 ], [ %1697, %1696 ], [ %1699, %1698 ], [ %1701, %1700 ], [ %1703, %1702 ], [ %1706, %1704 ], [ %1687, %1707 ], [ %1717, %1715 ], [ %1687, %1718 ], [ %1728, %1723 ]
+  store i32 %1730, ptr %233, align 1, !alias.scope !3480
+  %1731 = zext i32 %1589 to i64
+  %1732 = load i64, ptr %285, align 1, !alias.scope !3483
+  %1733 = add i64 %1732, -6368
+  %1734 = tail call i64 @llvm.fshl.i64(i64 %1733, i64 %1733, i64 60)
+  switch i64 %1734, label %1770 [
+    i64 0, label %1735
+    i64 1, label %1737
+    i64 2, label %1739
+    i64 3, label %1741
+    i64 4, label %1743
+    i64 5, label %1745
+    i64 6, label %1748
+    i64 7, label %1759
   ]
 
-1718:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1719 = add i32 %1713, %1572
+1735:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1736 = add i32 %1730, %1589
   br label %Handler_0x1a30.exit5.i58
 
-1720:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1721 = sub i32 %1572, %1713
+1737:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1738 = sub i32 %1589, %1730
   br label %Handler_0x1a30.exit5.i58
 
-1722:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1723 = and i32 %1713, %1572
+1739:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1740 = and i32 %1730, %1589
   br label %Handler_0x1a30.exit5.i58
 
-1724:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1725 = or i32 %1713, %1572
+1741:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1742 = or i32 %1730, %1589
   br label %Handler_0x1a30.exit5.i58
 
-1726:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1727 = xor i32 %1713, %1572
+1743:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1744 = xor i32 %1730, %1589
   br label %Handler_0x1a30.exit5.i58
 
-1728:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1729 = and i32 %1572, 65535
-  %1730 = xor i32 %1729, 65535
+1745:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1746 = and i32 %1589, 65535
+  %1747 = xor i32 %1746, 65535
   br label %Handler_0x1a30.exit5.i58
 
-1731:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1732 = and i32 %1713, 15
-  %1733 = trunc nuw nsw i32 %1732 to i8
-  switch i8 %1733, label %1734 [
+1748:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1749 = and i32 %1730, 15
+  %1750 = trunc nuw nsw i32 %1749 to i8
+  switch i8 %1750, label %1751 [
     i8 0, label %Handler_0x1a30.exit5.i58
-    i8 1, label %1739
+    i8 1, label %1756
   ]
 
-1734:                                             ; preds = %1731
-  %1735 = add nsw i32 %1732, -1
-  %1736 = zext nneg i32 %1735 to i64
-  %1737 = shl nuw nsw i64 %1714, %1736
-  %1738 = trunc i64 %1737 to i32
-  br label %1739
+1751:                                             ; preds = %1748
+  %1752 = add nsw i32 %1749, -1
+  %1753 = zext nneg i32 %1752 to i64
+  %1754 = shl nuw nsw i64 %1731, %1753
+  %1755 = trunc i64 %1754 to i32
+  br label %1756
 
-1739:                                             ; preds = %1734, %1731
-  %1740 = phi i32 [ %1738, %1734 ], [ %1572, %1731 ]
-  %1741 = shl i32 %1740, 1
+1756:                                             ; preds = %1751, %1748
+  %1757 = phi i32 [ %1755, %1751 ], [ %1589, %1748 ]
+  %1758 = shl i32 %1757, 1
   br label %Handler_0x1a30.exit5.i58
 
-1742:                                             ; preds = %Handler_0x1a30.exit4.i57
-  %1743 = and i32 %1713, 15
-  %1744 = trunc nuw nsw i32 %1743 to i8
-  switch i8 %1744, label %1747 [
+1759:                                             ; preds = %Handler_0x1a30.exit4.i57
+  %1760 = and i32 %1730, 15
+  %1761 = trunc nuw nsw i32 %1760 to i8
+  switch i8 %1761, label %1764 [
     i8 0, label %Handler_0x1a30.exit5.i58
-    i8 1, label %1745
+    i8 1, label %1762
   ]
 
-1745:                                             ; preds = %1742
-  %1746 = lshr i32 %1572, 1
+1762:                                             ; preds = %1759
+  %1763 = lshr i32 %1589, 1
   br label %Handler_0x1a30.exit5.i58
 
-1747:                                             ; preds = %1742
-  %1748 = add nsw i32 %1743, -1
-  %1749 = zext nneg i32 %1748 to i64
-  %1750 = lshr i64 %1714, %1749
-  %1751 = lshr i64 %1750, 1
-  %1752 = trunc nuw nsw i64 %1751 to i32
+1764:                                             ; preds = %1759
+  %1765 = add nsw i32 %1760, -1
+  %1766 = zext nneg i32 %1765 to i64
+  %1767 = lshr i64 %1731, %1766
+  %1768 = lshr i64 %1767, 1
+  %1769 = trunc nuw nsw i64 %1768 to i32
   br label %Handler_0x1a30.exit5.i58
 
-1753:                                             ; preds = %Handler_0x1a30.exit4.i57
+1770:                                             ; preds = %Handler_0x1a30.exit4.i57
   unreachable
 
-Handler_0x1a30.exit5.i58:                         ; preds = %1747, %1745, %1742, %1739, %1731, %1728, %1726, %1724, %1722, %1720, %1718
-  %1754 = phi i32 [ %1746, %1745 ], [ %1719, %1718 ], [ %1721, %1720 ], [ %1723, %1722 ], [ %1725, %1724 ], [ %1727, %1726 ], [ %1730, %1728 ], [ %1572, %1731 ], [ %1741, %1739 ], [ %1572, %1742 ], [ %1752, %1747 ]
-  store i32 %1754, ptr %134, align 1, !alias.scope !3324
-  store i32 2, ptr %192, align 1, !alias.scope !3327
-  switch i64 %1156, label %1790 [
-    i64 0, label %1755
-    i64 1, label %1757
-    i64 2, label %1759
-    i64 3, label %1761
-    i64 4, label %1763
-    i64 5, label %1765
-    i64 6, label %1768
-    i64 7, label %1779
+Handler_0x1a30.exit5.i58:                         ; preds = %1764, %1762, %1759, %1756, %1748, %1745, %1743, %1741, %1739, %1737, %1735
+  %1771 = phi i32 [ %1763, %1762 ], [ %1736, %1735 ], [ %1738, %1737 ], [ %1740, %1739 ], [ %1742, %1741 ], [ %1744, %1743 ], [ %1747, %1745 ], [ %1589, %1748 ], [ %1758, %1756 ], [ %1589, %1759 ], [ %1769, %1764 ]
+  store i32 %1771, ptr %134, align 1, !alias.scope !3486
+  store i32 2, ptr %192, align 1, !alias.scope !3489
+  switch i64 %1173, label %1807 [
+    i64 0, label %1772
+    i64 1, label %1774
+    i64 2, label %1776
+    i64 3, label %1778
+    i64 4, label %1780
+    i64 5, label %1782
+    i64 6, label %1785
+    i64 7, label %1796
   ]
 
-1755:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1756 = add i32 %848, %766
+1772:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1773 = add i32 %865, %783
   br label %__block_stub_0.21.exit
 
-1757:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1758 = sub i32 %766, %848
+1774:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1775 = sub i32 %783, %865
   br label %__block_stub_0.21.exit
 
-1759:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1760 = and i32 %848, %766
+1776:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1777 = and i32 %865, %783
   br label %__block_stub_0.21.exit
 
-1761:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1762 = or i32 %848, %766
+1778:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1779 = or i32 %865, %783
   br label %__block_stub_0.21.exit
 
-1763:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1764 = xor i32 %848, %766
+1780:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1781 = xor i32 %865, %783
   br label %__block_stub_0.21.exit
 
-1765:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1766 = and i32 %766, 65535
-  %1767 = xor i32 %1766, 65535
+1782:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1783 = and i32 %783, 65535
+  %1784 = xor i32 %1783, 65535
   br label %__block_stub_0.21.exit
 
-1768:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1769 = and i32 %848, 15
-  %1770 = trunc nuw nsw i32 %1769 to i8
-  switch i8 %1770, label %1771 [
+1785:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1786 = and i32 %865, 15
+  %1787 = trunc nuw nsw i32 %1786 to i8
+  switch i8 %1787, label %1788 [
     i8 0, label %__block_stub_0.21.exit
-    i8 1, label %1776
+    i8 1, label %1793
   ]
 
-1771:                                             ; preds = %1768
-  %1772 = add nsw i32 %1769, -1
-  %1773 = zext nneg i32 %1772 to i64
-  %1774 = shl nuw nsw i64 %774, %1773
-  %1775 = trunc i64 %1774 to i32
-  br label %1776
+1788:                                             ; preds = %1785
+  %1789 = add nsw i32 %1786, -1
+  %1790 = zext nneg i32 %1789 to i64
+  %1791 = shl nuw nsw i64 %791, %1790
+  %1792 = trunc i64 %1791 to i32
+  br label %1793
 
-1776:                                             ; preds = %1771, %1768
-  %1777 = phi i32 [ %1775, %1771 ], [ %766, %1768 ]
-  %1778 = shl i32 %1777, 1
+1793:                                             ; preds = %1788, %1785
+  %1794 = phi i32 [ %1792, %1788 ], [ %783, %1785 ]
+  %1795 = shl i32 %1794, 1
   br label %__block_stub_0.21.exit
 
-1779:                                             ; preds = %Handler_0x1a30.exit5.i58
-  %1780 = and i32 %848, 15
-  %1781 = trunc nuw nsw i32 %1780 to i8
-  switch i8 %1781, label %1784 [
+1796:                                             ; preds = %Handler_0x1a30.exit5.i58
+  %1797 = and i32 %865, 15
+  %1798 = trunc nuw nsw i32 %1797 to i8
+  switch i8 %1798, label %1801 [
     i8 0, label %__block_stub_0.21.exit
-    i8 1, label %1782
+    i8 1, label %1799
   ]
 
-1782:                                             ; preds = %1779
-  %1783 = lshr i32 %766, 1
+1799:                                             ; preds = %1796
+  %1800 = lshr i32 %783, 1
   br label %__block_stub_0.21.exit
 
-1784:                                             ; preds = %1779
-  %1785 = add nsw i32 %1780, -1
-  %1786 = zext nneg i32 %1785 to i64
-  %1787 = lshr i64 %774, %1786
-  %1788 = lshr i64 %1787, 1
-  %1789 = trunc nuw nsw i64 %1788 to i32
+1801:                                             ; preds = %1796
+  %1802 = add nsw i32 %1797, -1
+  %1803 = zext nneg i32 %1802 to i64
+  %1804 = lshr i64 %791, %1803
+  %1805 = lshr i64 %1804, 1
+  %1806 = trunc nuw nsw i64 %1805 to i32
   br label %__block_stub_0.21.exit
 
-1790:                                             ; preds = %Handler_0x1a30.exit5.i58
+1807:                                             ; preds = %Handler_0x1a30.exit5.i58
   unreachable
 
-__block_stub_0.21.exit:                           ; preds = %1755, %1757, %1759, %1761, %1763, %1765, %1768, %1776, %1779, %1782, %1784
-  %1791 = phi i32 [ %1783, %1782 ], [ %1756, %1755 ], [ %1758, %1757 ], [ %1760, %1759 ], [ %1762, %1761 ], [ %1764, %1763 ], [ %1767, %1765 ], [ %766, %1768 ], [ %1778, %1776 ], [ %766, %1779 ], [ %1789, %1784 ]
-  store i32 %1791, ptr %391, align 1, !alias.scope !3330
-  store i32 %533, ptr %393, align 1, !alias.scope !3333
-  %1792 = load i64, ptr %402, align 1, !alias.scope !3336
-  %1793 = load i32, ptr %403, align 1, !alias.scope !3339
-  %1794 = trunc i32 %1793 to i16
-  %1795 = getelementptr inbounds nuw i8, ptr %4, i64 %1792
-  store i16 %1794, ptr %1795, align 1, !alias.scope !3342
-  store i16 %1005, ptr %406, align 1, !alias.scope !3345
-  store i16 12, ptr %0, align 2, !alias.scope !2583
-  store i16 12, ptr %1, align 2, !alias.scope !2583
-  store i16 8, ptr %2, align 2, !alias.scope !2583
-  store i16 1, ptr %3, align 2, !alias.scope !2583
-  store i16 106, ptr %4, align 2, !alias.scope !2583
-  %1796 = load i16, ptr %1149, align 1, !alias.scope !3348
-  %1797 = zext i16 %1796 to i32
-  store i32 %1797, ptr %10, align 1, !alias.scope !3351
-  store i32 1, ptr %11, align 1, !alias.scope !3354
-  %1798 = zext i32 %1612 to i64
-  switch i64 %1156, label %1821 [
-    i64 0, label %1822
-    i64 1, label %1834
-    i64 2, label %1846
-    i64 3, label %1858
-    i64 4, label %1870
-    i64 5, label %1882
-    i64 6, label %1799
-    i64 7, label %1810
+__block_stub_0.21.exit:                           ; preds = %1772, %1774, %1776, %1778, %1780, %1782, %1785, %1793, %1796, %1799, %1801
+  %1808 = phi i32 [ %1800, %1799 ], [ %1773, %1772 ], [ %1775, %1774 ], [ %1777, %1776 ], [ %1779, %1778 ], [ %1781, %1780 ], [ %1784, %1782 ], [ %783, %1785 ], [ %1795, %1793 ], [ %783, %1796 ], [ %1806, %1801 ]
+  store i32 %1808, ptr %391, align 1, !alias.scope !3492
+  store i32 %550, ptr %393, align 1, !alias.scope !3495
+  %1809 = load i64, ptr %402, align 1, !alias.scope !3498
+  %1810 = load i32, ptr %403, align 1, !alias.scope !3501
+  %1811 = trunc i32 %1810 to i16
+  %1812 = getelementptr inbounds nuw i8, ptr %4, i64 %1809
+  store i16 %1811, ptr %1812, align 1, !alias.scope !3504
+  store i16 %1022, ptr %406, align 1, !alias.scope !3507
+  store i16 12, ptr %0, align 2, !alias.scope !2745
+  store i16 12, ptr %1, align 2, !alias.scope !2745
+  store i16 8, ptr %2, align 2, !alias.scope !2745
+  store i16 1, ptr %3, align 2, !alias.scope !2745
+  store i16 106, ptr %4, align 2, !alias.scope !2745
+  %1813 = load i16, ptr %1166, align 1, !alias.scope !3510
+  %1814 = zext i16 %1813 to i32
+  store i32 %1814, ptr %10, align 1, !alias.scope !3513
+  store i32 1, ptr %11, align 1, !alias.scope !3516
+  %1815 = zext i32 %1629 to i64
+  switch i64 %1173, label %1838 [
+    i64 0, label %1839
+    i64 1, label %1851
+    i64 2, label %1863
+    i64 3, label %1875
+    i64 4, label %1887
+    i64 5, label %1899
+    i64 6, label %1816
+    i64 7, label %1827
   ]
 
-1799:                                             ; preds = %__block_stub_0.21.exit
-  %1800 = and i32 %1152, 15
-  %1801 = trunc nuw nsw i32 %1800 to i8
-  switch i8 %1801, label %1802 [
-    i8 0, label %1896
-    i8 1, label %1807
+1816:                                             ; preds = %__block_stub_0.21.exit
+  %1817 = and i32 %1169, 15
+  %1818 = trunc nuw nsw i32 %1817 to i8
+  switch i8 %1818, label %1819 [
+    i8 0, label %1913
+    i8 1, label %1824
   ]
 
-1802:                                             ; preds = %1799
-  %1803 = add nsw i32 %1800, -1
-  %1804 = zext nneg i32 %1803 to i64
-  %1805 = shl nuw nsw i64 %1798, %1804
-  %1806 = trunc i64 %1805 to i32
-  br label %1807
+1819:                                             ; preds = %1816
+  %1820 = add nsw i32 %1817, -1
+  %1821 = zext nneg i32 %1820 to i64
+  %1822 = shl nuw nsw i64 %1815, %1821
+  %1823 = trunc i64 %1822 to i32
+  br label %1824
 
-1807:                                             ; preds = %1802, %1799
-  %1808 = phi i32 [ %1806, %1802 ], [ %1612, %1799 ]
-  %1809 = shl i32 %1808, 1
-  br label %1896
+1824:                                             ; preds = %1819, %1816
+  %1825 = phi i32 [ %1823, %1819 ], [ %1629, %1816 ]
+  %1826 = shl i32 %1825, 1
+  br label %1913
 
-1810:                                             ; preds = %__block_stub_0.21.exit
-  %1811 = and i32 %1152, 15
-  %1812 = trunc nuw nsw i32 %1811 to i8
-  switch i8 %1812, label %1815 [
-    i8 0, label %1917
-    i8 1, label %1813
+1827:                                             ; preds = %__block_stub_0.21.exit
+  %1828 = and i32 %1169, 15
+  %1829 = trunc nuw nsw i32 %1828 to i8
+  switch i8 %1829, label %1832 [
+    i8 0, label %1934
+    i8 1, label %1830
   ]
 
-1813:                                             ; preds = %1810
-  %1814 = lshr i32 %1612, 1
-  br label %1917
+1830:                                             ; preds = %1827
+  %1831 = lshr i32 %1629, 1
+  br label %1934
 
-1815:                                             ; preds = %1810
-  %1816 = add nsw i32 %1811, -1
-  %1817 = zext nneg i32 %1816 to i64
-  %1818 = lshr i64 %1798, %1817
-  %1819 = lshr i64 %1818, 1
-  %1820 = trunc nuw nsw i64 %1819 to i32
-  br label %1917
+1832:                                             ; preds = %1827
+  %1833 = add nsw i32 %1828, -1
+  %1834 = zext nneg i32 %1833 to i64
+  %1835 = lshr i64 %1815, %1834
+  %1836 = lshr i64 %1835, 1
+  %1837 = trunc nuw nsw i64 %1836 to i32
+  br label %1934
 
-1821:                                             ; preds = %__block_stub_0.21.exit
+1838:                                             ; preds = %__block_stub_0.21.exit
   unreachable
 
-1822:                                             ; preds = %__block_stub_0.21.exit
-  %1823 = add i32 %1612, %1152
-  store i32 %1823, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1824 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1825 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1826 = trunc i32 %1825 to i16
-  %1827 = getelementptr inbounds nuw i8, ptr %4, i64 %1824
-  store i16 %1826, ptr %1827, align 1, !alias.scope !3369
-  %1828 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1829 = zext i16 %1828 to i32
-  store i32 %1829, ptr %390, align 1, !alias.scope !3375
-  %1830 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1831 = zext i8 %1830 to i32
-  store i32 %1831, ptr %182, align 1, !alias.scope !3381
-  %1832 = zext i32 %1791 to i64
-  %1833 = add i32 %1791, %848
+1839:                                             ; preds = %__block_stub_0.21.exit
+  %1840 = add i32 %1629, %1169
+  store i32 %1840, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1841 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1842 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1843 = trunc i32 %1842 to i16
+  %1844 = getelementptr inbounds nuw i8, ptr %4, i64 %1841
+  store i16 %1843, ptr %1844, align 1, !alias.scope !3531
+  %1845 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1846 = zext i16 %1845 to i32
+  store i32 %1846, ptr %390, align 1, !alias.scope !3537
+  %1847 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1848 = zext i8 %1847 to i32
+  store i32 %1848, ptr %182, align 1, !alias.scope !3543
+  %1849 = zext i32 %1808 to i64
+  %1850 = add i32 %1808, %865
   br label %Handler_0x1a30.exit3.i64
 
-1834:                                             ; preds = %__block_stub_0.21.exit
-  %1835 = sub i32 %1612, %1152
-  store i32 %1835, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1836 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1837 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1838 = trunc i32 %1837 to i16
-  %1839 = getelementptr inbounds nuw i8, ptr %4, i64 %1836
-  store i16 %1838, ptr %1839, align 1, !alias.scope !3369
-  %1840 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1841 = zext i16 %1840 to i32
-  store i32 %1841, ptr %390, align 1, !alias.scope !3375
-  %1842 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1843 = zext i8 %1842 to i32
-  store i32 %1843, ptr %182, align 1, !alias.scope !3381
-  %1844 = zext i32 %1791 to i64
-  %1845 = sub i32 %1791, %848
+1851:                                             ; preds = %__block_stub_0.21.exit
+  %1852 = sub i32 %1629, %1169
+  store i32 %1852, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1853 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1854 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1855 = trunc i32 %1854 to i16
+  %1856 = getelementptr inbounds nuw i8, ptr %4, i64 %1853
+  store i16 %1855, ptr %1856, align 1, !alias.scope !3531
+  %1857 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1858 = zext i16 %1857 to i32
+  store i32 %1858, ptr %390, align 1, !alias.scope !3537
+  %1859 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1860 = zext i8 %1859 to i32
+  store i32 %1860, ptr %182, align 1, !alias.scope !3543
+  %1861 = zext i32 %1808 to i64
+  %1862 = sub i32 %1808, %865
   br label %Handler_0x1a30.exit3.i64
 
-1846:                                             ; preds = %__block_stub_0.21.exit
-  %1847 = and i32 %1612, %1152
-  store i32 %1847, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1848 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1849 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1850 = trunc i32 %1849 to i16
-  %1851 = getelementptr inbounds nuw i8, ptr %4, i64 %1848
-  store i16 %1850, ptr %1851, align 1, !alias.scope !3369
-  %1852 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1853 = zext i16 %1852 to i32
-  store i32 %1853, ptr %390, align 1, !alias.scope !3375
-  %1854 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1855 = zext i8 %1854 to i32
-  store i32 %1855, ptr %182, align 1, !alias.scope !3381
-  %1856 = zext i32 %1791 to i64
-  %1857 = and i32 %1791, %848
+1863:                                             ; preds = %__block_stub_0.21.exit
+  %1864 = and i32 %1629, %1169
+  store i32 %1864, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1865 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1866 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1867 = trunc i32 %1866 to i16
+  %1868 = getelementptr inbounds nuw i8, ptr %4, i64 %1865
+  store i16 %1867, ptr %1868, align 1, !alias.scope !3531
+  %1869 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1870 = zext i16 %1869 to i32
+  store i32 %1870, ptr %390, align 1, !alias.scope !3537
+  %1871 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1872 = zext i8 %1871 to i32
+  store i32 %1872, ptr %182, align 1, !alias.scope !3543
+  %1873 = zext i32 %1808 to i64
+  %1874 = and i32 %1808, %865
   br label %Handler_0x1a30.exit3.i64
 
-1858:                                             ; preds = %__block_stub_0.21.exit
-  %1859 = or i32 %1612, %1152
-  store i32 %1859, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1860 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1861 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1862 = trunc i32 %1861 to i16
-  %1863 = getelementptr inbounds nuw i8, ptr %4, i64 %1860
-  store i16 %1862, ptr %1863, align 1, !alias.scope !3369
-  %1864 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1865 = zext i16 %1864 to i32
-  store i32 %1865, ptr %390, align 1, !alias.scope !3375
-  %1866 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1867 = zext i8 %1866 to i32
-  store i32 %1867, ptr %182, align 1, !alias.scope !3381
-  %1868 = zext i32 %1791 to i64
-  %1869 = or i32 %1791, %848
+1875:                                             ; preds = %__block_stub_0.21.exit
+  %1876 = or i32 %1629, %1169
+  store i32 %1876, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1877 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1878 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1879 = trunc i32 %1878 to i16
+  %1880 = getelementptr inbounds nuw i8, ptr %4, i64 %1877
+  store i16 %1879, ptr %1880, align 1, !alias.scope !3531
+  %1881 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1882 = zext i16 %1881 to i32
+  store i32 %1882, ptr %390, align 1, !alias.scope !3537
+  %1883 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1884 = zext i8 %1883 to i32
+  store i32 %1884, ptr %182, align 1, !alias.scope !3543
+  %1885 = zext i32 %1808 to i64
+  %1886 = or i32 %1808, %865
   br label %Handler_0x1a30.exit3.i64
 
-1870:                                             ; preds = %__block_stub_0.21.exit
-  %1871 = xor i32 %1612, %1152
-  store i32 %1871, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1872 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1873 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1874 = trunc i32 %1873 to i16
-  %1875 = getelementptr inbounds nuw i8, ptr %4, i64 %1872
-  store i16 %1874, ptr %1875, align 1, !alias.scope !3369
-  %1876 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1877 = zext i16 %1876 to i32
-  store i32 %1877, ptr %390, align 1, !alias.scope !3375
-  %1878 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1879 = zext i8 %1878 to i32
-  store i32 %1879, ptr %182, align 1, !alias.scope !3381
-  %1880 = zext i32 %1791 to i64
-  %1881 = xor i32 %1791, %848
+1887:                                             ; preds = %__block_stub_0.21.exit
+  %1888 = xor i32 %1629, %1169
+  store i32 %1888, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1889 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1890 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1891 = trunc i32 %1890 to i16
+  %1892 = getelementptr inbounds nuw i8, ptr %4, i64 %1889
+  store i16 %1891, ptr %1892, align 1, !alias.scope !3531
+  %1893 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1894 = zext i16 %1893 to i32
+  store i32 %1894, ptr %390, align 1, !alias.scope !3537
+  %1895 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1896 = zext i8 %1895 to i32
+  store i32 %1896, ptr %182, align 1, !alias.scope !3543
+  %1897 = zext i32 %1808 to i64
+  %1898 = xor i32 %1808, %865
   br label %Handler_0x1a30.exit3.i64
 
-1882:                                             ; preds = %__block_stub_0.21.exit
-  %1883 = and i32 %1612, 65535
-  %1884 = xor i32 %1883, 65535
-  store i32 %1884, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1885 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1886 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1887 = trunc i32 %1886 to i16
-  %1888 = getelementptr inbounds nuw i8, ptr %4, i64 %1885
-  store i16 %1887, ptr %1888, align 1, !alias.scope !3369
-  %1889 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1890 = zext i16 %1889 to i32
-  store i32 %1890, ptr %390, align 1, !alias.scope !3375
-  %1891 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1892 = zext i8 %1891 to i32
-  store i32 %1892, ptr %182, align 1, !alias.scope !3381
-  %1893 = zext i32 %1791 to i64
-  %1894 = and i32 %1791, 65535
-  %1895 = xor i32 %1894, 65535
+1899:                                             ; preds = %__block_stub_0.21.exit
+  %1900 = and i32 %1629, 65535
+  %1901 = xor i32 %1900, 65535
+  store i32 %1901, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1902 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1903 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1904 = trunc i32 %1903 to i16
+  %1905 = getelementptr inbounds nuw i8, ptr %4, i64 %1902
+  store i16 %1904, ptr %1905, align 1, !alias.scope !3531
+  %1906 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1907 = zext i16 %1906 to i32
+  store i32 %1907, ptr %390, align 1, !alias.scope !3537
+  %1908 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1909 = zext i8 %1908 to i32
+  store i32 %1909, ptr %182, align 1, !alias.scope !3543
+  %1910 = zext i32 %1808 to i64
+  %1911 = and i32 %1808, 65535
+  %1912 = xor i32 %1911, 65535
   br label %Handler_0x1a30.exit3.i64
 
-1896:                                             ; preds = %1807, %1799
-  %1897 = phi i32 [ %1612, %1799 ], [ %1809, %1807 ]
-  store i32 %1897, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1898 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1899 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1900 = trunc i32 %1899 to i16
-  %1901 = getelementptr inbounds nuw i8, ptr %4, i64 %1898
-  store i16 %1900, ptr %1901, align 1, !alias.scope !3369
-  %1902 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1903 = zext i16 %1902 to i32
-  store i32 %1903, ptr %390, align 1, !alias.scope !3375
-  %1904 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1905 = zext i8 %1904 to i32
-  store i32 %1905, ptr %182, align 1, !alias.scope !3381
-  %1906 = zext i32 %1791 to i64
-  %1907 = and i32 %848, 15
-  %1908 = trunc nuw nsw i32 %1907 to i8
-  switch i8 %1908, label %1909 [
+1913:                                             ; preds = %1824, %1816
+  %1914 = phi i32 [ %1629, %1816 ], [ %1826, %1824 ]
+  store i32 %1914, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1915 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1916 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1917 = trunc i32 %1916 to i16
+  %1918 = getelementptr inbounds nuw i8, ptr %4, i64 %1915
+  store i16 %1917, ptr %1918, align 1, !alias.scope !3531
+  %1919 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1920 = zext i16 %1919 to i32
+  store i32 %1920, ptr %390, align 1, !alias.scope !3537
+  %1921 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1922 = zext i8 %1921 to i32
+  store i32 %1922, ptr %182, align 1, !alias.scope !3543
+  %1923 = zext i32 %1808 to i64
+  %1924 = and i32 %865, 15
+  %1925 = trunc nuw nsw i32 %1924 to i8
+  switch i8 %1925, label %1926 [
     i8 0, label %Handler_0x1a30.exit3.i64
-    i8 1, label %1914
+    i8 1, label %1931
   ]
 
-1909:                                             ; preds = %1896
-  %1910 = add nsw i32 %1907, -1
-  %1911 = zext nneg i32 %1910 to i64
-  %1912 = shl nuw nsw i64 %1906, %1911
-  %1913 = trunc i64 %1912 to i32
-  br label %1914
+1926:                                             ; preds = %1913
+  %1927 = add nsw i32 %1924, -1
+  %1928 = zext nneg i32 %1927 to i64
+  %1929 = shl nuw nsw i64 %1923, %1928
+  %1930 = trunc i64 %1929 to i32
+  br label %1931
 
-1914:                                             ; preds = %1909, %1896
-  %1915 = phi i32 [ %1913, %1909 ], [ %1791, %1896 ]
-  %1916 = shl i32 %1915, 1
+1931:                                             ; preds = %1926, %1913
+  %1932 = phi i32 [ %1930, %1926 ], [ %1808, %1913 ]
+  %1933 = shl i32 %1932, 1
   br label %Handler_0x1a30.exit3.i64
 
-1917:                                             ; preds = %1815, %1813, %1810
-  %1918 = phi i32 [ %1820, %1815 ], [ %1612, %1810 ], [ %1814, %1813 ]
-  store i32 %1918, ptr %14, align 1, !alias.scope !3357
-  store i32 %60, ptr %58, align 1, !alias.scope !3360
-  %1919 = load i64, ptr %66, align 1, !alias.scope !3363
-  %1920 = load i32, ptr %68, align 1, !alias.scope !3366
-  %1921 = trunc i32 %1920 to i16
-  %1922 = getelementptr inbounds nuw i8, ptr %4, i64 %1919
-  store i16 %1921, ptr %1922, align 1, !alias.scope !3369
-  %1923 = load i16, ptr %1618, align 1, !alias.scope !3372
-  %1924 = zext i16 %1923 to i32
-  store i32 %1924, ptr %390, align 1, !alias.scope !3375
-  %1925 = load i8, ptr %1631, align 1, !alias.scope !3378
-  %1926 = zext i8 %1925 to i32
-  store i32 %1926, ptr %182, align 1, !alias.scope !3381
-  %1927 = zext i32 %1791 to i64
-  %1928 = and i32 %848, 15
-  %1929 = trunc nuw nsw i32 %1928 to i8
-  switch i8 %1929, label %1932 [
+1934:                                             ; preds = %1832, %1830, %1827
+  %1935 = phi i32 [ %1837, %1832 ], [ %1629, %1827 ], [ %1831, %1830 ]
+  store i32 %1935, ptr %14, align 1, !alias.scope !3519
+  store i32 %447, ptr %58, align 1, !alias.scope !3522
+  %1936 = load i64, ptr %66, align 1, !alias.scope !3525
+  %1937 = load i32, ptr %68, align 1, !alias.scope !3528
+  %1938 = trunc i32 %1937 to i16
+  %1939 = getelementptr inbounds nuw i8, ptr %4, i64 %1936
+  store i16 %1938, ptr %1939, align 1, !alias.scope !3531
+  %1940 = load i16, ptr %1635, align 1, !alias.scope !3534
+  %1941 = zext i16 %1940 to i32
+  store i32 %1941, ptr %390, align 1, !alias.scope !3537
+  %1942 = load i8, ptr %1648, align 1, !alias.scope !3540
+  %1943 = zext i8 %1942 to i32
+  store i32 %1943, ptr %182, align 1, !alias.scope !3543
+  %1944 = zext i32 %1808 to i64
+  %1945 = and i32 %865, 15
+  %1946 = trunc nuw nsw i32 %1945 to i8
+  switch i8 %1946, label %1949 [
     i8 0, label %Handler_0x1a30.exit3.i64
-    i8 1, label %1930
+    i8 1, label %1947
   ]
 
-1930:                                             ; preds = %1917
-  %1931 = lshr i32 %1791, 1
+1947:                                             ; preds = %1934
+  %1948 = lshr i32 %1808, 1
   br label %Handler_0x1a30.exit3.i64
 
-1932:                                             ; preds = %1917
-  %1933 = add nsw i32 %1928, -1
-  %1934 = zext nneg i32 %1933 to i64
-  %1935 = lshr i64 %1927, %1934
-  %1936 = lshr i64 %1935, 1
-  %1937 = trunc nuw nsw i64 %1936 to i32
+1949:                                             ; preds = %1934
+  %1950 = add nsw i32 %1945, -1
+  %1951 = zext nneg i32 %1950 to i64
+  %1952 = lshr i64 %1944, %1951
+  %1953 = lshr i64 %1952, 1
+  %1954 = trunc nuw nsw i64 %1953 to i32
   br label %Handler_0x1a30.exit3.i64
 
-Handler_0x1a30.exit3.i64:                         ; preds = %1932, %1930, %1917, %1914, %1896, %1882, %1870, %1858, %1846, %1834, %1822
-  %1938 = phi i64 [ %1927, %1930 ], [ %1832, %1822 ], [ %1844, %1834 ], [ %1856, %1846 ], [ %1868, %1858 ], [ %1880, %1870 ], [ %1893, %1882 ], [ %1906, %1896 ], [ %1906, %1914 ], [ %1927, %1917 ], [ %1927, %1932 ]
-  %1939 = phi i32 [ %1926, %1930 ], [ %1831, %1822 ], [ %1843, %1834 ], [ %1855, %1846 ], [ %1867, %1858 ], [ %1879, %1870 ], [ %1892, %1882 ], [ %1905, %1896 ], [ %1905, %1914 ], [ %1926, %1917 ], [ %1926, %1932 ]
-  %1940 = phi i32 [ %1918, %1930 ], [ %1823, %1822 ], [ %1835, %1834 ], [ %1847, %1846 ], [ %1859, %1858 ], [ %1871, %1870 ], [ %1884, %1882 ], [ %1897, %1896 ], [ %1897, %1914 ], [ %1918, %1917 ], [ %1918, %1932 ]
-  %1941 = phi i32 [ %1931, %1930 ], [ %1833, %1822 ], [ %1845, %1834 ], [ %1857, %1846 ], [ %1869, %1858 ], [ %1881, %1870 ], [ %1895, %1882 ], [ %1791, %1896 ], [ %1916, %1914 ], [ %1791, %1917 ], [ %1937, %1932 ]
-  %1942 = zext i8 %1674 to i64
-  %1943 = getelementptr i8, ptr %1630, i64 %1942
-  %1944 = load i8, ptr %1943, align 1, !alias.scope !3384
-  %1945 = zext i8 %1944 to i32
-  store i32 %1945, ptr %234, align 1, !alias.scope !3387
-  %1946 = zext i32 %1941 to i64
-  switch i64 %1015, label %1982 [
-    i64 0, label %1947
-    i64 1, label %1949
-    i64 2, label %1951
-    i64 3, label %1953
-    i64 4, label %1955
-    i64 5, label %1957
-    i64 6, label %1960
-    i64 7, label %1971
+Handler_0x1a30.exit3.i64:                         ; preds = %1949, %1947, %1934, %1931, %1913, %1899, %1887, %1875, %1863, %1851, %1839
+  %1955 = phi i64 [ %1944, %1947 ], [ %1849, %1839 ], [ %1861, %1851 ], [ %1873, %1863 ], [ %1885, %1875 ], [ %1897, %1887 ], [ %1910, %1899 ], [ %1923, %1913 ], [ %1923, %1931 ], [ %1944, %1934 ], [ %1944, %1949 ]
+  %1956 = phi i32 [ %1943, %1947 ], [ %1848, %1839 ], [ %1860, %1851 ], [ %1872, %1863 ], [ %1884, %1875 ], [ %1896, %1887 ], [ %1909, %1899 ], [ %1922, %1913 ], [ %1922, %1931 ], [ %1943, %1934 ], [ %1943, %1949 ]
+  %1957 = phi i32 [ %1935, %1947 ], [ %1840, %1839 ], [ %1852, %1851 ], [ %1864, %1863 ], [ %1876, %1875 ], [ %1888, %1887 ], [ %1901, %1899 ], [ %1914, %1913 ], [ %1914, %1931 ], [ %1935, %1934 ], [ %1935, %1949 ]
+  %1958 = phi i32 [ %1948, %1947 ], [ %1850, %1839 ], [ %1862, %1851 ], [ %1874, %1863 ], [ %1886, %1875 ], [ %1898, %1887 ], [ %1912, %1899 ], [ %1808, %1913 ], [ %1933, %1931 ], [ %1808, %1934 ], [ %1954, %1949 ]
+  %1959 = zext i8 %1691 to i64
+  %1960 = getelementptr i8, ptr %1647, i64 %1959
+  %1961 = load i8, ptr %1960, align 1, !alias.scope !3546
+  %1962 = zext i8 %1961 to i32
+  store i32 %1962, ptr %234, align 1, !alias.scope !3549
+  %1963 = zext i32 %1958 to i64
+  switch i64 %1032, label %1999 [
+    i64 0, label %1964
+    i64 1, label %1966
+    i64 2, label %1968
+    i64 3, label %1970
+    i64 4, label %1972
+    i64 5, label %1974
+    i64 6, label %1977
+    i64 7, label %1988
   ]
 
-1947:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1948 = add i32 %1941, %848
+1964:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1965 = add i32 %1958, %865
   br label %Handler_0x1a30.exit4.i65
 
-1949:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1950 = sub i32 %1941, %848
+1966:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1967 = sub i32 %1958, %865
   br label %Handler_0x1a30.exit4.i65
 
-1951:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1952 = and i32 %1941, %848
+1968:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1969 = and i32 %1958, %865
   br label %Handler_0x1a30.exit4.i65
 
-1953:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1954 = or i32 %1941, %848
+1970:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1971 = or i32 %1958, %865
   br label %Handler_0x1a30.exit4.i65
 
-1955:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1956 = xor i32 %1941, %848
+1972:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1973 = xor i32 %1958, %865
   br label %Handler_0x1a30.exit4.i65
 
-1957:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1958 = and i32 %1941, 65535
-  %1959 = xor i32 %1958, 65535
+1974:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1975 = and i32 %1958, 65535
+  %1976 = xor i32 %1975, 65535
   br label %Handler_0x1a30.exit4.i65
 
-1960:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1961 = and i32 %848, 15
-  %1962 = trunc nuw nsw i32 %1961 to i8
-  switch i8 %1962, label %1963 [
+1977:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1978 = and i32 %865, 15
+  %1979 = trunc nuw nsw i32 %1978 to i8
+  switch i8 %1979, label %1980 [
     i8 0, label %Handler_0x1a30.exit4.i65
-    i8 1, label %1968
+    i8 1, label %1985
   ]
 
-1963:                                             ; preds = %1960
-  %1964 = add nsw i32 %1961, -1
-  %1965 = zext nneg i32 %1964 to i64
-  %1966 = shl nuw nsw i64 %1946, %1965
-  %1967 = trunc i64 %1966 to i32
-  br label %1968
+1980:                                             ; preds = %1977
+  %1981 = add nsw i32 %1978, -1
+  %1982 = zext nneg i32 %1981 to i64
+  %1983 = shl nuw nsw i64 %1963, %1982
+  %1984 = trunc i64 %1983 to i32
+  br label %1985
 
-1968:                                             ; preds = %1963, %1960
-  %1969 = phi i32 [ %1967, %1963 ], [ %1941, %1960 ]
-  %1970 = shl i32 %1969, 1
+1985:                                             ; preds = %1980, %1977
+  %1986 = phi i32 [ %1984, %1980 ], [ %1958, %1977 ]
+  %1987 = shl i32 %1986, 1
   br label %Handler_0x1a30.exit4.i65
 
-1971:                                             ; preds = %Handler_0x1a30.exit3.i64
-  %1972 = and i32 %848, 15
-  %1973 = trunc nuw nsw i32 %1972 to i8
-  switch i8 %1973, label %1976 [
+1988:                                             ; preds = %Handler_0x1a30.exit3.i64
+  %1989 = and i32 %865, 15
+  %1990 = trunc nuw nsw i32 %1989 to i8
+  switch i8 %1990, label %1993 [
     i8 0, label %Handler_0x1a30.exit4.i65
-    i8 1, label %1974
+    i8 1, label %1991
   ]
 
-1974:                                             ; preds = %1971
-  %1975 = lshr i32 %1941, 1
+1991:                                             ; preds = %1988
+  %1992 = lshr i32 %1958, 1
   br label %Handler_0x1a30.exit4.i65
 
-1976:                                             ; preds = %1971
-  %1977 = add nsw i32 %1972, -1
-  %1978 = zext nneg i32 %1977 to i64
-  %1979 = lshr i64 %1946, %1978
-  %1980 = lshr i64 %1979, 1
-  %1981 = trunc nuw nsw i64 %1980 to i32
+1993:                                             ; preds = %1988
+  %1994 = add nsw i32 %1989, -1
+  %1995 = zext nneg i32 %1994 to i64
+  %1996 = lshr i64 %1963, %1995
+  %1997 = lshr i64 %1996, 1
+  %1998 = trunc nuw nsw i64 %1997 to i32
   br label %Handler_0x1a30.exit4.i65
 
-1982:                                             ; preds = %Handler_0x1a30.exit3.i64
+1999:                                             ; preds = %Handler_0x1a30.exit3.i64
   unreachable
 
-Handler_0x1a30.exit4.i65:                         ; preds = %1976, %1974, %1971, %1968, %1960, %1957, %1955, %1953, %1951, %1949, %1947
-  %1983 = phi i32 [ %1975, %1974 ], [ %1948, %1947 ], [ %1950, %1949 ], [ %1952, %1951 ], [ %1954, %1953 ], [ %1956, %1955 ], [ %1959, %1957 ], [ %1941, %1960 ], [ %1970, %1968 ], [ %1941, %1971 ], [ %1981, %1976 ]
-  store i32 %1983, ptr %233, align 1, !alias.scope !3390
-  %1984 = zext i32 %1754 to i64
-  switch i64 %1717, label %2020 [
-    i64 0, label %1985
-    i64 1, label %1987
-    i64 2, label %1989
-    i64 3, label %1991
-    i64 4, label %1993
-    i64 5, label %1995
-    i64 6, label %1998
-    i64 7, label %2009
+Handler_0x1a30.exit4.i65:                         ; preds = %1993, %1991, %1988, %1985, %1977, %1974, %1972, %1970, %1968, %1966, %1964
+  %2000 = phi i32 [ %1992, %1991 ], [ %1965, %1964 ], [ %1967, %1966 ], [ %1969, %1968 ], [ %1971, %1970 ], [ %1973, %1972 ], [ %1976, %1974 ], [ %1958, %1977 ], [ %1987, %1985 ], [ %1958, %1988 ], [ %1998, %1993 ]
+  store i32 %2000, ptr %233, align 1, !alias.scope !3552
+  %2001 = zext i32 %1771 to i64
+  switch i64 %1734, label %2037 [
+    i64 0, label %2002
+    i64 1, label %2004
+    i64 2, label %2006
+    i64 3, label %2008
+    i64 4, label %2010
+    i64 5, label %2012
+    i64 6, label %2015
+    i64 7, label %2026
   ]
 
-1985:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %1986 = add i32 %1983, %1754
+2002:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2003 = add i32 %2000, %1771
   br label %Handler_0x1a30.exit5.i66
 
-1987:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %1988 = sub i32 %1754, %1983
+2004:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2005 = sub i32 %1771, %2000
   br label %Handler_0x1a30.exit5.i66
 
-1989:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %1990 = and i32 %1983, %1754
+2006:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2007 = and i32 %2000, %1771
   br label %Handler_0x1a30.exit5.i66
 
-1991:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %1992 = or i32 %1983, %1754
+2008:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2009 = or i32 %2000, %1771
   br label %Handler_0x1a30.exit5.i66
 
-1993:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %1994 = xor i32 %1983, %1754
+2010:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2011 = xor i32 %2000, %1771
   br label %Handler_0x1a30.exit5.i66
 
-1995:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %1996 = and i32 %1754, 65535
-  %1997 = xor i32 %1996, 65535
+2012:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2013 = and i32 %1771, 65535
+  %2014 = xor i32 %2013, 65535
   br label %Handler_0x1a30.exit5.i66
 
-1998:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %1999 = and i32 %1983, 15
-  %2000 = trunc nuw nsw i32 %1999 to i8
-  switch i8 %2000, label %2001 [
+2015:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2016 = and i32 %2000, 15
+  %2017 = trunc nuw nsw i32 %2016 to i8
+  switch i8 %2017, label %2018 [
     i8 0, label %Handler_0x1a30.exit5.i66
-    i8 1, label %2006
+    i8 1, label %2023
   ]
 
-2001:                                             ; preds = %1998
-  %2002 = add nsw i32 %1999, -1
-  %2003 = zext nneg i32 %2002 to i64
-  %2004 = shl nuw nsw i64 %1984, %2003
-  %2005 = trunc i64 %2004 to i32
-  br label %2006
+2018:                                             ; preds = %2015
+  %2019 = add nsw i32 %2016, -1
+  %2020 = zext nneg i32 %2019 to i64
+  %2021 = shl nuw nsw i64 %2001, %2020
+  %2022 = trunc i64 %2021 to i32
+  br label %2023
 
-2006:                                             ; preds = %2001, %1998
-  %2007 = phi i32 [ %2005, %2001 ], [ %1754, %1998 ]
-  %2008 = shl i32 %2007, 1
+2023:                                             ; preds = %2018, %2015
+  %2024 = phi i32 [ %2022, %2018 ], [ %1771, %2015 ]
+  %2025 = shl i32 %2024, 1
   br label %Handler_0x1a30.exit5.i66
 
-2009:                                             ; preds = %Handler_0x1a30.exit4.i65
-  %2010 = and i32 %1983, 15
-  %2011 = trunc nuw nsw i32 %2010 to i8
-  switch i8 %2011, label %2014 [
+2026:                                             ; preds = %Handler_0x1a30.exit4.i65
+  %2027 = and i32 %2000, 15
+  %2028 = trunc nuw nsw i32 %2027 to i8
+  switch i8 %2028, label %2031 [
     i8 0, label %Handler_0x1a30.exit5.i66
-    i8 1, label %2012
+    i8 1, label %2029
   ]
 
-2012:                                             ; preds = %2009
-  %2013 = lshr i32 %1754, 1
+2029:                                             ; preds = %2026
+  %2030 = lshr i32 %1771, 1
   br label %Handler_0x1a30.exit5.i66
 
-2014:                                             ; preds = %2009
-  %2015 = add nsw i32 %2010, -1
-  %2016 = zext nneg i32 %2015 to i64
-  %2017 = lshr i64 %1984, %2016
-  %2018 = lshr i64 %2017, 1
-  %2019 = trunc nuw nsw i64 %2018 to i32
+2031:                                             ; preds = %2026
+  %2032 = add nsw i32 %2027, -1
+  %2033 = zext nneg i32 %2032 to i64
+  %2034 = lshr i64 %2001, %2033
+  %2035 = lshr i64 %2034, 1
+  %2036 = trunc nuw nsw i64 %2035 to i32
   br label %Handler_0x1a30.exit5.i66
 
-2020:                                             ; preds = %Handler_0x1a30.exit4.i65
+2037:                                             ; preds = %Handler_0x1a30.exit4.i65
   unreachable
 
-Handler_0x1a30.exit5.i66:                         ; preds = %2014, %2012, %2009, %2006, %1998, %1995, %1993, %1991, %1989, %1987, %1985
-  %2021 = phi i32 [ %2013, %2012 ], [ %1986, %1985 ], [ %1988, %1987 ], [ %1990, %1989 ], [ %1992, %1991 ], [ %1994, %1993 ], [ %1997, %1995 ], [ %1754, %1998 ], [ %2008, %2006 ], [ %1754, %2009 ], [ %2019, %2014 ]
-  store i32 %2021, ptr %134, align 1, !alias.scope !3393
-  store i32 %75, ptr %73, align 1, !alias.scope !3396
-  store i32 2, ptr %192, align 1, !alias.scope !3399
-  switch i64 %1156, label %2057 [
-    i64 0, label %2022
-    i64 1, label %2024
-    i64 2, label %2026
-    i64 3, label %2028
-    i64 4, label %2030
-    i64 5, label %2032
-    i64 6, label %2035
-    i64 7, label %2046
+Handler_0x1a30.exit5.i66:                         ; preds = %2031, %2029, %2026, %2023, %2015, %2012, %2010, %2008, %2006, %2004, %2002
+  %2038 = phi i32 [ %2030, %2029 ], [ %2003, %2002 ], [ %2005, %2004 ], [ %2007, %2006 ], [ %2009, %2008 ], [ %2011, %2010 ], [ %2014, %2012 ], [ %1771, %2015 ], [ %2025, %2023 ], [ %1771, %2026 ], [ %2036, %2031 ]
+  store i32 %2038, ptr %134, align 1, !alias.scope !3555
+  store i32 %443, ptr %73, align 1, !alias.scope !3558
+  store i32 2, ptr %192, align 1, !alias.scope !3561
+  switch i64 %1173, label %2074 [
+    i64 0, label %2039
+    i64 1, label %2041
+    i64 2, label %2043
+    i64 3, label %2045
+    i64 4, label %2047
+    i64 5, label %2049
+    i64 6, label %2052
+    i64 7, label %2063
   ]
 
-2022:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2023 = add i32 %1791, %848
+2039:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2040 = add i32 %1808, %865
   br label %Handler_0x1a30.exit6.i67
 
-2024:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2025 = sub i32 %1791, %848
+2041:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2042 = sub i32 %1808, %865
   br label %Handler_0x1a30.exit6.i67
 
-2026:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2027 = and i32 %1791, %848
+2043:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2044 = and i32 %1808, %865
   br label %Handler_0x1a30.exit6.i67
 
-2028:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2029 = or i32 %1791, %848
+2045:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2046 = or i32 %1808, %865
   br label %Handler_0x1a30.exit6.i67
 
-2030:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2031 = xor i32 %1791, %848
+2047:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2048 = xor i32 %1808, %865
   br label %Handler_0x1a30.exit6.i67
 
-2032:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2033 = and i32 %1791, 65535
-  %2034 = xor i32 %2033, 65535
+2049:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2050 = and i32 %1808, 65535
+  %2051 = xor i32 %2050, 65535
   br label %Handler_0x1a30.exit6.i67
 
-2035:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2036 = and i32 %848, 15
-  %2037 = trunc nuw nsw i32 %2036 to i8
-  switch i8 %2037, label %2038 [
+2052:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2053 = and i32 %865, 15
+  %2054 = trunc nuw nsw i32 %2053 to i8
+  switch i8 %2054, label %2055 [
     i8 0, label %Handler_0x1a30.exit6.i67
-    i8 1, label %2043
+    i8 1, label %2060
   ]
 
-2038:                                             ; preds = %2035
-  %2039 = add nsw i32 %2036, -1
-  %2040 = zext nneg i32 %2039 to i64
-  %2041 = shl nuw nsw i64 %1938, %2040
-  %2042 = trunc i64 %2041 to i32
-  br label %2043
+2055:                                             ; preds = %2052
+  %2056 = add nsw i32 %2053, -1
+  %2057 = zext nneg i32 %2056 to i64
+  %2058 = shl nuw nsw i64 %1955, %2057
+  %2059 = trunc i64 %2058 to i32
+  br label %2060
 
-2043:                                             ; preds = %2038, %2035
-  %2044 = phi i32 [ %2042, %2038 ], [ %1791, %2035 ]
-  %2045 = shl i32 %2044, 1
+2060:                                             ; preds = %2055, %2052
+  %2061 = phi i32 [ %2059, %2055 ], [ %1808, %2052 ]
+  %2062 = shl i32 %2061, 1
   br label %Handler_0x1a30.exit6.i67
 
-2046:                                             ; preds = %Handler_0x1a30.exit5.i66
-  %2047 = and i32 %848, 15
-  %2048 = trunc nuw nsw i32 %2047 to i8
-  switch i8 %2048, label %2051 [
+2063:                                             ; preds = %Handler_0x1a30.exit5.i66
+  %2064 = and i32 %865, 15
+  %2065 = trunc nuw nsw i32 %2064 to i8
+  switch i8 %2065, label %2068 [
     i8 0, label %Handler_0x1a30.exit6.i67
-    i8 1, label %2049
+    i8 1, label %2066
   ]
 
-2049:                                             ; preds = %2046
-  %2050 = lshr i32 %1791, 1
+2066:                                             ; preds = %2063
+  %2067 = lshr i32 %1808, 1
   br label %Handler_0x1a30.exit6.i67
 
-2051:                                             ; preds = %2046
-  %2052 = add nsw i32 %2047, -1
-  %2053 = zext nneg i32 %2052 to i64
-  %2054 = lshr i64 %1938, %2053
-  %2055 = lshr i64 %2054, 1
-  %2056 = trunc nuw nsw i64 %2055 to i32
+2068:                                             ; preds = %2063
+  %2069 = add nsw i32 %2064, -1
+  %2070 = zext nneg i32 %2069 to i64
+  %2071 = lshr i64 %1955, %2070
+  %2072 = lshr i64 %2071, 1
+  %2073 = trunc nuw nsw i64 %2072 to i32
   br label %Handler_0x1a30.exit6.i67
 
-2057:                                             ; preds = %Handler_0x1a30.exit5.i66
+2074:                                             ; preds = %Handler_0x1a30.exit5.i66
   unreachable
 
-Handler_0x1a30.exit6.i67:                         ; preds = %2051, %2049, %2046, %2043, %2035, %2032, %2030, %2028, %2026, %2024, %2022
-  %2058 = phi i32 [ %2050, %2049 ], [ %2023, %2022 ], [ %2025, %2024 ], [ %2027, %2026 ], [ %2029, %2028 ], [ %2031, %2030 ], [ %2034, %2032 ], [ %1791, %2035 ], [ %2045, %2043 ], [ %1791, %2046 ], [ %2056, %2051 ]
-  store i32 %2058, ptr %391, align 1, !alias.scope !3402
-  store i32 %533, ptr %393, align 1, !alias.scope !3405
-  %2059 = load i64, ptr %402, align 1, !alias.scope !3408
-  %2060 = load i32, ptr %403, align 1, !alias.scope !3411
-  %2061 = trunc i32 %2060 to i16
-  %2062 = getelementptr inbounds nuw i8, ptr %4, i64 %2059
-  store i16 %2061, ptr %2062, align 1, !alias.scope !3414
-  %2063 = load i32, ptr %174, align 1, !alias.scope !3417
-  %2064 = icmp ult i32 %2063, %1195
-  br i1 %2064, label %__block_stub_0.3.exit, label %inst_0x1dba.i7.i68
+Handler_0x1a30.exit6.i67:                         ; preds = %2068, %2066, %2063, %2060, %2052, %2049, %2047, %2045, %2043, %2041, %2039
+  %2075 = phi i32 [ %2067, %2066 ], [ %2040, %2039 ], [ %2042, %2041 ], [ %2044, %2043 ], [ %2046, %2045 ], [ %2048, %2047 ], [ %2051, %2049 ], [ %1808, %2052 ], [ %2062, %2060 ], [ %1808, %2063 ], [ %2073, %2068 ]
+  store i32 %2075, ptr %391, align 1, !alias.scope !3564
+  store i32 %550, ptr %393, align 1, !alias.scope !3567
+  %2076 = load i64, ptr %402, align 1, !alias.scope !3570
+  %2077 = load i32, ptr %403, align 1, !alias.scope !3573
+  %2078 = trunc i32 %2077 to i16
+  %2079 = getelementptr inbounds nuw i8, ptr %4, i64 %2076
+  store i16 %2078, ptr %2079, align 1, !alias.scope !3576
+  %2080 = load i32, ptr %174, align 1, !alias.scope !3579
+  %2081 = icmp ult i32 %2080, %1212
+  br i1 %2081, label %__block_stub_0.3.exit, label %inst_0x1dba.i7.i68
 
 inst_0x1dba.i7.i68:                               ; preds = %Handler_0x1a30.exit6.i67
-  tail call void @exit(i32 1) #15, !noalias !3420
+  tail call void @exit(i32 1) #15, !noalias !3582
   unreachable
 
 __block_stub_0.3.exit:                            ; preds = %Handler_0x1a30.exit6.i67
-  %2065 = load i64, ptr %66, align 1, !alias.scope !3423
-  %2066 = load i32, ptr %413, align 1, !alias.scope !3426
-  %2067 = trunc i32 %2066 to i16
-  %2068 = getelementptr inbounds nuw i8, ptr %4, i64 %2065
-  store i16 %2067, ptr %2068, align 1, !alias.scope !3429
-  store i16 2, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  store i16 15, ptr %2, align 2, !alias.scope !2583
-  store i16 4, ptr %3, align 2, !alias.scope !2583
-  store i16 15, ptr %4, align 2, !alias.scope !2583
-  %2069 = load i16, ptr %1149, align 1, !alias.scope !3432
-  %2070 = zext i16 %2069 to i32
-  store i32 %2070, ptr %10, align 1, !alias.scope !3435
-  store i32 4, ptr %11, align 1, !alias.scope !3438
-  %2071 = zext i32 %1940 to i64
-  switch i64 %1156, label %2094 [
-    i64 0, label %2095
-    i64 1, label %2104
-    i64 2, label %2113
-    i64 3, label %2122
-    i64 4, label %2131
-    i64 5, label %2140
-    i64 6, label %2072
-    i64 7, label %2083
+  %2082 = load i64, ptr %66, align 1, !alias.scope !3585
+  %2083 = load i32, ptr %413, align 1, !alias.scope !3588
+  %2084 = trunc i32 %2083 to i16
+  %2085 = getelementptr inbounds nuw i8, ptr %4, i64 %2082
+  store i16 %2084, ptr %2085, align 1, !alias.scope !3591
+  store i16 2, ptr %0, align 2, !alias.scope !2745
+  store i16 7, ptr %1, align 2, !alias.scope !2745
+  store i16 15, ptr %2, align 2, !alias.scope !2745
+  store i16 4, ptr %3, align 2, !alias.scope !2745
+  store i16 15, ptr %4, align 2, !alias.scope !2745
+  %2086 = load i16, ptr %1166, align 1, !alias.scope !3594
+  %2087 = zext i16 %2086 to i32
+  store i32 %2087, ptr %10, align 1, !alias.scope !3597
+  store i32 4, ptr %11, align 1, !alias.scope !3600
+  %2088 = zext i32 %1957 to i64
+  switch i64 %1173, label %2111 [
+    i64 0, label %2112
+    i64 1, label %2121
+    i64 2, label %2130
+    i64 3, label %2139
+    i64 4, label %2148
+    i64 5, label %2157
+    i64 6, label %2089
+    i64 7, label %2100
   ]
 
-2072:                                             ; preds = %__block_stub_0.3.exit
-  %2073 = and i32 %1152, 15
-  %2074 = trunc nuw nsw i32 %2073 to i8
-  switch i8 %2074, label %2075 [
-    i8 0, label %2151
-    i8 1, label %2080
+2089:                                             ; preds = %__block_stub_0.3.exit
+  %2090 = and i32 %1169, 15
+  %2091 = trunc nuw nsw i32 %2090 to i8
+  switch i8 %2091, label %2092 [
+    i8 0, label %2168
+    i8 1, label %2097
   ]
 
-2075:                                             ; preds = %2072
-  %2076 = add nsw i32 %2073, -1
-  %2077 = zext nneg i32 %2076 to i64
-  %2078 = shl nuw nsw i64 %2071, %2077
-  %2079 = trunc i64 %2078 to i32
-  br label %2080
+2092:                                             ; preds = %2089
+  %2093 = add nsw i32 %2090, -1
+  %2094 = zext nneg i32 %2093 to i64
+  %2095 = shl nuw nsw i64 %2088, %2094
+  %2096 = trunc i64 %2095 to i32
+  br label %2097
 
-2080:                                             ; preds = %2075, %2072
-  %2081 = phi i32 [ %2079, %2075 ], [ %1940, %2072 ]
-  %2082 = shl i32 %2081, 1
-  br label %2151
+2097:                                             ; preds = %2092, %2089
+  %2098 = phi i32 [ %2096, %2092 ], [ %1957, %2089 ]
+  %2099 = shl i32 %2098, 1
+  br label %2168
 
-2083:                                             ; preds = %__block_stub_0.3.exit
-  %2084 = and i32 %1152, 15
-  %2085 = trunc nuw nsw i32 %2084 to i8
-  switch i8 %2085, label %2088 [
-    i8 0, label %2170
-    i8 1, label %2086
+2100:                                             ; preds = %__block_stub_0.3.exit
+  %2101 = and i32 %1169, 15
+  %2102 = trunc nuw nsw i32 %2101 to i8
+  switch i8 %2102, label %2105 [
+    i8 0, label %2187
+    i8 1, label %2103
   ]
 
-2086:                                             ; preds = %2083
-  %2087 = lshr i32 %1940, 1
-  br label %2170
+2103:                                             ; preds = %2100
+  %2104 = lshr i32 %1957, 1
+  br label %2187
 
-2088:                                             ; preds = %2083
-  %2089 = add nsw i32 %2084, -1
-  %2090 = zext nneg i32 %2089 to i64
-  %2091 = lshr i64 %2071, %2090
-  %2092 = lshr i64 %2091, 1
-  %2093 = trunc nuw nsw i64 %2092 to i32
-  br label %2170
+2105:                                             ; preds = %2100
+  %2106 = add nsw i32 %2101, -1
+  %2107 = zext nneg i32 %2106 to i64
+  %2108 = lshr i64 %2088, %2107
+  %2109 = lshr i64 %2108, 1
+  %2110 = trunc nuw nsw i64 %2109 to i32
+  br label %2187
 
-2094:                                             ; preds = %__block_stub_0.3.exit
+2111:                                             ; preds = %__block_stub_0.3.exit
   unreachable
 
-2095:                                             ; preds = %__block_stub_0.3.exit
-  %2096 = add i32 %1940, %1152
-  store i32 %2096, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2097 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2098 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2099 = trunc i32 %2098 to i16
-  %2100 = getelementptr inbounds nuw i8, ptr %4, i64 %2097
-  store i16 %2099, ptr %2100, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2101 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2102 = zext i16 %2101 to i32
-  store i32 %2102, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2103 = add i32 %2021, %1012
+2112:                                             ; preds = %__block_stub_0.3.exit
+  %2113 = add i32 %1957, %1169
+  store i32 %2113, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2114 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2115 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2116 = trunc i32 %2115 to i16
+  %2117 = getelementptr inbounds nuw i8, ptr %4, i64 %2114
+  store i16 %2116, ptr %2117, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2118 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2119 = zext i16 %2118 to i32
+  store i32 %2119, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2120 = add i32 %2038, %1029
   br label %Handler_0x1a30.exit1.i73
 
-2104:                                             ; preds = %__block_stub_0.3.exit
-  %2105 = sub i32 %1940, %1152
-  store i32 %2105, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2106 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2107 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2108 = trunc i32 %2107 to i16
-  %2109 = getelementptr inbounds nuw i8, ptr %4, i64 %2106
-  store i16 %2108, ptr %2109, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2110 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2111 = zext i16 %2110 to i32
-  store i32 %2111, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2112 = sub i32 %2021, %1012
+2121:                                             ; preds = %__block_stub_0.3.exit
+  %2122 = sub i32 %1957, %1169
+  store i32 %2122, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2123 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2124 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2125 = trunc i32 %2124 to i16
+  %2126 = getelementptr inbounds nuw i8, ptr %4, i64 %2123
+  store i16 %2125, ptr %2126, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2127 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2128 = zext i16 %2127 to i32
+  store i32 %2128, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2129 = sub i32 %2038, %1029
   br label %Handler_0x1a30.exit1.i73
 
-2113:                                             ; preds = %__block_stub_0.3.exit
-  %2114 = and i32 %1940, %1152
-  store i32 %2114, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2115 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2116 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2117 = trunc i32 %2116 to i16
-  %2118 = getelementptr inbounds nuw i8, ptr %4, i64 %2115
-  store i16 %2117, ptr %2118, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2119 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2120 = zext i16 %2119 to i32
-  store i32 %2120, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2121 = and i32 %2021, %1012
+2130:                                             ; preds = %__block_stub_0.3.exit
+  %2131 = and i32 %1957, %1169
+  store i32 %2131, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2132 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2133 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2134 = trunc i32 %2133 to i16
+  %2135 = getelementptr inbounds nuw i8, ptr %4, i64 %2132
+  store i16 %2134, ptr %2135, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2136 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2137 = zext i16 %2136 to i32
+  store i32 %2137, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2138 = and i32 %2038, %1029
   br label %Handler_0x1a30.exit1.i73
 
-2122:                                             ; preds = %__block_stub_0.3.exit
-  %2123 = or i32 %1940, %1152
-  store i32 %2123, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2124 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2125 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2126 = trunc i32 %2125 to i16
-  %2127 = getelementptr inbounds nuw i8, ptr %4, i64 %2124
-  store i16 %2126, ptr %2127, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2128 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2129 = zext i16 %2128 to i32
-  store i32 %2129, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2130 = or i32 %2021, %1012
+2139:                                             ; preds = %__block_stub_0.3.exit
+  %2140 = or i32 %1957, %1169
+  store i32 %2140, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2141 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2142 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2143 = trunc i32 %2142 to i16
+  %2144 = getelementptr inbounds nuw i8, ptr %4, i64 %2141
+  store i16 %2143, ptr %2144, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2145 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2146 = zext i16 %2145 to i32
+  store i32 %2146, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2147 = or i32 %2038, %1029
   br label %Handler_0x1a30.exit1.i73
 
-2131:                                             ; preds = %__block_stub_0.3.exit
-  %2132 = xor i32 %1940, %1152
-  store i32 %2132, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2133 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2134 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2135 = trunc i32 %2134 to i16
-  %2136 = getelementptr inbounds nuw i8, ptr %4, i64 %2133
-  store i16 %2135, ptr %2136, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2137 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2138 = zext i16 %2137 to i32
-  store i32 %2138, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2139 = xor i32 %2021, %1012
+2148:                                             ; preds = %__block_stub_0.3.exit
+  %2149 = xor i32 %1957, %1169
+  store i32 %2149, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2150 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2151 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2152 = trunc i32 %2151 to i16
+  %2153 = getelementptr inbounds nuw i8, ptr %4, i64 %2150
+  store i16 %2152, ptr %2153, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2154 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2155 = zext i16 %2154 to i32
+  store i32 %2155, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2156 = xor i32 %2038, %1029
   br label %Handler_0x1a30.exit1.i73
 
-2140:                                             ; preds = %__block_stub_0.3.exit
-  %2141 = and i32 %1940, 65535
-  %2142 = xor i32 %2141, 65535
-  store i32 %2142, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2143 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2144 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2145 = trunc i32 %2144 to i16
-  %2146 = getelementptr inbounds nuw i8, ptr %4, i64 %2143
-  store i16 %2145, ptr %2146, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2147 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2148 = zext i16 %2147 to i32
-  store i32 %2148, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2149 = and i32 %2021, 65535
-  %2150 = xor i32 %2149, 65535
+2157:                                             ; preds = %__block_stub_0.3.exit
+  %2158 = and i32 %1957, 65535
+  %2159 = xor i32 %2158, 65535
+  store i32 %2159, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2160 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2161 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2162 = trunc i32 %2161 to i16
+  %2163 = getelementptr inbounds nuw i8, ptr %4, i64 %2160
+  store i16 %2162, ptr %2163, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2164 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2165 = zext i16 %2164 to i32
+  store i32 %2165, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2166 = and i32 %2038, 65535
+  %2167 = xor i32 %2166, 65535
   br label %Handler_0x1a30.exit1.i73
 
-2151:                                             ; preds = %2072, %2080
-  %2152 = phi i32 [ %1940, %2072 ], [ %2082, %2080 ]
-  store i32 %2152, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2153 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2154 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2155 = trunc i32 %2154 to i16
-  %2156 = getelementptr inbounds nuw i8, ptr %4, i64 %2153
-  store i16 %2155, ptr %2156, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2157 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2158 = zext i16 %2157 to i32
-  store i32 %2158, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2159 = and i32 %1012, 15
-  %2160 = trunc nuw nsw i32 %2159 to i8
-  switch i8 %2160, label %2161 [
+2168:                                             ; preds = %2089, %2097
+  %2169 = phi i32 [ %1957, %2089 ], [ %2099, %2097 ]
+  store i32 %2169, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2170 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2171 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2172 = trunc i32 %2171 to i16
+  %2173 = getelementptr inbounds nuw i8, ptr %4, i64 %2170
+  store i16 %2172, ptr %2173, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2174 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2175 = zext i16 %2174 to i32
+  store i32 %2175, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2176 = and i32 %1029, 15
+  %2177 = trunc nuw nsw i32 %2176 to i8
+  switch i8 %2177, label %2178 [
     i8 0, label %Handler_0x1a30.exit1.i73
-    i8 1, label %2167
+    i8 1, label %2184
   ]
 
-2161:                                             ; preds = %2151
-  %2162 = zext i32 %2021 to i64
-  %2163 = add nsw i32 %2159, -1
-  %2164 = zext nneg i32 %2163 to i64
-  %2165 = shl nuw nsw i64 %2162, %2164
-  %2166 = trunc i64 %2165 to i32
-  br label %2167
+2178:                                             ; preds = %2168
+  %2179 = zext i32 %2038 to i64
+  %2180 = add nsw i32 %2176, -1
+  %2181 = zext nneg i32 %2180 to i64
+  %2182 = shl nuw nsw i64 %2179, %2181
+  %2183 = trunc i64 %2182 to i32
+  br label %2184
 
-2167:                                             ; preds = %2161, %2151
-  %2168 = phi i32 [ %2166, %2161 ], [ %2021, %2151 ]
-  %2169 = shl i32 %2168, 1
+2184:                                             ; preds = %2178, %2168
+  %2185 = phi i32 [ %2183, %2178 ], [ %2038, %2168 ]
+  %2186 = shl i32 %2185, 1
   br label %Handler_0x1a30.exit1.i73
 
-2170:                                             ; preds = %2083, %2086, %2088
-  %2171 = phi i32 [ %2093, %2088 ], [ %1940, %2083 ], [ %2087, %2086 ]
-  store i32 %2171, ptr %14, align 1, !alias.scope !3441
-  store i32 %60, ptr %58, align 1, !alias.scope !3444
-  %2172 = load i64, ptr %66, align 1, !alias.scope !3447
-  %2173 = load i32, ptr %68, align 1, !alias.scope !3450
-  %2174 = trunc i32 %2173 to i16
-  %2175 = getelementptr inbounds nuw i8, ptr %4, i64 %2172
-  store i16 %2174, ptr %2175, align 1, !alias.scope !3453
-  store i32 0, ptr %72, align 1, !alias.scope !3456
-  %2176 = load i16, ptr %414, align 1, !alias.scope !3459
-  %2177 = zext i16 %2176 to i32
-  store i32 %2177, ptr %127, align 1, !alias.scope !3462
-  store i32 15, ptr %128, align 1, !alias.scope !3465
-  store i32 %1011, ptr %129, align 1, !alias.scope !3468
-  %2178 = and i32 %1012, 15
-  %2179 = trunc nuw nsw i32 %2178 to i8
-  switch i8 %2179, label %2182 [
+2187:                                             ; preds = %2100, %2103, %2105
+  %2188 = phi i32 [ %2110, %2105 ], [ %1957, %2100 ], [ %2104, %2103 ]
+  store i32 %2188, ptr %14, align 1, !alias.scope !3603
+  store i32 %447, ptr %58, align 1, !alias.scope !3606
+  %2189 = load i64, ptr %66, align 1, !alias.scope !3609
+  %2190 = load i32, ptr %68, align 1, !alias.scope !3612
+  %2191 = trunc i32 %2190 to i16
+  %2192 = getelementptr inbounds nuw i8, ptr %4, i64 %2189
+  store i16 %2191, ptr %2192, align 1, !alias.scope !3615
+  store i32 0, ptr %72, align 1, !alias.scope !3618
+  %2193 = load i16, ptr %414, align 1, !alias.scope !3621
+  %2194 = zext i16 %2193 to i32
+  store i32 %2194, ptr %127, align 1, !alias.scope !3624
+  store i32 15, ptr %128, align 1, !alias.scope !3627
+  store i32 %1028, ptr %129, align 1, !alias.scope !3630
+  %2195 = and i32 %1029, 15
+  %2196 = trunc nuw nsw i32 %2195 to i8
+  switch i8 %2196, label %2199 [
     i8 0, label %Handler_0x1a30.exit1.i73
-    i8 1, label %2180
+    i8 1, label %2197
   ]
 
-2180:                                             ; preds = %2170
-  %2181 = lshr i32 %2021, 1
+2197:                                             ; preds = %2187
+  %2198 = lshr i32 %2038, 1
   br label %Handler_0x1a30.exit1.i73
 
-2182:                                             ; preds = %2170
-  %2183 = zext i32 %2021 to i64
-  %2184 = add nsw i32 %2178, -1
-  %2185 = zext nneg i32 %2184 to i64
-  %2186 = lshr i64 %2183, %2185
-  %2187 = lshr i64 %2186, 1
-  %2188 = trunc nuw nsw i64 %2187 to i32
+2199:                                             ; preds = %2187
+  %2200 = zext i32 %2038 to i64
+  %2201 = add nsw i32 %2195, -1
+  %2202 = zext nneg i32 %2201 to i64
+  %2203 = lshr i64 %2200, %2202
+  %2204 = lshr i64 %2203, 1
+  %2205 = trunc nuw nsw i64 %2204 to i32
   br label %Handler_0x1a30.exit1.i73
 
-Handler_0x1a30.exit1.i73:                         ; preds = %2182, %2180, %2170, %2167, %2151, %2140, %2131, %2122, %2113, %2104, %2095
-  %2189 = phi i32 [ %2177, %2180 ], [ %2102, %2095 ], [ %2111, %2104 ], [ %2120, %2113 ], [ %2129, %2122 ], [ %2138, %2131 ], [ %2148, %2140 ], [ %2158, %2151 ], [ %2158, %2167 ], [ %2177, %2170 ], [ %2177, %2182 ]
-  %2190 = phi i32 [ %2171, %2180 ], [ %2096, %2095 ], [ %2105, %2104 ], [ %2114, %2113 ], [ %2123, %2122 ], [ %2132, %2131 ], [ %2142, %2140 ], [ %2152, %2151 ], [ %2152, %2167 ], [ %2171, %2170 ], [ %2171, %2182 ]
-  %2191 = phi i32 [ %2181, %2180 ], [ %2103, %2095 ], [ %2112, %2104 ], [ %2121, %2113 ], [ %2130, %2122 ], [ %2139, %2131 ], [ %2150, %2140 ], [ %2021, %2151 ], [ %2169, %2167 ], [ %2021, %2170 ], [ %2188, %2182 ]
-  store i32 %2191, ptr %134, align 1, !alias.scope !3471
-  store i32 %75, ptr %73, align 1, !alias.scope !3474
-  %2192 = load i32, ptr %178, align 1, !alias.scope !3477
-  %2193 = icmp ult i32 %2063, %2192
-  br i1 %2193, label %__block_stub_0.20.exit, label %inst_0x1dba.i2.i74
+Handler_0x1a30.exit1.i73:                         ; preds = %2199, %2197, %2187, %2184, %2168, %2157, %2148, %2139, %2130, %2121, %2112
+  %2206 = phi i32 [ %2194, %2197 ], [ %2119, %2112 ], [ %2128, %2121 ], [ %2137, %2130 ], [ %2146, %2139 ], [ %2155, %2148 ], [ %2165, %2157 ], [ %2175, %2168 ], [ %2175, %2184 ], [ %2194, %2187 ], [ %2194, %2199 ]
+  %2207 = phi i32 [ %2188, %2197 ], [ %2113, %2112 ], [ %2122, %2121 ], [ %2131, %2130 ], [ %2140, %2139 ], [ %2149, %2148 ], [ %2159, %2157 ], [ %2169, %2168 ], [ %2169, %2184 ], [ %2188, %2187 ], [ %2188, %2199 ]
+  %2208 = phi i32 [ %2198, %2197 ], [ %2120, %2112 ], [ %2129, %2121 ], [ %2138, %2130 ], [ %2147, %2139 ], [ %2156, %2148 ], [ %2167, %2157 ], [ %2038, %2168 ], [ %2186, %2184 ], [ %2038, %2187 ], [ %2205, %2199 ]
+  store i32 %2208, ptr %134, align 1, !alias.scope !3633
+  store i32 %443, ptr %73, align 1, !alias.scope !3636
+  %2209 = load i32, ptr %178, align 1, !alias.scope !3639
+  %2210 = icmp ult i32 %2080, %2209
+  br i1 %2210, label %__block_stub_0.20.exit, label %inst_0x1dba.i2.i74
 
 inst_0x1dba.i2.i74:                               ; preds = %Handler_0x1a30.exit1.i73
   tail call void @exit(i32 1) #15
   unreachable
 
 __block_stub_0.20.exit:                           ; preds = %Handler_0x1a30.exit1.i73
-  %2194 = zext nneg i32 %1939 to i64
-  %2195 = load i64, ptr %185, align 1, !alias.scope !3480
-  %2196 = getelementptr i8, ptr %4, i64 %2195
-  %2197 = getelementptr i8, ptr %2196, i64 %2194
-  %2198 = load i8, ptr %2197, align 1, !alias.scope !3483
-  %2199 = zext i8 %2198 to i32
-  store i32 %2199, ptr %191, align 1, !alias.scope !3486
-  %2200 = load i32, ptr %326, align 1, !alias.scope !3489
-  %2201 = and i32 %2200, 255
-  %2202 = load i16, ptr %329, align 1, !alias.scope !3492
-  %2203 = icmp eq i16 %2202, 0
-  %2204 = zext i1 %2203 to i8
-  store i8 %2204, ptr %333, align 1, !alias.scope !3495
-  %2205 = load i32, ptr %329, align 1, !alias.scope !3498
-  %2206 = lshr i32 %2205, 15
-  %2207 = trunc i32 %2206 to i8
-  %2208 = and i8 %2207, 1
-  store i8 %2208, ptr %338, align 1, !alias.scope !3501
-  store i32 %2201, ptr %326, align 1, !alias.scope !3504
-  %2209 = load i32, ptr %339, align 1, !alias.scope !3507
-  %2210 = trunc i32 %2209 to i16
-  store i16 %2210, ptr %415, align 1, !alias.scope !3510
-  %2211 = load i16, ptr %1149, align 1, !alias.scope !3513
-  %2212 = zext i16 %2211 to i32
-  store i32 %2212, ptr %10, align 1, !alias.scope !3516
-  %2213 = zext i32 %2190 to i64
-  switch i64 %1156, label %2250 [
-    i64 0, label %2251
-    i64 1, label %2261
-    i64 2, label %2271
-    i64 3, label %2280
-    i64 4, label %2289
-    i64 5, label %2297
-    i64 6, label %2214
-    i64 7, label %2232
-  ]
-
-2214:                                             ; preds = %__block_stub_0.20.exit
-  %2215 = and i32 %1152, 15
-  %2216 = trunc nuw nsw i32 %2215 to i8
-  switch i8 %2216, label %2306 [
-    i8 0, label %.thread
-    i8 1, label %.thread186
-  ]
-
-.thread186:                                       ; preds = %2214
-  %2217 = shl i32 %2190, 1
-  %2218 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2219 = load i32, ptr %68, align 1, !alias.scope !3522
-  %2220 = trunc i32 %2219 to i16
-  %2221 = getelementptr inbounds nuw i8, ptr %4, i64 %2218
-  store i16 %2220, ptr %2221, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2222 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2223 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2224 = zext i16 %2223 to i32
-  store i32 %2224, ptr %10, align 1, !alias.scope !3537
-  br label %2320
-
-.thread:                                          ; preds = %2214
-  %2225 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2226 = load i32, ptr %68, align 1, !alias.scope !3522
+  %2211 = zext nneg i32 %1956 to i64
+  %2212 = load i64, ptr %185, align 1, !alias.scope !3642
+  %2213 = getelementptr i8, ptr %4, i64 %2212
+  %2214 = getelementptr i8, ptr %2213, i64 %2211
+  %2215 = load i8, ptr %2214, align 1, !alias.scope !3645
+  %2216 = zext i8 %2215 to i32
+  store i32 %2216, ptr %191, align 1, !alias.scope !3648
+  %2217 = load i32, ptr %326, align 1, !alias.scope !3651
+  %2218 = and i32 %2217, 255
+  %2219 = load i16, ptr %329, align 1, !alias.scope !3654
+  %2220 = icmp eq i16 %2219, 0
+  %2221 = zext i1 %2220 to i8
+  store i8 %2221, ptr %333, align 1, !alias.scope !3657
+  %2222 = load i32, ptr %329, align 1, !alias.scope !3660
+  %2223 = lshr i32 %2222, 15
+  %2224 = trunc i32 %2223 to i8
+  %2225 = and i8 %2224, 1
+  store i8 %2225, ptr %338, align 1, !alias.scope !3663
+  store i32 %2218, ptr %326, align 1, !alias.scope !3666
+  %2226 = load i32, ptr %339, align 1, !alias.scope !3669
   %2227 = trunc i32 %2226 to i16
-  %2228 = getelementptr inbounds nuw i8, ptr %4, i64 %2225
-  store i16 %2227, ptr %2228, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2229 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2230 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2231 = zext i16 %2230 to i32
-  store i32 %2231, ptr %10, align 1, !alias.scope !3537
-  br label %Handler_0x1d90.exit.i81
-
-2232:                                             ; preds = %__block_stub_0.20.exit
-  %2233 = and i32 %1152, 15
-  %2234 = trunc nuw nsw i32 %2233 to i8
-  switch i8 %2234, label %2324 [
-    i8 0, label %.thread187
-    i8 1, label %.thread189
+  store i16 %2227, ptr %415, align 1, !alias.scope !3672
+  %2228 = load i16, ptr %1166, align 1, !alias.scope !3675
+  %2229 = zext i16 %2228 to i32
+  store i32 %2229, ptr %10, align 1, !alias.scope !3678
+  %2230 = zext i32 %2207 to i64
+  switch i64 %1173, label %2267 [
+    i64 0, label %2268
+    i64 1, label %2278
+    i64 2, label %2288
+    i64 3, label %2297
+    i64 4, label %2306
+    i64 5, label %2314
+    i64 6, label %2231
+    i64 7, label %2249
   ]
 
-.thread187:                                       ; preds = %2232
-  %2235 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2236 = load i32, ptr %68, align 1, !alias.scope !3522
+2231:                                             ; preds = %__block_stub_0.20.exit
+  %2232 = and i32 %1169, 15
+  %2233 = trunc nuw nsw i32 %2232 to i8
+  switch i8 %2233, label %2323 [
+    i8 0, label %.thread
+    i8 1, label %.thread165
+  ]
+
+.thread165:                                       ; preds = %2231
+  %2234 = shl i32 %2207, 1
+  %2235 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2236 = load i32, ptr %68, align 1, !alias.scope !3684
   %2237 = trunc i32 %2236 to i16
   %2238 = getelementptr inbounds nuw i8, ptr %4, i64 %2235
-  store i16 %2237, ptr %2238, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2239 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2240 = load i16, ptr %1149, align 1, !alias.scope !3534
+  store i16 %2237, ptr %2238, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2239 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2240 = load i16, ptr %1166, align 1, !alias.scope !3696
   %2241 = zext i16 %2240 to i32
-  store i32 %2241, ptr %10, align 1, !alias.scope !3537
+  store i32 %2241, ptr %10, align 1, !alias.scope !3699
+  br label %2337
+
+.thread:                                          ; preds = %2231
+  %2242 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2243 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2244 = trunc i32 %2243 to i16
+  %2245 = getelementptr inbounds nuw i8, ptr %4, i64 %2242
+  store i16 %2244, ptr %2245, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2246 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2247 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2248 = zext i16 %2247 to i32
+  store i32 %2248, ptr %10, align 1, !alias.scope !3699
   br label %Handler_0x1d90.exit.i81
 
-.thread189:                                       ; preds = %2232
-  %2242 = lshr i32 %2190, 2
-  %2243 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2244 = load i32, ptr %68, align 1, !alias.scope !3522
-  %2245 = trunc i32 %2244 to i16
-  %2246 = getelementptr inbounds nuw i8, ptr %4, i64 %2243
-  store i16 %2245, ptr %2246, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2247 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2248 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2249 = zext i16 %2248 to i32
-  store i32 %2249, ptr %10, align 1, !alias.scope !3537
-  br label %Handler_0x1d90.exit.i81
+2249:                                             ; preds = %__block_stub_0.20.exit
+  %2250 = and i32 %1169, 15
+  %2251 = trunc nuw nsw i32 %2250 to i8
+  switch i8 %2251, label %2341 [
+    i8 0, label %.thread166
+    i8 1, label %.thread168
+  ]
 
-2250:                                             ; preds = %__block_stub_0.20.exit
-  unreachable
-
-2251:                                             ; preds = %__block_stub_0.20.exit
-  %2252 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2253 = load i32, ptr %68, align 1, !alias.scope !3522
+.thread166:                                       ; preds = %2249
+  %2252 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2253 = load i32, ptr %68, align 1, !alias.scope !3684
   %2254 = trunc i32 %2253 to i16
   %2255 = getelementptr inbounds nuw i8, ptr %4, i64 %2252
-  store i16 %2254, ptr %2255, align 1, !alias.scope !3525
-  %2256 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2257 = load i16, ptr %1149, align 1, !alias.scope !3534
+  store i16 %2254, ptr %2255, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2256 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2257 = load i16, ptr %1166, align 1, !alias.scope !3696
   %2258 = zext i16 %2257 to i32
-  store i32 %2258, ptr %10, align 1, !alias.scope !3537
-  %2259 = shl i32 %1152, 1
-  %2260 = add i32 %2190, %2259
+  store i32 %2258, ptr %10, align 1, !alias.scope !3699
   br label %Handler_0x1d90.exit.i81
 
-2261:                                             ; preds = %__block_stub_0.20.exit
-  %2262 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2263 = load i32, ptr %68, align 1, !alias.scope !3522
-  %2264 = trunc i32 %2263 to i16
-  %2265 = getelementptr inbounds nuw i8, ptr %4, i64 %2262
-  store i16 %2264, ptr %2265, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2266 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2267 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2268 = zext i16 %2267 to i32
-  store i32 %2268, ptr %10, align 1, !alias.scope !3537
-  %2269 = shl i32 %1152, 1
-  %2270 = sub i32 %2190, %2269
+.thread168:                                       ; preds = %2249
+  %2259 = lshr i32 %2207, 2
+  %2260 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2261 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2262 = trunc i32 %2261 to i16
+  %2263 = getelementptr inbounds nuw i8, ptr %4, i64 %2260
+  store i16 %2262, ptr %2263, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2264 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2265 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2266 = zext i16 %2265 to i32
+  store i32 %2266, ptr %10, align 1, !alias.scope !3699
   br label %Handler_0x1d90.exit.i81
 
-2271:                                             ; preds = %__block_stub_0.20.exit
-  %2272 = and i32 %2190, %1152
-  %2273 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2274 = load i32, ptr %68, align 1, !alias.scope !3522
-  %2275 = trunc i32 %2274 to i16
-  %2276 = getelementptr inbounds nuw i8, ptr %4, i64 %2273
-  store i16 %2275, ptr %2276, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2277 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2278 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2279 = zext i16 %2278 to i32
-  store i32 %2279, ptr %10, align 1, !alias.scope !3537
+2267:                                             ; preds = %__block_stub_0.20.exit
+  unreachable
+
+2268:                                             ; preds = %__block_stub_0.20.exit
+  %2269 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2270 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2271 = trunc i32 %2270 to i16
+  %2272 = getelementptr inbounds nuw i8, ptr %4, i64 %2269
+  store i16 %2271, ptr %2272, align 1, !alias.scope !3687
+  %2273 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2274 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2275 = zext i16 %2274 to i32
+  store i32 %2275, ptr %10, align 1, !alias.scope !3699
+  %2276 = shl i32 %1169, 1
+  %2277 = add i32 %2207, %2276
   br label %Handler_0x1d90.exit.i81
 
-2280:                                             ; preds = %__block_stub_0.20.exit
-  %2281 = or i32 %2190, %1152
-  %2282 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2283 = load i32, ptr %68, align 1, !alias.scope !3522
-  %2284 = trunc i32 %2283 to i16
-  %2285 = getelementptr inbounds nuw i8, ptr %4, i64 %2282
-  store i16 %2284, ptr %2285, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2286 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2287 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2288 = zext i16 %2287 to i32
-  store i32 %2288, ptr %10, align 1, !alias.scope !3537
+2278:                                             ; preds = %__block_stub_0.20.exit
+  %2279 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2280 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2281 = trunc i32 %2280 to i16
+  %2282 = getelementptr inbounds nuw i8, ptr %4, i64 %2279
+  store i16 %2281, ptr %2282, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2283 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2284 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2285 = zext i16 %2284 to i32
+  store i32 %2285, ptr %10, align 1, !alias.scope !3699
+  %2286 = shl i32 %1169, 1
+  %2287 = sub i32 %2207, %2286
   br label %Handler_0x1d90.exit.i81
 
-2289:                                             ; preds = %__block_stub_0.20.exit
-  %2290 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2291 = load i32, ptr %68, align 1, !alias.scope !3522
+2288:                                             ; preds = %__block_stub_0.20.exit
+  %2289 = and i32 %2207, %1169
+  %2290 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2291 = load i32, ptr %68, align 1, !alias.scope !3684
   %2292 = trunc i32 %2291 to i16
   %2293 = getelementptr inbounds nuw i8, ptr %4, i64 %2290
-  store i16 %2292, ptr %2293, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2294 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2295 = load i16, ptr %1149, align 1, !alias.scope !3534
+  store i16 %2292, ptr %2293, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2294 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2295 = load i16, ptr %1166, align 1, !alias.scope !3696
   %2296 = zext i16 %2295 to i32
-  store i32 %2296, ptr %10, align 1, !alias.scope !3537
+  store i32 %2296, ptr %10, align 1, !alias.scope !3699
   br label %Handler_0x1d90.exit.i81
 
 2297:                                             ; preds = %__block_stub_0.20.exit
-  %2298 = and i32 %2190, 65535
-  %2299 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2300 = load i32, ptr %68, align 1, !alias.scope !3522
+  %2298 = or i32 %2207, %1169
+  %2299 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2300 = load i32, ptr %68, align 1, !alias.scope !3684
   %2301 = trunc i32 %2300 to i16
   %2302 = getelementptr inbounds nuw i8, ptr %4, i64 %2299
-  store i16 %2301, ptr %2302, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2303 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2304 = load i16, ptr %1149, align 1, !alias.scope !3534
+  store i16 %2301, ptr %2302, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2303 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2304 = load i16, ptr %1166, align 1, !alias.scope !3696
   %2305 = zext i16 %2304 to i32
-  store i32 %2305, ptr %10, align 1, !alias.scope !3537
+  store i32 %2305, ptr %10, align 1, !alias.scope !3699
   br label %Handler_0x1d90.exit.i81
 
-2306:                                             ; preds = %2214
-  %2307 = add nsw i32 %2215, -1
-  %2308 = zext nneg i32 %2307 to i64
-  %2309 = shl nuw nsw i64 %2213, %2308
-  %2310 = shl nuw i64 %2309, 1
-  %2311 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2312 = load i32, ptr %68, align 1, !alias.scope !3522
-  %2313 = trunc i32 %2312 to i16
-  %2314 = getelementptr inbounds nuw i8, ptr %4, i64 %2311
-  store i16 %2313, ptr %2314, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2315 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2316 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2317 = zext i16 %2316 to i32
-  store i32 %2317, ptr %10, align 1, !alias.scope !3537
-  %2318 = shl i64 %2310, %2308
-  %2319 = trunc i64 %2318 to i32
-  br label %2320
-
-2320:                                             ; preds = %.thread186, %2306
-  %2321 = phi i32 [ %2315, %2306 ], [ %2222, %.thread186 ]
-  %2322 = phi i32 [ %2319, %2306 ], [ %2217, %.thread186 ]
-  %2323 = shl i32 %2322, 1
+2306:                                             ; preds = %__block_stub_0.20.exit
+  %2307 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2308 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2309 = trunc i32 %2308 to i16
+  %2310 = getelementptr inbounds nuw i8, ptr %4, i64 %2307
+  store i16 %2309, ptr %2310, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2311 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2312 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2313 = zext i16 %2312 to i32
+  store i32 %2313, ptr %10, align 1, !alias.scope !3699
   br label %Handler_0x1d90.exit.i81
 
-2324:                                             ; preds = %2232
-  %2325 = add nsw i32 %2233, -1
-  %2326 = zext nneg i32 %2325 to i64
-  %2327 = lshr i64 %2213, %2326
-  %2328 = lshr i64 %2327, 1
-  %2329 = load i64, ptr %66, align 1, !alias.scope !3519
-  %2330 = load i32, ptr %68, align 1, !alias.scope !3522
-  %2331 = trunc i32 %2330 to i16
-  %2332 = getelementptr inbounds nuw i8, ptr %4, i64 %2329
-  store i16 %2331, ptr %2332, align 1, !alias.scope !3525
-  store i32 %75, ptr %73, align 1, !alias.scope !3528
-  %2333 = load i32, ptr %76, align 1, !alias.scope !3531
-  store i16 3, ptr %0, align 2, !alias.scope !2583
-  store i16 8, ptr %1, align 2, !alias.scope !2583
-  %2334 = load i16, ptr %1149, align 1, !alias.scope !3534
-  %2335 = zext i16 %2334 to i32
-  store i32 %2335, ptr %10, align 1, !alias.scope !3537
-  %2336 = lshr i64 %2328, %2326
-  %2337 = lshr i64 %2336, 1
-  %2338 = trunc nuw nsw i64 %2337 to i32
+2314:                                             ; preds = %__block_stub_0.20.exit
+  %2315 = and i32 %2207, 65535
+  %2316 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2317 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2318 = trunc i32 %2317 to i16
+  %2319 = getelementptr inbounds nuw i8, ptr %4, i64 %2316
+  store i16 %2318, ptr %2319, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2320 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2321 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2322 = zext i16 %2321 to i32
+  store i32 %2322, ptr %10, align 1, !alias.scope !3699
   br label %Handler_0x1d90.exit.i81
 
-Handler_0x1d90.exit.i81:                          ; preds = %.thread187, %.thread, %2251, %2261, %2271, %2280, %2289, %2297, %2320, %.thread189, %2324
-  %2339 = phi i32 [ %2247, %.thread189 ], [ %2256, %2251 ], [ %2266, %2261 ], [ %2277, %2271 ], [ %2286, %2280 ], [ %2294, %2289 ], [ %2303, %2297 ], [ %2239, %.thread187 ], [ %2321, %2320 ], [ %2229, %.thread ], [ %2333, %2324 ]
-  %2340 = phi i32 [ %2242, %.thread189 ], [ %2260, %2251 ], [ %2270, %2261 ], [ %2272, %2271 ], [ %2281, %2280 ], [ %2190, %2289 ], [ %2298, %2297 ], [ %2190, %.thread187 ], [ %2323, %2320 ], [ %2190, %.thread ], [ %2338, %2324 ]
-  %2341 = trunc i32 %2339 to i16
-  %2342 = load i64, ptr %66, align 1, !alias.scope !3540
-  %2343 = load i32, ptr %68, align 1, !alias.scope !3543
-  %2344 = trunc i32 %2343 to i16
-  %2345 = getelementptr inbounds nuw i8, ptr %4, i64 %2342
-  store i16 %2344, ptr %2345, align 1, !alias.scope !3546
-  %2346 = load i16, ptr %417, align 1, !alias.scope !3549
-  %2347 = zext i16 %2346 to i32
-  %2348 = load i32, ptr %132, align 1, !alias.scope !3552
-  %2349 = zext i32 %2191 to i64
-  %2350 = load i64, ptr %418, align 1, !alias.scope !3555
-  %2351 = add i64 %2350, -6368
-  %2352 = tail call i64 @llvm.fshl.i64(i64 %2351, i64 %2351, i64 60)
-  switch i64 %2352, label %2388 [
-    i64 0, label %2353
-    i64 1, label %2355
-    i64 2, label %2357
-    i64 3, label %2359
-    i64 4, label %2361
-    i64 5, label %2363
-    i64 6, label %2366
-    i64 7, label %2377
+2323:                                             ; preds = %2231
+  %2324 = add nsw i32 %2232, -1
+  %2325 = zext nneg i32 %2324 to i64
+  %2326 = shl nuw nsw i64 %2230, %2325
+  %2327 = shl nuw i64 %2326, 1
+  %2328 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2329 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2330 = trunc i32 %2329 to i16
+  %2331 = getelementptr inbounds nuw i8, ptr %4, i64 %2328
+  store i16 %2330, ptr %2331, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2332 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2333 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2334 = zext i16 %2333 to i32
+  store i32 %2334, ptr %10, align 1, !alias.scope !3699
+  %2335 = shl i64 %2327, %2325
+  %2336 = trunc i64 %2335 to i32
+  br label %2337
+
+2337:                                             ; preds = %.thread165, %2323
+  %2338 = phi i32 [ %2332, %2323 ], [ %2239, %.thread165 ]
+  %2339 = phi i32 [ %2336, %2323 ], [ %2234, %.thread165 ]
+  %2340 = shl i32 %2339, 1
+  br label %Handler_0x1d90.exit.i81
+
+2341:                                             ; preds = %2249
+  %2342 = add nsw i32 %2250, -1
+  %2343 = zext nneg i32 %2342 to i64
+  %2344 = lshr i64 %2230, %2343
+  %2345 = lshr i64 %2344, 1
+  %2346 = load i64, ptr %66, align 1, !alias.scope !3681
+  %2347 = load i32, ptr %68, align 1, !alias.scope !3684
+  %2348 = trunc i32 %2347 to i16
+  %2349 = getelementptr inbounds nuw i8, ptr %4, i64 %2346
+  store i16 %2348, ptr %2349, align 1, !alias.scope !3687
+  store i32 %443, ptr %73, align 1, !alias.scope !3690
+  %2350 = load i32, ptr %76, align 1, !alias.scope !3693
+  store i16 3, ptr %0, align 2, !alias.scope !2745
+  store i16 8, ptr %1, align 2, !alias.scope !2745
+  store i16 21, ptr %4, align 2, !alias.scope !2745
+  %2351 = load i16, ptr %1166, align 1, !alias.scope !3696
+  %2352 = zext i16 %2351 to i32
+  store i32 %2352, ptr %10, align 1, !alias.scope !3699
+  %2353 = lshr i64 %2345, %2343
+  %2354 = lshr i64 %2353, 1
+  %2355 = trunc nuw nsw i64 %2354 to i32
+  br label %Handler_0x1d90.exit.i81
+
+Handler_0x1d90.exit.i81:                          ; preds = %.thread166, %.thread, %2268, %2278, %2288, %2297, %2306, %2314, %2337, %.thread168, %2341
+  %2356 = phi i32 [ %2264, %.thread168 ], [ %2273, %2268 ], [ %2283, %2278 ], [ %2294, %2288 ], [ %2303, %2297 ], [ %2311, %2306 ], [ %2320, %2314 ], [ %2256, %.thread166 ], [ %2338, %2337 ], [ %2246, %.thread ], [ %2350, %2341 ]
+  %2357 = phi i32 [ %2259, %.thread168 ], [ %2277, %2268 ], [ %2287, %2278 ], [ %2289, %2288 ], [ %2298, %2297 ], [ %2207, %2306 ], [ %2315, %2314 ], [ %2207, %.thread166 ], [ %2340, %2337 ], [ %2207, %.thread ], [ %2355, %2341 ]
+  %2358 = trunc i32 %2356 to i16
+  %2359 = load i64, ptr %66, align 1, !alias.scope !3702
+  %2360 = load i32, ptr %68, align 1, !alias.scope !3705
+  %2361 = trunc i32 %2360 to i16
+  %2362 = getelementptr inbounds nuw i8, ptr %4, i64 %2359
+  store i16 %2361, ptr %2362, align 1, !alias.scope !3708
+  %2363 = load i16, ptr %417, align 1, !alias.scope !3711
+  %2364 = zext i16 %2363 to i32
+  %2365 = load i32, ptr %132, align 1, !alias.scope !3714
+  %2366 = zext i32 %2208 to i64
+  %2367 = load i64, ptr %418, align 1, !alias.scope !3717
+  %2368 = add i64 %2367, -6368
+  %2369 = tail call i64 @llvm.fshl.i64(i64 %2368, i64 %2368, i64 60)
+  switch i64 %2369, label %2405 [
+    i64 0, label %2370
+    i64 1, label %2372
+    i64 2, label %2374
+    i64 3, label %2376
+    i64 4, label %2378
+    i64 5, label %2380
+    i64 6, label %2383
+    i64 7, label %2394
   ]
 
-2353:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2354 = add i32 %2348, %2191
+2370:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2371 = add i32 %2365, %2208
   br label %__block_stub_0.18.exit
 
-2355:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2356 = sub i32 %2191, %2348
+2372:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2373 = sub i32 %2208, %2365
   br label %__block_stub_0.18.exit
 
-2357:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2358 = and i32 %2348, %2191
+2374:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2375 = and i32 %2365, %2208
   br label %__block_stub_0.18.exit
 
-2359:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2360 = or i32 %2348, %2191
+2376:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2377 = or i32 %2365, %2208
   br label %__block_stub_0.18.exit
 
-2361:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2362 = xor i32 %2348, %2191
+2378:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2379 = xor i32 %2365, %2208
   br label %__block_stub_0.18.exit
 
-2363:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2364 = and i32 %2191, 65535
-  %2365 = xor i32 %2364, 65535
+2380:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2381 = and i32 %2208, 65535
+  %2382 = xor i32 %2381, 65535
   br label %__block_stub_0.18.exit
 
-2366:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2367 = and i32 %2348, 15
-  %2368 = trunc nuw nsw i32 %2367 to i8
-  switch i8 %2368, label %2369 [
+2383:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2384 = and i32 %2365, 15
+  %2385 = trunc nuw nsw i32 %2384 to i8
+  switch i8 %2385, label %2386 [
     i8 0, label %__block_stub_0.18.exit
-    i8 1, label %2374
+    i8 1, label %2391
   ]
 
-2369:                                             ; preds = %2366
-  %2370 = add nsw i32 %2367, -1
-  %2371 = zext nneg i32 %2370 to i64
-  %2372 = shl nuw nsw i64 %2349, %2371
-  %2373 = trunc i64 %2372 to i32
-  br label %2374
+2386:                                             ; preds = %2383
+  %2387 = add nsw i32 %2384, -1
+  %2388 = zext nneg i32 %2387 to i64
+  %2389 = shl nuw nsw i64 %2366, %2388
+  %2390 = trunc i64 %2389 to i32
+  br label %2391
 
-2374:                                             ; preds = %2369, %2366
-  %2375 = phi i32 [ %2373, %2369 ], [ %2191, %2366 ]
-  %2376 = shl i32 %2375, 1
+2391:                                             ; preds = %2386, %2383
+  %2392 = phi i32 [ %2390, %2386 ], [ %2208, %2383 ]
+  %2393 = shl i32 %2392, 1
   br label %__block_stub_0.18.exit
 
-2377:                                             ; preds = %Handler_0x1d90.exit.i81
-  %2378 = and i32 %2348, 15
-  %2379 = trunc nuw nsw i32 %2378 to i8
-  switch i8 %2379, label %2382 [
+2394:                                             ; preds = %Handler_0x1d90.exit.i81
+  %2395 = and i32 %2365, 15
+  %2396 = trunc nuw nsw i32 %2395 to i8
+  switch i8 %2396, label %2399 [
     i8 0, label %__block_stub_0.18.exit
-    i8 1, label %2380
+    i8 1, label %2397
   ]
 
-2380:                                             ; preds = %2377
-  %2381 = lshr i32 %2191, 1
+2397:                                             ; preds = %2394
+  %2398 = lshr i32 %2208, 1
   br label %__block_stub_0.18.exit
 
-2382:                                             ; preds = %2377
-  %2383 = add nsw i32 %2378, -1
-  %2384 = zext nneg i32 %2383 to i64
-  %2385 = lshr i64 %2349, %2384
-  %2386 = lshr i64 %2385, 1
-  %2387 = trunc nuw nsw i64 %2386 to i32
+2399:                                             ; preds = %2394
+  %2400 = add nsw i32 %2395, -1
+  %2401 = zext nneg i32 %2400 to i64
+  %2402 = lshr i64 %2366, %2401
+  %2403 = lshr i64 %2402, 1
+  %2404 = trunc nuw nsw i64 %2403 to i32
   br label %__block_stub_0.18.exit
 
-2388:                                             ; preds = %Handler_0x1d90.exit.i81
+2405:                                             ; preds = %Handler_0x1d90.exit.i81
   unreachable
 
-__block_stub_0.18.exit:                           ; preds = %2353, %2355, %2357, %2359, %2361, %2363, %2366, %2374, %2377, %2380, %2382
-  %2389 = phi i32 [ %2381, %2380 ], [ %2354, %2353 ], [ %2356, %2355 ], [ %2358, %2357 ], [ %2360, %2359 ], [ %2362, %2361 ], [ %2365, %2363 ], [ %2191, %2366 ], [ %2376, %2374 ], [ %2191, %2377 ], [ %2387, %2382 ]
-  %2390 = load i32, ptr %407, align 1
-  %2391 = lshr i32 %2390, 15
-  %2392 = trunc i32 %2391 to i8
-  %2393 = and i8 %2392, 1
-  %2394 = lshr i32 %2390, 16
-  %2395 = trunc i32 %2394 to i8
-  %2396 = and i8 %2395, 1
-  store i16 %2341, ptr %416, align 1, !alias.scope !3558
-  %2397 = load i16, ptr %1149, align 1, !alias.scope !3561
-  %2398 = zext i16 %2397 to i32
-  store i32 %2398, ptr %10, align 1, !alias.scope !3564
-  %2399 = zext i32 %2340 to i64
-  switch i64 %1156, label %2435 [
-    i64 0, label %2400
-    i64 1, label %2402
-    i64 2, label %2404
-    i64 3, label %2406
-    i64 4, label %2408
-    i64 5, label %2410
-    i64 6, label %2413
-    i64 7, label %2424
+__block_stub_0.18.exit:                           ; preds = %2370, %2372, %2374, %2376, %2378, %2380, %2383, %2391, %2394, %2397, %2399
+  %2406 = phi i32 [ %2398, %2397 ], [ %2371, %2370 ], [ %2373, %2372 ], [ %2375, %2374 ], [ %2377, %2376 ], [ %2379, %2378 ], [ %2382, %2380 ], [ %2208, %2383 ], [ %2393, %2391 ], [ %2208, %2394 ], [ %2404, %2399 ]
+  %2407 = load i32, ptr %407, align 1
+  %2408 = lshr i32 %2407, 15
+  %2409 = trunc i32 %2408 to i8
+  %2410 = and i8 %2409, 1
+  %2411 = lshr i32 %2407, 16
+  %2412 = trunc i32 %2411 to i8
+  %2413 = and i8 %2412, 1
+  store i16 %2358, ptr %416, align 1, !alias.scope !3720
+  %2414 = load i16, ptr %1166, align 1, !alias.scope !3723
+  %2415 = zext i16 %2414 to i32
+  store i32 %2415, ptr %10, align 1, !alias.scope !3726
+  %2416 = zext i32 %2357 to i64
+  switch i64 %1173, label %2452 [
+    i64 0, label %2417
+    i64 1, label %2419
+    i64 2, label %2421
+    i64 3, label %2423
+    i64 4, label %2425
+    i64 5, label %2427
+    i64 6, label %2430
+    i64 7, label %2441
   ]
 
-2400:                                             ; preds = %__block_stub_0.18.exit
-  %2401 = add i32 %2340, %1152
+2417:                                             ; preds = %__block_stub_0.18.exit
+  %2418 = add i32 %2357, %1169
   br label %Handler_0x1d90.exit.i85
 
-2402:                                             ; preds = %__block_stub_0.18.exit
-  %2403 = sub i32 %2340, %1152
+2419:                                             ; preds = %__block_stub_0.18.exit
+  %2420 = sub i32 %2357, %1169
   br label %Handler_0x1d90.exit.i85
 
-2404:                                             ; preds = %__block_stub_0.18.exit
-  %2405 = and i32 %2340, %1152
+2421:                                             ; preds = %__block_stub_0.18.exit
+  %2422 = and i32 %2357, %1169
   br label %Handler_0x1d90.exit.i85
 
-2406:                                             ; preds = %__block_stub_0.18.exit
-  %2407 = or i32 %2340, %1152
+2423:                                             ; preds = %__block_stub_0.18.exit
+  %2424 = or i32 %2357, %1169
   br label %Handler_0x1d90.exit.i85
 
-2408:                                             ; preds = %__block_stub_0.18.exit
-  %2409 = xor i32 %2340, %1152
+2425:                                             ; preds = %__block_stub_0.18.exit
+  %2426 = xor i32 %2357, %1169
   br label %Handler_0x1d90.exit.i85
 
-2410:                                             ; preds = %__block_stub_0.18.exit
-  %2411 = and i32 %2340, 65535
-  %2412 = xor i32 %2411, 65535
+2427:                                             ; preds = %__block_stub_0.18.exit
+  %2428 = and i32 %2357, 65535
+  %2429 = xor i32 %2428, 65535
   br label %Handler_0x1d90.exit.i85
 
-2413:                                             ; preds = %__block_stub_0.18.exit
-  %2414 = and i32 %1152, 15
-  %2415 = trunc nuw nsw i32 %2414 to i8
-  switch i8 %2415, label %2416 [
+2430:                                             ; preds = %__block_stub_0.18.exit
+  %2431 = and i32 %1169, 15
+  %2432 = trunc nuw nsw i32 %2431 to i8
+  switch i8 %2432, label %2433 [
     i8 0, label %Handler_0x1d90.exit.i85
-    i8 1, label %2421
+    i8 1, label %2438
   ]
 
-2416:                                             ; preds = %2413
-  %2417 = add nsw i32 %2414, -1
-  %2418 = zext nneg i32 %2417 to i64
-  %2419 = shl nuw nsw i64 %2399, %2418
-  %2420 = trunc i64 %2419 to i32
-  br label %2421
+2433:                                             ; preds = %2430
+  %2434 = add nsw i32 %2431, -1
+  %2435 = zext nneg i32 %2434 to i64
+  %2436 = shl nuw nsw i64 %2416, %2435
+  %2437 = trunc i64 %2436 to i32
+  br label %2438
 
-2421:                                             ; preds = %2416, %2413
-  %2422 = phi i32 [ %2420, %2416 ], [ %2340, %2413 ]
-  %2423 = shl i32 %2422, 1
+2438:                                             ; preds = %2433, %2430
+  %2439 = phi i32 [ %2437, %2433 ], [ %2357, %2430 ]
+  %2440 = shl i32 %2439, 1
   br label %Handler_0x1d90.exit.i85
 
-2424:                                             ; preds = %__block_stub_0.18.exit
-  %2425 = and i32 %1152, 15
-  %2426 = trunc nuw nsw i32 %2425 to i8
-  switch i8 %2426, label %2429 [
+2441:                                             ; preds = %__block_stub_0.18.exit
+  %2442 = and i32 %1169, 15
+  %2443 = trunc nuw nsw i32 %2442 to i8
+  switch i8 %2443, label %2446 [
     i8 0, label %Handler_0x1d90.exit.i85
-    i8 1, label %2427
+    i8 1, label %2444
   ]
 
-2427:                                             ; preds = %2424
-  %2428 = lshr i32 %2340, 1
+2444:                                             ; preds = %2441
+  %2445 = lshr i32 %2357, 1
   br label %Handler_0x1d90.exit.i85
 
-2429:                                             ; preds = %2424
-  %2430 = add nsw i32 %2425, -1
-  %2431 = zext nneg i32 %2430 to i64
-  %2432 = lshr i64 %2399, %2431
-  %2433 = lshr i64 %2432, 1
-  %2434 = trunc nuw nsw i64 %2433 to i32
+2446:                                             ; preds = %2441
+  %2447 = add nsw i32 %2442, -1
+  %2448 = zext nneg i32 %2447 to i64
+  %2449 = lshr i64 %2416, %2448
+  %2450 = lshr i64 %2449, 1
+  %2451 = trunc nuw nsw i64 %2450 to i32
   br label %Handler_0x1d90.exit.i85
 
-2435:                                             ; preds = %__block_stub_0.18.exit
+2452:                                             ; preds = %__block_stub_0.18.exit
   unreachable
 
-Handler_0x1d90.exit.i85:                          ; preds = %2400, %2402, %2404, %2406, %2408, %2410, %2413, %2421, %2424, %2427, %2429
-  %2436 = phi i32 [ %2428, %2427 ], [ %2401, %2400 ], [ %2403, %2402 ], [ %2405, %2404 ], [ %2407, %2406 ], [ %2409, %2408 ], [ %2412, %2410 ], [ %2340, %2413 ], [ %2423, %2421 ], [ %2340, %2424 ], [ %2434, %2429 ]
-  store i32 %2436, ptr %14, align 1, !alias.scope !3567
-  store i32 %60, ptr %58, align 1, !alias.scope !3570
-  %2437 = load i64, ptr %66, align 1, !alias.scope !3573
-  %2438 = load i32, ptr %68, align 1, !alias.scope !3576
-  %2439 = trunc i32 %2438 to i16
-  %2440 = getelementptr inbounds nuw i8, ptr %4, i64 %2437
-  store i16 %2439, ptr %2440, align 1, !alias.scope !3579
-  store i32 0, ptr %72, align 1, !alias.scope !3582
-  %2441 = load i16, ptr %419, align 1, !alias.scope !3585
-  %2442 = zext i16 %2441 to i32
-  store i32 %2442, ptr %127, align 1, !alias.scope !3588
-  store i32 0, ptr %128, align 1, !alias.scope !3591
-  store i32 %2347, ptr %409, align 1, !alias.scope !3594
-  store i32 %1011, ptr %129, align 1, !alias.scope !3597
-  %2443 = zext i32 %2389 to i64
-  %2444 = load i64, ptr %410, align 1, !alias.scope !3600
-  %2445 = add i64 %2444, -6368
-  %2446 = tail call i64 @llvm.fshl.i64(i64 %2445, i64 %2445, i64 60)
-  switch i64 %2446, label %2482 [
-    i64 0, label %2447
-    i64 1, label %2449
-    i64 2, label %2451
-    i64 3, label %2453
-    i64 4, label %2455
-    i64 5, label %2457
-    i64 6, label %2460
-    i64 7, label %2471
+Handler_0x1d90.exit.i85:                          ; preds = %2417, %2419, %2421, %2423, %2425, %2427, %2430, %2438, %2441, %2444, %2446
+  %2453 = phi i32 [ %2445, %2444 ], [ %2418, %2417 ], [ %2420, %2419 ], [ %2422, %2421 ], [ %2424, %2423 ], [ %2426, %2425 ], [ %2429, %2427 ], [ %2357, %2430 ], [ %2440, %2438 ], [ %2357, %2441 ], [ %2451, %2446 ]
+  store i32 %2453, ptr %14, align 1, !alias.scope !3729
+  store i32 %447, ptr %58, align 1, !alias.scope !3732
+  %2454 = load i64, ptr %66, align 1, !alias.scope !3735
+  %2455 = load i32, ptr %68, align 1, !alias.scope !3738
+  %2456 = trunc i32 %2455 to i16
+  %2457 = getelementptr inbounds nuw i8, ptr %4, i64 %2454
+  store i16 %2456, ptr %2457, align 1, !alias.scope !3741
+  store i32 0, ptr %72, align 1, !alias.scope !3744
+  %2458 = load i16, ptr %419, align 1, !alias.scope !3747
+  %2459 = zext i16 %2458 to i32
+  store i32 %2459, ptr %127, align 1, !alias.scope !3750
+  store i32 0, ptr %128, align 1, !alias.scope !3753
+  store i32 %2364, ptr %409, align 1, !alias.scope !3756
+  store i32 %1028, ptr %129, align 1, !alias.scope !3759
+  %2460 = zext i32 %2406 to i64
+  %2461 = load i64, ptr %410, align 1, !alias.scope !3762
+  %2462 = add i64 %2461, -6368
+  %2463 = tail call i64 @llvm.fshl.i64(i64 %2462, i64 %2462, i64 60)
+  switch i64 %2463, label %2499 [
+    i64 0, label %2464
+    i64 1, label %2466
+    i64 2, label %2468
+    i64 3, label %2470
+    i64 4, label %2472
+    i64 5, label %2474
+    i64 6, label %2477
+    i64 7, label %2488
   ]
 
-2447:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2448 = add i32 %2389, %2348
+2464:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2465 = add i32 %2406, %2365
   br label %__block_stub_0.17.exit
 
-2449:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2450 = sub i32 %2389, %2348
+2466:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2467 = sub i32 %2406, %2365
   br label %__block_stub_0.17.exit
 
-2451:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2452 = and i32 %2389, %2348
+2468:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2469 = and i32 %2406, %2365
   br label %__block_stub_0.17.exit
 
-2453:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2454 = or i32 %2389, %2348
+2470:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2471 = or i32 %2406, %2365
   br label %__block_stub_0.17.exit
 
-2455:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2456 = xor i32 %2389, %2348
+2472:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2473 = xor i32 %2406, %2365
   br label %__block_stub_0.17.exit
 
-2457:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2458 = and i32 %2389, 65535
-  %2459 = xor i32 %2458, 65535
+2474:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2475 = and i32 %2406, 65535
+  %2476 = xor i32 %2475, 65535
   br label %__block_stub_0.17.exit
 
-2460:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2461 = and i32 %2348, 15
-  %2462 = trunc nuw nsw i32 %2461 to i8
-  switch i8 %2462, label %2463 [
+2477:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2478 = and i32 %2365, 15
+  %2479 = trunc nuw nsw i32 %2478 to i8
+  switch i8 %2479, label %2480 [
     i8 0, label %__block_stub_0.17.exit
-    i8 1, label %2468
+    i8 1, label %2485
   ]
 
-2463:                                             ; preds = %2460
-  %2464 = add nsw i32 %2461, -1
-  %2465 = zext nneg i32 %2464 to i64
-  %2466 = shl nuw nsw i64 %2443, %2465
-  %2467 = trunc i64 %2466 to i32
-  br label %2468
+2480:                                             ; preds = %2477
+  %2481 = add nsw i32 %2478, -1
+  %2482 = zext nneg i32 %2481 to i64
+  %2483 = shl nuw nsw i64 %2460, %2482
+  %2484 = trunc i64 %2483 to i32
+  br label %2485
 
-2468:                                             ; preds = %2463, %2460
-  %2469 = phi i32 [ %2467, %2463 ], [ %2389, %2460 ]
-  %2470 = shl i32 %2469, 1
+2485:                                             ; preds = %2480, %2477
+  %2486 = phi i32 [ %2484, %2480 ], [ %2406, %2477 ]
+  %2487 = shl i32 %2486, 1
   br label %__block_stub_0.17.exit
 
-2471:                                             ; preds = %Handler_0x1d90.exit.i85
-  %2472 = and i32 %2348, 15
-  %2473 = trunc nuw nsw i32 %2472 to i8
-  switch i8 %2473, label %2476 [
+2488:                                             ; preds = %Handler_0x1d90.exit.i85
+  %2489 = and i32 %2365, 15
+  %2490 = trunc nuw nsw i32 %2489 to i8
+  switch i8 %2490, label %2493 [
     i8 0, label %__block_stub_0.17.exit
-    i8 1, label %2474
+    i8 1, label %2491
   ]
 
-2474:                                             ; preds = %2471
-  %2475 = lshr i32 %2389, 1
+2491:                                             ; preds = %2488
+  %2492 = lshr i32 %2406, 1
   br label %__block_stub_0.17.exit
 
-2476:                                             ; preds = %2471
-  %2477 = add nsw i32 %2472, -1
-  %2478 = zext nneg i32 %2477 to i64
-  %2479 = lshr i64 %2443, %2478
-  %2480 = lshr i64 %2479, 1
-  %2481 = trunc nuw nsw i64 %2480 to i32
+2493:                                             ; preds = %2488
+  %2494 = add nsw i32 %2489, -1
+  %2495 = zext nneg i32 %2494 to i64
+  %2496 = lshr i64 %2460, %2495
+  %2497 = lshr i64 %2496, 1
+  %2498 = trunc nuw nsw i64 %2497 to i32
   br label %__block_stub_0.17.exit
 
-2482:                                             ; preds = %Handler_0x1d90.exit.i85
+2499:                                             ; preds = %Handler_0x1d90.exit.i85
   unreachable
 
-__block_stub_0.17.exit:                           ; preds = %2447, %2449, %2451, %2453, %2455, %2457, %2460, %2468, %2471, %2474, %2476
-  %2483 = phi i32 [ %2475, %2474 ], [ %2448, %2447 ], [ %2450, %2449 ], [ %2452, %2451 ], [ %2454, %2453 ], [ %2456, %2455 ], [ %2459, %2457 ], [ %2389, %2460 ], [ %2470, %2468 ], [ %2389, %2471 ], [ %2481, %2476 ]
-  store i32 %2483, ptr %134, align 1, !alias.scope !3603
-  %2484 = and i32 %2390, 65535
-  %2485 = icmp eq i32 %2484, 0
-  %2486 = zext i1 %2485 to i8
-  store i8 %2486, ptr %333, align 1, !alias.scope !3606
-  store i8 %2393, ptr %338, align 1, !alias.scope !3609
-  store i8 %2396, ptr %408, align 1, !alias.scope !3612
-  store i32 %75, ptr %73, align 1, !alias.scope !3615
-  store i16 %2341, ptr %415, align 1, !alias.scope !3618
-  store i16 255, ptr %2, align 2, !alias.scope !2583
-  store i16 2, ptr %3, align 2, !alias.scope !2583
-  store i16 27, ptr %4, align 2, !alias.scope !2583
-  %2487 = load i64, ptr %5, align 1, !alias.scope !3621
-  %2488 = getelementptr inbounds nuw i8, ptr %4, i64 %2487
-  %2489 = load i16, ptr %2488, align 1, !alias.scope !3624
-  %2490 = zext i16 %2489 to i32
-  store i32 %2490, ptr %10, align 1, !alias.scope !3627
-  store i32 2, ptr %11, align 1, !alias.scope !3630
-  %2491 = load i32, ptr %12, align 1, !alias.scope !3633
-  %2492 = zext i32 %2436 to i64
-  %2493 = load i64, ptr %17, align 1, !alias.scope !3636
-  %2494 = add i64 %2493, -6368
-  %2495 = tail call i64 @llvm.fshl.i64(i64 %2494, i64 %2494, i64 60)
-  switch i64 %2495, label %2531 [
-    i64 0, label %2496
-    i64 1, label %2498
-    i64 2, label %2500
-    i64 3, label %2502
-    i64 4, label %2504
-    i64 5, label %2506
-    i64 6, label %2509
-    i64 7, label %2520
+__block_stub_0.17.exit:                           ; preds = %2464, %2466, %2468, %2470, %2472, %2474, %2477, %2485, %2488, %2491, %2493
+  %2500 = phi i32 [ %2492, %2491 ], [ %2465, %2464 ], [ %2467, %2466 ], [ %2469, %2468 ], [ %2471, %2470 ], [ %2473, %2472 ], [ %2476, %2474 ], [ %2406, %2477 ], [ %2487, %2485 ], [ %2406, %2488 ], [ %2498, %2493 ]
+  store i32 %2500, ptr %134, align 1, !alias.scope !3765
+  %2501 = and i32 %2407, 65535
+  %2502 = icmp eq i32 %2501, 0
+  %2503 = zext i1 %2502 to i8
+  store i8 %2503, ptr %333, align 1, !alias.scope !3768
+  store i8 %2410, ptr %338, align 1, !alias.scope !3771
+  store i8 %2413, ptr %408, align 1, !alias.scope !3774
+  store i32 %443, ptr %73, align 1, !alias.scope !3777
+  store i16 %2358, ptr %415, align 1, !alias.scope !3780
+  store i16 1, ptr %0, align 2, !alias.scope !2745
+  store i16 7, ptr %1, align 2, !alias.scope !2745
+  store i16 255, ptr %2, align 2, !alias.scope !2745
+  store i16 2, ptr %3, align 2, !alias.scope !2745
+  %2504 = load i64, ptr %5, align 1, !alias.scope !3783
+  %2505 = getelementptr inbounds nuw i8, ptr %4, i64 %2504
+  %2506 = load i16, ptr %2505, align 1, !alias.scope !3786
+  %2507 = zext i16 %2506 to i32
+  store i32 %2507, ptr %10, align 1, !alias.scope !3789
+  store i32 2, ptr %11, align 1, !alias.scope !3792
+  %2508 = load i32, ptr %12, align 1, !alias.scope !3795
+  %2509 = zext i32 %2453 to i64
+  %2510 = load i64, ptr %17, align 1, !alias.scope !3798
+  %2511 = add i64 %2510, -6368
+  %2512 = tail call i64 @llvm.fshl.i64(i64 %2511, i64 %2511, i64 60)
+  switch i64 %2512, label %2548 [
+    i64 0, label %2513
+    i64 1, label %2515
+    i64 2, label %2517
+    i64 3, label %2519
+    i64 4, label %2521
+    i64 5, label %2523
+    i64 6, label %2526
+    i64 7, label %2537
   ]
 
-2496:                                             ; preds = %__block_stub_0.17.exit
-  %2497 = add i32 %2491, %2436
+2513:                                             ; preds = %__block_stub_0.17.exit
+  %2514 = add i32 %2508, %2453
   br label %Handler_0x1a30.exit.i88
 
-2498:                                             ; preds = %__block_stub_0.17.exit
-  %2499 = sub i32 %2436, %2491
+2515:                                             ; preds = %__block_stub_0.17.exit
+  %2516 = sub i32 %2453, %2508
   br label %Handler_0x1a30.exit.i88
 
-2500:                                             ; preds = %__block_stub_0.17.exit
-  %2501 = and i32 %2491, %2436
+2517:                                             ; preds = %__block_stub_0.17.exit
+  %2518 = and i32 %2508, %2453
   br label %Handler_0x1a30.exit.i88
 
-2502:                                             ; preds = %__block_stub_0.17.exit
-  %2503 = or i32 %2491, %2436
+2519:                                             ; preds = %__block_stub_0.17.exit
+  %2520 = or i32 %2508, %2453
   br label %Handler_0x1a30.exit.i88
 
-2504:                                             ; preds = %__block_stub_0.17.exit
-  %2505 = xor i32 %2491, %2436
+2521:                                             ; preds = %__block_stub_0.17.exit
+  %2522 = xor i32 %2508, %2453
   br label %Handler_0x1a30.exit.i88
 
-2506:                                             ; preds = %__block_stub_0.17.exit
-  %2507 = and i32 %2436, 65535
-  %2508 = xor i32 %2507, 65535
+2523:                                             ; preds = %__block_stub_0.17.exit
+  %2524 = and i32 %2453, 65535
+  %2525 = xor i32 %2524, 65535
   br label %Handler_0x1a30.exit.i88
 
-2509:                                             ; preds = %__block_stub_0.17.exit
-  %2510 = and i32 %2491, 15
-  %2511 = trunc nuw nsw i32 %2510 to i8
-  switch i8 %2511, label %2512 [
+2526:                                             ; preds = %__block_stub_0.17.exit
+  %2527 = and i32 %2508, 15
+  %2528 = trunc nuw nsw i32 %2527 to i8
+  switch i8 %2528, label %2529 [
     i8 0, label %Handler_0x1a30.exit.i88
-    i8 1, label %2517
+    i8 1, label %2534
   ]
 
-2512:                                             ; preds = %2509
-  %2513 = add nsw i32 %2510, -1
-  %2514 = zext nneg i32 %2513 to i64
-  %2515 = shl nuw nsw i64 %2492, %2514
-  %2516 = trunc i64 %2515 to i32
-  br label %2517
+2529:                                             ; preds = %2526
+  %2530 = add nsw i32 %2527, -1
+  %2531 = zext nneg i32 %2530 to i64
+  %2532 = shl nuw nsw i64 %2509, %2531
+  %2533 = trunc i64 %2532 to i32
+  br label %2534
 
-2517:                                             ; preds = %2512, %2509
-  %2518 = phi i32 [ %2516, %2512 ], [ %2436, %2509 ]
-  %2519 = shl i32 %2518, 1
+2534:                                             ; preds = %2529, %2526
+  %2535 = phi i32 [ %2533, %2529 ], [ %2453, %2526 ]
+  %2536 = shl i32 %2535, 1
   br label %Handler_0x1a30.exit.i88
 
-2520:                                             ; preds = %__block_stub_0.17.exit
-  %2521 = and i32 %2491, 15
-  %2522 = trunc nuw nsw i32 %2521 to i8
-  switch i8 %2522, label %2525 [
+2537:                                             ; preds = %__block_stub_0.17.exit
+  %2538 = and i32 %2508, 15
+  %2539 = trunc nuw nsw i32 %2538 to i8
+  switch i8 %2539, label %2542 [
     i8 0, label %Handler_0x1a30.exit.i88
-    i8 1, label %2523
+    i8 1, label %2540
   ]
 
-2523:                                             ; preds = %2520
-  %2524 = lshr i32 %2436, 1
+2540:                                             ; preds = %2537
+  %2541 = lshr i32 %2453, 1
   br label %Handler_0x1a30.exit.i88
 
-2525:                                             ; preds = %2520
-  %2526 = add nsw i32 %2521, -1
-  %2527 = zext nneg i32 %2526 to i64
-  %2528 = lshr i64 %2492, %2527
-  %2529 = lshr i64 %2528, 1
-  %2530 = trunc nuw nsw i64 %2529 to i32
+2542:                                             ; preds = %2537
+  %2543 = add nsw i32 %2538, -1
+  %2544 = zext nneg i32 %2543 to i64
+  %2545 = lshr i64 %2509, %2544
+  %2546 = lshr i64 %2545, 1
+  %2547 = trunc nuw nsw i64 %2546 to i32
   br label %Handler_0x1a30.exit.i88
 
-2531:                                             ; preds = %__block_stub_0.17.exit
+2548:                                             ; preds = %__block_stub_0.17.exit
   unreachable
 
-Handler_0x1a30.exit.i88:                          ; preds = %2525, %2523, %2520, %2517, %2509, %2506, %2504, %2502, %2500, %2498, %2496
-  %2532 = phi i32 [ %2524, %2523 ], [ %2497, %2496 ], [ %2499, %2498 ], [ %2501, %2500 ], [ %2503, %2502 ], [ %2505, %2504 ], [ %2508, %2506 ], [ %2436, %2509 ], [ %2519, %2517 ], [ %2436, %2520 ], [ %2530, %2525 ]
-  store i32 %2532, ptr %14, align 1, !alias.scope !3639
-  store i32 %60, ptr %58, align 1, !alias.scope !3642
-  %2533 = load i32, ptr %61, align 1, !alias.scope !3645
-  %2534 = load i32, ptr %63, align 1, !alias.scope !3648
-  %2535 = icmp ugt i32 %2533, %2534
-  br i1 %2535, label %inst_0x1dba.i.i90, label %__block_stub_0.15.exit
+Handler_0x1a30.exit.i88:                          ; preds = %2542, %2540, %2537, %2534, %2526, %2523, %2521, %2519, %2517, %2515, %2513
+  %2549 = phi i32 [ %2541, %2540 ], [ %2514, %2513 ], [ %2516, %2515 ], [ %2518, %2517 ], [ %2520, %2519 ], [ %2522, %2521 ], [ %2525, %2523 ], [ %2453, %2526 ], [ %2536, %2534 ], [ %2453, %2537 ], [ %2547, %2542 ]
+  store i32 %2549, ptr %14, align 1, !alias.scope !3801
+  store i32 %447, ptr %58, align 1, !alias.scope !3804
+  %2550 = load i32, ptr %61, align 1, !alias.scope !3807
+  %2551 = load i32, ptr %63, align 1, !alias.scope !3810
+  %2552 = icmp ugt i32 %2550, %2551
+  br i1 %2552, label %inst_0x1dba.i.i90, label %__block_stub_0.15.exit
 
 inst_0x1dba.i.i90:                                ; preds = %Handler_0x1a30.exit.i88
-  tail call void @exit(i32 1) #15, !noalias !3651
+  tail call void @exit(i32 1) #15, !noalias !3813
   unreachable
 
 __block_stub_0.15.exit:                           ; preds = %Handler_0x1a30.exit.i88
-  %2536 = load i64, ptr %66, align 1, !alias.scope !3654
-  %2537 = load i32, ptr %68, align 1, !alias.scope !3657
-  %2538 = trunc i32 %2537 to i16
-  %2539 = getelementptr inbounds nuw i8, ptr %4, i64 %2536
-  store i16 %2538, ptr %2539, align 1, !alias.scope !3660
-  store i16 %2341, ptr %420, align 1, !alias.scope !3663
-  %2540 = load i16, ptr %2488, align 1, !alias.scope !3666
-  %2541 = zext i16 %2540 to i32
-  store i32 %2541, ptr %10, align 1, !alias.scope !3669
-  %2542 = zext i32 %2532 to i64
-  switch i64 %2495, label %2575 [
-    i64 0, label %2640
-    i64 1, label %2656
-    i64 2, label %2672
-    i64 3, label %2687
-    i64 4, label %2702
-    i64 5, label %2717
-    i64 6, label %2543
-    i64 7, label %2559
-  ]
-
-2543:                                             ; preds = %__block_stub_0.15.exit
-  %2544 = and i32 %2491, 15
-  %2545 = trunc nuw nsw i32 %2544 to i8
-  switch i8 %2545, label %2576 [
-    i8 0, label %.thread192
-    i8 1, label %.thread194
-  ]
-
-.thread194:                                       ; preds = %2543
-  %2546 = shl i32 %2532, 1
-  %2547 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2548 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2549 = trunc i32 %2548 to i16
-  %2550 = getelementptr inbounds nuw i8, ptr %4, i64 %2547
-  store i16 %2549, ptr %2550, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2551 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2552 = zext i16 %2551 to i32
-  store i32 %2552, ptr %10, align 1, !alias.scope !3687
-  br label %2589
-
-.thread192:                                       ; preds = %2543
-  %2553 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2554 = load i32, ptr %68, align 1, !alias.scope !3675
+  %2553 = load i64, ptr %66, align 1, !alias.scope !3816
+  %2554 = load i32, ptr %68, align 1, !alias.scope !3819
   %2555 = trunc i32 %2554 to i16
   %2556 = getelementptr inbounds nuw i8, ptr %4, i64 %2553
-  store i16 %2555, ptr %2556, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2557 = load i16, ptr %2488, align 1, !alias.scope !3684
+  store i16 %2555, ptr %2556, align 1, !alias.scope !3822
+  store i32 %2206, ptr %127, align 1, !alias.scope !3825
+  store i16 %2358, ptr %420, align 1, !alias.scope !3828
+  store i16 29, ptr %4, align 2, !alias.scope !2745
+  %2557 = load i16, ptr %2505, align 1, !alias.scope !3831
   %2558 = zext i16 %2557 to i32
-  store i32 %2558, ptr %10, align 1, !alias.scope !3687
-  br label %2606
-
-2559:                                             ; preds = %__block_stub_0.15.exit
-  %2560 = and i32 %2491, 15
-  %2561 = trunc nuw nsw i32 %2560 to i8
-  switch i8 %2561, label %2592 [
-    i8 0, label %.thread195
-    i8 1, label %.thread197
+  store i32 %2558, ptr %10, align 1, !alias.scope !3834
+  store i32 2, ptr %11, align 1, !alias.scope !3837
+  %2559 = zext i32 %2549 to i64
+  switch i64 %2512, label %2595 [
+    i64 0, label %2560
+    i64 1, label %2562
+    i64 2, label %2564
+    i64 3, label %2566
+    i64 4, label %2568
+    i64 5, label %2570
+    i64 6, label %2573
+    i64 7, label %2584
   ]
 
-.thread195:                                       ; preds = %2559
-  %2562 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2563 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2564 = trunc i32 %2563 to i16
-  %2565 = getelementptr inbounds nuw i8, ptr %4, i64 %2562
-  store i16 %2564, ptr %2565, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2566 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2567 = zext i16 %2566 to i32
-  store i32 %2567, ptr %10, align 1, !alias.scope !3687
-  br label %2623
+2560:                                             ; preds = %__block_stub_0.15.exit
+  %2561 = add i32 %2549, %2508
+  br label %Handler_0x1d90.exit.i92
 
-.thread197:                                       ; preds = %2559
-  %2568 = lshr i32 %2532, 2
-  %2569 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2570 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2571 = trunc i32 %2570 to i16
-  %2572 = getelementptr inbounds nuw i8, ptr %4, i64 %2569
-  store i16 %2571, ptr %2572, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2573 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2574 = zext i16 %2573 to i32
-  store i32 %2574, ptr %10, align 1, !alias.scope !3687
-  br label %2623
+2562:                                             ; preds = %__block_stub_0.15.exit
+  %2563 = sub i32 %2549, %2508
+  br label %Handler_0x1d90.exit.i92
 
-2575:                                             ; preds = %__block_stub_0.15.exit
+2564:                                             ; preds = %__block_stub_0.15.exit
+  %2565 = and i32 %2549, %2508
+  br label %Handler_0x1d90.exit.i92
+
+2566:                                             ; preds = %__block_stub_0.15.exit
+  %2567 = or i32 %2549, %2508
+  br label %Handler_0x1d90.exit.i92
+
+2568:                                             ; preds = %__block_stub_0.15.exit
+  %2569 = xor i32 %2549, %2508
+  br label %Handler_0x1d90.exit.i92
+
+2570:                                             ; preds = %__block_stub_0.15.exit
+  %2571 = and i32 %2549, 65535
+  %2572 = xor i32 %2571, 65535
+  br label %Handler_0x1d90.exit.i92
+
+2573:                                             ; preds = %__block_stub_0.15.exit
+  %2574 = and i32 %2508, 15
+  %2575 = trunc nuw nsw i32 %2574 to i8
+  switch i8 %2575, label %2576 [
+    i8 0, label %Handler_0x1d90.exit.i92
+    i8 1, label %2581
+  ]
+
+2576:                                             ; preds = %2573
+  %2577 = add nsw i32 %2574, -1
+  %2578 = zext nneg i32 %2577 to i64
+  %2579 = shl nuw nsw i64 %2559, %2578
+  %2580 = trunc i64 %2579 to i32
+  br label %2581
+
+2581:                                             ; preds = %2576, %2573
+  %2582 = phi i32 [ %2580, %2576 ], [ %2549, %2573 ]
+  %2583 = shl i32 %2582, 1
+  br label %Handler_0x1d90.exit.i92
+
+2584:                                             ; preds = %__block_stub_0.15.exit
+  %2585 = and i32 %2508, 15
+  %2586 = trunc nuw nsw i32 %2585 to i8
+  switch i8 %2586, label %2589 [
+    i8 0, label %Handler_0x1d90.exit.i92
+    i8 1, label %2587
+  ]
+
+2587:                                             ; preds = %2584
+  %2588 = lshr i32 %2549, 1
+  br label %Handler_0x1d90.exit.i92
+
+2589:                                             ; preds = %2584
+  %2590 = add nsw i32 %2585, -1
+  %2591 = zext nneg i32 %2590 to i64
+  %2592 = lshr i64 %2559, %2591
+  %2593 = lshr i64 %2592, 1
+  %2594 = trunc nuw nsw i64 %2593 to i32
+  br label %Handler_0x1d90.exit.i92
+
+2595:                                             ; preds = %__block_stub_0.15.exit
   unreachable
 
-2576:                                             ; preds = %2543
-  %2577 = add nsw i32 %2544, -1
-  %2578 = zext nneg i32 %2577 to i64
-  %2579 = shl nuw nsw i64 %2542, %2578
-  %2580 = shl nuw i64 %2579, 1
-  %2581 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2582 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2583 = trunc i32 %2582 to i16
-  %2584 = getelementptr inbounds nuw i8, ptr %4, i64 %2581
-  store i16 %2583, ptr %2584, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2585 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2586 = zext i16 %2585 to i32
-  store i32 %2586, ptr %10, align 1, !alias.scope !3687
-  %2587 = shl i64 %2580, %2578
-  %2588 = trunc i64 %2587 to i32
-  br label %2589
-
-2589:                                             ; preds = %.thread194, %2576
-  %2590 = phi i32 [ %2588, %2576 ], [ %2546, %.thread194 ]
-  %2591 = shl i32 %2590, 1
-  br label %2606
-
-2592:                                             ; preds = %2559
-  %2593 = add nsw i32 %2560, -1
-  %2594 = zext nneg i32 %2593 to i64
-  %2595 = lshr i64 %2542, %2594
-  %2596 = lshr i64 %2595, 1
-  %2597 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2598 = load i32, ptr %68, align 1, !alias.scope !3675
+Handler_0x1d90.exit.i92:                          ; preds = %2560, %2562, %2564, %2566, %2568, %2570, %2573, %2581, %2584, %2587, %2589
+  %2596 = phi i32 [ %2588, %2587 ], [ %2561, %2560 ], [ %2563, %2562 ], [ %2565, %2564 ], [ %2567, %2566 ], [ %2569, %2568 ], [ %2572, %2570 ], [ %2549, %2573 ], [ %2583, %2581 ], [ %2549, %2584 ], [ %2594, %2589 ]
+  store i32 %2596, ptr %14, align 1, !alias.scope !3840
+  store i32 %447, ptr %58, align 1, !alias.scope !3843
+  %2597 = load i64, ptr %66, align 1, !alias.scope !3846
+  %2598 = load i32, ptr %68, align 1, !alias.scope !3849
   %2599 = trunc i32 %2598 to i16
   %2600 = getelementptr inbounds nuw i8, ptr %4, i64 %2597
-  store i16 %2599, ptr %2600, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2601 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2602 = zext i16 %2601 to i32
-  store i32 %2602, ptr %10, align 1, !alias.scope !3687
-  %2603 = lshr i64 %2596, %2594
-  %2604 = lshr i64 %2603, 1
-  %2605 = trunc nuw nsw i64 %2604 to i32
-  br label %2623
-
-2606:                                             ; preds = %.thread192, %2589
-  %2607 = phi i32 [ %2532, %.thread192 ], [ %2591, %2589 ]
-  store i32 %2607, ptr %14, align 1, !alias.scope !3690
-  store i32 %60, ptr %58, align 1, !alias.scope !3693
-  %2608 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2609 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2610 = trunc i32 %2609 to i16
-  %2611 = getelementptr inbounds nuw i8, ptr %4, i64 %2608
-  store i16 %2610, ptr %2611, align 1, !alias.scope !3702
-  store i32 0, ptr %72, align 1, !alias.scope !3705
-  store i32 %2189, ptr %127, align 1, !alias.scope !3708
-  store i32 1, ptr %128, align 1, !alias.scope !3711
-  store i32 %1011, ptr %129, align 1, !alias.scope !3714
-  %2612 = and i32 %2348, 15
-  %2613 = trunc nuw nsw i32 %2612 to i8
-  switch i8 %2613, label %2614 [
-    i8 0, label %2734
-    i8 1, label %2620
+  store i16 %2599, ptr %2600, align 1, !alias.scope !3852
+  store i32 1, ptr %72, align 1, !alias.scope !3855
+  store i32 %443, ptr %73, align 1, !alias.scope !3858
+  %2601 = load i64, ptr %421, align 1, !alias.scope !3861
+  switch i64 %2601, label %2682 [
+    i64 6592, label %2602
+    i64 7120, label %2603
+    i64 7104, label %2612
+    i64 7184, label %2618
   ]
 
-2614:                                             ; preds = %2606
-  %2615 = zext i32 %2483 to i64
-  %2616 = add nsw i32 %2612, -1
-  %2617 = zext nneg i32 %2616 to i64
-  %2618 = shl nuw nsw i64 %2615, %2617
-  %2619 = trunc i64 %2618 to i32
-  br label %2620
+2602:                                             ; preds = %Handler_0x1d90.exit.i92
+  store i8 0, ptr %435, align 1, !alias.scope !3864
+  br label %__block_stub_0.24.exit
 
-2620:                                             ; preds = %2614, %2606
-  %2621 = phi i32 [ %2619, %2614 ], [ %2483, %2606 ]
-  %2622 = shl i32 %2621, 1
-  br label %2734
+2603:                                             ; preds = %Handler_0x1d90.exit.i92
+  %2604 = load i64, ptr %431, align 1, !alias.scope !3867, !noalias !3870
+  %2605 = inttoptr i64 %2604 to ptr
+  %2606 = tail call i32 @fflush(ptr %2605), !noalias !3873
+  %2607 = load i64, ptr %434, align 1, !alias.scope !3877, !noalias !3870
+  %2608 = inttoptr i64 %2607 to ptr
+  %2609 = tail call i32 @getc(ptr %2608), !noalias !3873
+  %2610 = icmp eq i32 %2609, -1
+  %2611 = select i1 %2610, i32 65535, i32 %2609
+  store i32 %2611, ptr %422, align 1, !alias.scope !3880, !noalias !3870
+  br label %__block_stub_0.24.exit
 
-2623:                                             ; preds = %.thread195, %.thread197, %2592
-  %2624 = phi i32 [ %2605, %2592 ], [ %2532, %.thread195 ], [ %2568, %.thread197 ]
-  store i32 %2624, ptr %14, align 1, !alias.scope !3690
-  store i32 %60, ptr %58, align 1, !alias.scope !3693
-  %2625 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2626 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2627 = trunc i32 %2626 to i16
-  %2628 = getelementptr inbounds nuw i8, ptr %4, i64 %2625
-  store i16 %2627, ptr %2628, align 1, !alias.scope !3702
-  store i32 0, ptr %72, align 1, !alias.scope !3705
-  store i32 %2189, ptr %127, align 1, !alias.scope !3708
-  store i32 1, ptr %128, align 1, !alias.scope !3711
-  store i32 %1011, ptr %129, align 1, !alias.scope !3714
-  %2629 = and i32 %2348, 15
-  %2630 = trunc nuw nsw i32 %2629 to i8
-  switch i8 %2630, label %2633 [
-    i8 0, label %2747
-    i8 1, label %2631
+2612:                                             ; preds = %Handler_0x1d90.exit.i92
+  %2613 = load i8, ptr %422, align 1, !alias.scope !3883, !noalias !3886
+  %2614 = load i64, ptr %431, align 1, !alias.scope !3889, !noalias !3886
+  %2615 = zext i8 %2613 to i32
+  %2616 = inttoptr i64 %2614 to ptr
+  %2617 = tail call i32 @putc(i32 %2615, ptr %2616), !noalias !3892
+  br label %__block_stub_0.24.exit
+
+2618:                                             ; preds = %Handler_0x1d90.exit.i92
+  %2619 = load i32, ptr %422, align 1, !alias.scope !3894, !noalias !3897
+  %2620 = icmp ugt i32 %2619, 3
+  br i1 %2620, label %inst_0x1c22.i.i.i, label %inst_0x1c1e.i.i.i
+
+inst_0x1c1e.i.i.i:                                ; preds = %2618
+  %2621 = shl nuw nsw i32 %2619, 3
+  %2622 = zext nneg i32 %2621 to i64
+  %2623 = getelementptr inbounds nuw i8, ptr %4, i64 %2622
+  %2624 = getelementptr inbounds nuw i8, ptr %2623, i64 32000
+  %2625 = load i64, ptr %2624, align 1, !alias.scope !3900, !noalias !3897
+  %2626 = load i16, ptr %423, align 1, !alias.scope !3903, !noalias !3897
+  switch i64 %2625, label %2681 [
+    i64 7520, label %2627
+    i64 7472, label %2634
+    i64 7392, label %2641
+    i64 7216, label %2655
   ]
 
-2631:                                             ; preds = %2623
-  %2632 = lshr i32 %2483, 1
-  br label %2747
+2627:                                             ; preds = %inst_0x1c1e.i.i.i
+  %2628 = icmp ugt i16 %2626, 1023
+  br i1 %2628, label %inst_0x1d81.i.i.i.i, label %sub_0x1d60.33.exit.i.i.i
 
-2633:                                             ; preds = %2623
-  %2634 = zext i32 %2483 to i64
-  %2635 = add nsw i32 %2629, -1
-  %2636 = zext nneg i32 %2635 to i64
-  %2637 = lshr i64 %2634, %2636
-  %2638 = lshr i64 %2637, 1
-  %2639 = trunc nuw nsw i64 %2638 to i32
-  br label %2747
+inst_0x1d81.i.i.i.i:                              ; preds = %2627
+  tail call void @exit(i32 1) #15, !noalias !3906
+  unreachable
 
-2640:                                             ; preds = %__block_stub_0.15.exit
-  %2641 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2642 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2643 = trunc i32 %2642 to i16
-  %2644 = getelementptr inbounds nuw i8, ptr %4, i64 %2641
-  store i16 %2643, ptr %2644, align 1, !alias.scope !3678
-  %2645 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2646 = zext i16 %2645 to i32
-  store i32 %2646, ptr %10, align 1, !alias.scope !3687
-  %2647 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2648 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2649 = trunc i32 %2648 to i16
-  %2650 = getelementptr inbounds nuw i8, ptr %4, i64 %2647
-  store i16 %2649, ptr %2650, align 1, !alias.scope !3702
-  %2651 = add i32 %2483, %2348
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2652 = load i16, ptr %2488, align 1, !alias.scope !3720
-  %2653 = zext i16 %2652 to i32
-  store i32 %2653, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  %2654 = mul i32 %2491, 3
-  %2655 = add i32 %2532, %2654
-  br label %Handler_0x1d90.exit.i99
+sub_0x1d60.33.exit.i.i.i:                         ; preds = %2627
+  %2629 = shl nuw nsw i16 %2626, 1
+  %2630 = add nuw nsw i16 %2629, -15680
+  %2631 = zext i16 %2630 to i64
+  %2632 = getelementptr inbounds nuw i8, ptr %4, i64 %2631
+  %2633 = load i16, ptr %2632, align 1, !alias.scope !3911, !noalias !3914
+  store i16 %2633, ptr %433, align 1, !alias.scope !3915, !noalias !3914
+  br label %__block_stub_0.24.exit
 
-2656:                                             ; preds = %__block_stub_0.15.exit
-  %2657 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2658 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2659 = trunc i32 %2658 to i16
-  %2660 = getelementptr inbounds nuw i8, ptr %4, i64 %2657
-  store i16 %2659, ptr %2660, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2661 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2662 = zext i16 %2661 to i32
-  store i32 %2662, ptr %10, align 1, !alias.scope !3687
-  %2663 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2664 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2665 = trunc i32 %2664 to i16
-  %2666 = getelementptr inbounds nuw i8, ptr %4, i64 %2663
-  store i16 %2665, ptr %2666, align 1, !alias.scope !3702
-  %2667 = sub i32 %2483, %2348
-  store i32 %2667, ptr %134, align 1, !alias.scope !3729
-  store i8 %2486, ptr %333, align 1, !alias.scope !3732
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2668 = load i16, ptr %2488, align 1, !alias.scope !3720
-  %2669 = zext i16 %2668 to i32
-  store i32 %2669, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  %2670 = mul i32 %2491, -3
-  %2671 = add i32 %2532, %2670
-  br label %Handler_0x1d90.exit.i99
+2634:                                             ; preds = %inst_0x1c1e.i.i.i
+  %2635 = icmp ugt i16 %2626, 1023
+  br i1 %2635, label %inst_0x1d51.i.i.i.i, label %sub_0x1d30.34.exit.i.i.i
 
-2672:                                             ; preds = %__block_stub_0.15.exit
-  %2673 = and i32 %2532, %2491
-  %2674 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2675 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2676 = trunc i32 %2675 to i16
-  %2677 = getelementptr inbounds nuw i8, ptr %4, i64 %2674
-  store i16 %2676, ptr %2677, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2678 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2679 = zext i16 %2678 to i32
-  store i32 %2679, ptr %10, align 1, !alias.scope !3687
-  store i32 %2673, ptr %14, align 1, !alias.scope !3690
-  store i32 %60, ptr %58, align 1, !alias.scope !3693
-  %2680 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2681 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2682 = trunc i32 %2681 to i16
-  %2683 = getelementptr inbounds nuw i8, ptr %4, i64 %2680
-  store i16 %2682, ptr %2683, align 1, !alias.scope !3702
-  store i32 0, ptr %72, align 1, !alias.scope !3705
-  %2684 = and i32 %2483, %2348
-  store i32 %2684, ptr %134, align 1, !alias.scope !3729
-  store i8 %2486, ptr %333, align 1, !alias.scope !3732
-  store i8 %2393, ptr %338, align 1, !alias.scope !3735
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2685 = load i16, ptr %2488, align 1, !alias.scope !3720
+inst_0x1d51.i.i.i.i:                              ; preds = %2634
+  tail call void @exit(i32 1) #15, !noalias !3918
+  unreachable
+
+sub_0x1d30.34.exit.i.i.i:                         ; preds = %2634
+  %2636 = load i16, ptr %430, align 1, !alias.scope !3922, !noalias !3925
+  %2637 = shl nuw nsw i16 %2626, 1
+  %2638 = add nuw nsw i16 %2637, -15680
+  %2639 = zext i16 %2638 to i64
+  %2640 = getelementptr inbounds nuw i8, ptr %4, i64 %2639
+  store i16 %2636, ptr %2640, align 1, !alias.scope !3926, !noalias !3925
+  br label %__block_stub_0.24.exit
+
+2641:                                             ; preds = %inst_0x1c1e.i.i.i
+  %2642 = load i16, ptr %430, align 1, !alias.scope !3929, !noalias !3932
+  %2643 = zext i16 %2642 to i32
+  %2644 = zext i16 %2626 to i32
+  %2645 = add nuw nsw i32 %2643, %2644
+  %2646 = icmp samesign ult i32 %2645, 2049
+  br i1 %2646, label %sub_0x1ce0.35.exit.i.i.i, label %inst_0x1d28.i.i.i.i
+
+inst_0x1d28.i.i.i.i:                              ; preds = %2641
+  tail call void @exit(i32 1) #15, !noalias !3935
+  unreachable
+
+sub_0x1ce0.35.exit.i.i.i:                         ; preds = %2641
+  %2647 = zext i16 %2642 to i64
+  %2648 = zext i16 %2626 to i64
+  %2649 = load i64, ptr %431, align 1, !alias.scope !3937, !noalias !3932
+  %2650 = add nuw nsw i64 %2648, 52480
+  %2651 = inttoptr i64 %2650 to ptr
+  %2652 = inttoptr i64 %2649 to ptr
+  %2653 = tail call i64 @fwrite(ptr nonnull %2651, i64 1, i64 %2647, ptr %2652), !noalias !3935
+  %2654 = trunc i64 %2653 to i16
+  store i16 %2654, ptr %432, align 1, !alias.scope !3940, !noalias !3932
+  br label %__block_stub_0.24.exit
+
+2655:                                             ; preds = %inst_0x1c1e.i.i.i
+  %2656 = icmp ugt i16 %2626, 2047
+  br i1 %2656, label %inst_0x1cce.i.i.i.i, label %inst_0x1c6b.i.i.i.i
+
+inst_0x1cce.i.i.i.i:                              ; preds = %2655
+  tail call void @exit(i32 1) #15, !noalias !3943
+  unreachable
+
+inst_0x1c6b.i.i.i.i:                              ; preds = %2655
+  %2657 = add nuw nsw i16 %2626, -13056
+  %2658 = zext i16 %2657 to i64
+  %2659 = sub nuw nsw i16 2048, %2626
+  %2660 = zext nneg i16 %2659 to i64
+  %2661 = inttoptr i64 %2658 to ptr
+  %2662 = tail call ptr @memchr(ptr nonnull %2661, i32 0, i64 %2660), !noalias !3943
+  %2663 = icmp eq ptr %2662, null
+  br i1 %2663, label %inst_0x1cce1.i.i.i.i, label %inst_0x1c82.i.i.i.i
+
+inst_0x1cce1.i.i.i.i:                             ; preds = %inst_0x1c6b.i.i.i.i
+  tail call void @exit(i32 1) #15, !noalias !3943
+  unreachable
+
+inst_0x1c82.i.i.i.i:                              ; preds = %inst_0x1c6b.i.i.i.i
+  %2664 = load i16, ptr %424, align 1, !alias.scope !3947, !noalias !3950
+  %2665 = load i16, ptr %425, align 1, !alias.scope !3951, !noalias !3950
+  %2666 = zext i16 %2665 to i32
+  %2667 = zext i16 %2664 to i32
+  %2668 = add nuw nsw i32 %2666, %2667
+  %2669 = icmp samesign ult i32 %2668, 2049
+  br i1 %2669, label %inst_0x1c99.i.i.i.i, label %inst_0x1cce2.i.i.i.i
+
+inst_0x1cce2.i.i.i.i:                             ; preds = %inst_0x1c82.i.i.i.i
+  tail call void @exit(i32 1) #15, !noalias !3943
+  unreachable
+
+inst_0x1c99.i.i.i.i:                              ; preds = %inst_0x1c82.i.i.i.i
+  %2670 = tail call ptr @fopen(ptr nonnull %2661, ptr nonnull inttoptr (i64 9196 to ptr)), !noalias !3943
+  %2671 = icmp eq ptr %2670, null
+  br i1 %2671, label %inst_0x1cdf.i.i.i.i, label %inst_0x1040.i.i.i.i
+
+inst_0x1040.i.i.i.i:                              ; preds = %inst_0x1c99.i.i.i.i
+  %2672 = load i16, ptr %426, align 1, !alias.scope !3954, !noalias !3950
+  %2673 = zext i16 %2672 to i64
+  %2674 = load i16, ptr %427, align 1, !alias.scope !3957, !noalias !3950
+  %2675 = zext i16 %2674 to i64
+  %2676 = add nuw nsw i64 %2673, 52480
+  %2677 = inttoptr i64 %2676 to ptr
+  %2678 = tail call i64 @fread(ptr nonnull %2677, i64 1, i64 %2675, ptr nonnull %2670), !noalias !3943
+  %2679 = trunc i64 %2678 to i16
+  store i16 %2679, ptr %428, align 1, !alias.scope !3960, !noalias !3950
+  %2680 = tail call i32 @fclose(ptr nonnull %2670), !noalias !3943
+  br label %__block_stub_0.24.exit
+
+inst_0x1cdf.i.i.i.i:                              ; preds = %inst_0x1c99.i.i.i.i
+  store i16 0, ptr %429, align 1, !alias.scope !3963, !noalias !3950
+  br label %__block_stub_0.24.exit
+
+2681:                                             ; preds = %inst_0x1c1e.i.i.i
+  unreachable
+
+inst_0x1c22.i.i.i:                                ; preds = %2618
+  tail call void @exit(i32 1) #15, !noalias !3966
+  unreachable
+
+2682:                                             ; preds = %Handler_0x1d90.exit.i92
+  unreachable
+
+__block_stub_0.24.exit:                           ; preds = %2602, %2603, %2612, %sub_0x1d60.33.exit.i.i.i, %sub_0x1d30.34.exit.i.i.i, %sub_0x1ce0.35.exit.i.i.i, %inst_0x1040.i.i.i.i, %inst_0x1cdf.i.i.i.i
+  %2683 = load i64, ptr %5, align 1, !alias.scope !3967
+  %2684 = getelementptr inbounds nuw i8, ptr %4, i64 %2683
+  %2685 = load i16, ptr %2684, align 1, !alias.scope !3970
   %2686 = zext i16 %2685 to i32
-  store i32 %2686, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  br label %Handler_0x1d90.exit.i99
-
-2687:                                             ; preds = %__block_stub_0.15.exit
-  %2688 = or i32 %2532, %2491
-  %2689 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2690 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2691 = trunc i32 %2690 to i16
-  %2692 = getelementptr inbounds nuw i8, ptr %4, i64 %2689
-  store i16 %2691, ptr %2692, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2693 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2694 = zext i16 %2693 to i32
-  store i32 %2694, ptr %10, align 1, !alias.scope !3687
-  store i32 %2688, ptr %14, align 1, !alias.scope !3690
-  store i32 %60, ptr %58, align 1, !alias.scope !3693
-  %2695 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2696 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2697 = trunc i32 %2696 to i16
-  %2698 = getelementptr inbounds nuw i8, ptr %4, i64 %2695
-  store i16 %2697, ptr %2698, align 1, !alias.scope !3702
-  store i32 0, ptr %72, align 1, !alias.scope !3705
-  store i32 %2189, ptr %127, align 1, !alias.scope !3708
-  %2699 = or i32 %2483, %2348
-  store i32 %2699, ptr %134, align 1, !alias.scope !3729
-  store i8 %2486, ptr %333, align 1, !alias.scope !3732
-  store i8 %2393, ptr %338, align 1, !alias.scope !3735
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2700 = load i16, ptr %2488, align 1, !alias.scope !3720
-  %2701 = zext i16 %2700 to i32
-  store i32 %2701, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  br label %Handler_0x1d90.exit.i99
-
-2702:                                             ; preds = %__block_stub_0.15.exit
-  %2703 = xor i32 %2532, %2491
-  %2704 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2705 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2706 = trunc i32 %2705 to i16
-  %2707 = getelementptr inbounds nuw i8, ptr %4, i64 %2704
-  store i16 %2706, ptr %2707, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2708 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2709 = zext i16 %2708 to i32
-  store i32 %2709, ptr %10, align 1, !alias.scope !3687
-  store i32 %2532, ptr %14, align 1, !alias.scope !3690
-  store i32 %60, ptr %58, align 1, !alias.scope !3693
-  %2710 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2711 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2712 = trunc i32 %2711 to i16
-  %2713 = getelementptr inbounds nuw i8, ptr %4, i64 %2710
-  store i16 %2712, ptr %2713, align 1, !alias.scope !3702
-  store i32 0, ptr %72, align 1, !alias.scope !3705
-  store i32 %2189, ptr %127, align 1, !alias.scope !3708
-  store i32 1, ptr %128, align 1, !alias.scope !3711
-  %2714 = xor i32 %2483, %2348
-  store i32 %2714, ptr %134, align 1, !alias.scope !3729
-  store i8 %2486, ptr %333, align 1, !alias.scope !3732
-  store i8 %2393, ptr %338, align 1, !alias.scope !3735
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2715 = load i16, ptr %2488, align 1, !alias.scope !3720
-  %2716 = zext i16 %2715 to i32
-  store i32 %2716, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  br label %Handler_0x1d90.exit.i99
-
-2717:                                             ; preds = %__block_stub_0.15.exit
-  %2718 = and i32 %2532, 65535
-  %2719 = xor i32 %2718, 65535
-  %2720 = load i64, ptr %66, align 1, !alias.scope !3672
-  %2721 = load i32, ptr %68, align 1, !alias.scope !3675
-  %2722 = trunc i32 %2721 to i16
-  %2723 = getelementptr inbounds nuw i8, ptr %4, i64 %2720
-  store i16 %2722, ptr %2723, align 1, !alias.scope !3678
-  store i32 %75, ptr %73, align 1, !alias.scope !3681
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  %2724 = load i16, ptr %2488, align 1, !alias.scope !3684
-  %2725 = zext i16 %2724 to i32
-  store i32 %2725, ptr %10, align 1, !alias.scope !3687
-  store i32 %2718, ptr %14, align 1, !alias.scope !3690
-  store i32 %60, ptr %58, align 1, !alias.scope !3693
-  %2726 = load i64, ptr %66, align 1, !alias.scope !3696
-  %2727 = load i32, ptr %68, align 1, !alias.scope !3699
-  %2728 = trunc i32 %2727 to i16
-  %2729 = getelementptr inbounds nuw i8, ptr %4, i64 %2726
-  store i16 %2728, ptr %2729, align 1, !alias.scope !3702
-  store i32 0, ptr %72, align 1, !alias.scope !3705
-  store i32 %2189, ptr %127, align 1, !alias.scope !3708
-  store i32 1, ptr %128, align 1, !alias.scope !3711
-  %2730 = and i32 %2483, 65535
-  %2731 = xor i32 %2730, 65535
-  store i32 %2731, ptr %134, align 1, !alias.scope !3729
-  store i8 %2486, ptr %333, align 1, !alias.scope !3732
-  store i8 %2393, ptr %338, align 1, !alias.scope !3735
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2732 = load i16, ptr %2488, align 1, !alias.scope !3720
-  %2733 = zext i16 %2732 to i32
-  store i32 %2733, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  br label %Handler_0x1d90.exit.i99
-
-2734:                                             ; preds = %2606, %2620
-  %2735 = phi i32 [ %2483, %2606 ], [ %2622, %2620 ]
-  store i32 %2735, ptr %134, align 1, !alias.scope !3729
-  store i8 %2486, ptr %333, align 1, !alias.scope !3732
-  store i8 %2393, ptr %338, align 1, !alias.scope !3735
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2736 = load i16, ptr %2488, align 1, !alias.scope !3720
-  %2737 = zext i16 %2736 to i32
-  store i32 %2737, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  switch i8 %2545, label %2738 [
-    i8 0, label %Handler_0x1d90.exit.i99
-    i8 1, label %2744
+  store i32 %2686, ptr %10, align 1, !alias.scope !3973
+  store i32 4, ptr %11, align 1, !alias.scope !3976
+  %2687 = load i32, ptr %12, align 1, !alias.scope !3979
+  %2688 = load i32, ptr %14, align 1, !alias.scope !3982
+  %2689 = zext i32 %2688 to i64
+  %2690 = load i64, ptr %17, align 1, !alias.scope !3985
+  %2691 = add i64 %2690, -6368
+  %2692 = tail call i64 @llvm.fshl.i64(i64 %2691, i64 %2691, i64 60)
+  switch i64 %2692, label %2728 [
+    i64 0, label %2693
+    i64 1, label %2695
+    i64 2, label %2697
+    i64 3, label %2699
+    i64 4, label %2701
+    i64 5, label %2703
+    i64 6, label %2706
+    i64 7, label %2717
   ]
 
-2738:                                             ; preds = %2734
-  %2739 = zext i32 %2607 to i64
-  %2740 = add nsw i32 %2544, -1
-  %2741 = zext nneg i32 %2740 to i64
-  %2742 = shl nuw nsw i64 %2739, %2741
-  %2743 = trunc i64 %2742 to i32
-  br label %2744
+2693:                                             ; preds = %__block_stub_0.24.exit
+  %2694 = add i32 %2688, %2687
+  br label %Handler_0x1a30.exit.i94
 
-2744:                                             ; preds = %2738, %2734
-  %2745 = phi i32 [ %2743, %2738 ], [ %2607, %2734 ]
-  %2746 = shl i32 %2745, 1
-  br label %Handler_0x1d90.exit.i99
+2695:                                             ; preds = %__block_stub_0.24.exit
+  %2696 = sub i32 %2688, %2687
+  br label %Handler_0x1a30.exit.i94
 
-2747:                                             ; preds = %2623, %2631, %2633
-  %2748 = phi i32 [ %2639, %2633 ], [ %2483, %2623 ], [ %2632, %2631 ]
-  store i32 %2748, ptr %134, align 1, !alias.scope !3729
-  store i8 %2486, ptr %333, align 1, !alias.scope !3732
-  store i8 %2393, ptr %338, align 1, !alias.scope !3735
-  store i16 %2341, ptr %387, align 1, !alias.scope !3717
-  %2749 = load i16, ptr %2488, align 1, !alias.scope !3720
-  %2750 = zext i16 %2749 to i32
-  store i32 %2750, ptr %10, align 1, !alias.scope !3723
-  store i32 4, ptr %11, align 1, !alias.scope !3726
-  switch i8 %2561, label %2753 [
-    i8 0, label %Handler_0x1d90.exit.i99
-    i8 1, label %2751
+2697:                                             ; preds = %__block_stub_0.24.exit
+  %2698 = and i32 %2688, %2687
+  br label %Handler_0x1a30.exit.i94
+
+2699:                                             ; preds = %__block_stub_0.24.exit
+  %2700 = or i32 %2688, %2687
+  br label %Handler_0x1a30.exit.i94
+
+2701:                                             ; preds = %__block_stub_0.24.exit
+  %2702 = xor i32 %2688, %2687
+  br label %Handler_0x1a30.exit.i94
+
+2703:                                             ; preds = %__block_stub_0.24.exit
+  %2704 = and i32 %2688, 65535
+  %2705 = xor i32 %2704, 65535
+  br label %Handler_0x1a30.exit.i94
+
+2706:                                             ; preds = %__block_stub_0.24.exit
+  %2707 = and i32 %2687, 15
+  %2708 = trunc nuw nsw i32 %2707 to i8
+  switch i8 %2708, label %2709 [
+    i8 0, label %Handler_0x1a30.exit.i94
+    i8 1, label %2714
   ]
 
-2751:                                             ; preds = %2747
-  %2752 = lshr i32 %2624, 1
-  br label %Handler_0x1d90.exit.i99
+2709:                                             ; preds = %2706
+  %2710 = add nsw i32 %2707, -1
+  %2711 = zext nneg i32 %2710 to i64
+  %2712 = shl nuw nsw i64 %2689, %2711
+  %2713 = trunc i64 %2712 to i32
+  br label %2714
 
-2753:                                             ; preds = %2747
-  %2754 = zext i32 %2624 to i64
-  %2755 = add nsw i32 %2560, -1
-  %2756 = zext nneg i32 %2755 to i64
-  %2757 = lshr i64 %2754, %2756
-  %2758 = lshr i64 %2757, 1
-  %2759 = trunc nuw nsw i64 %2758 to i32
-  br label %Handler_0x1d90.exit.i99
+2714:                                             ; preds = %2709, %2706
+  %2715 = phi i32 [ %2713, %2709 ], [ %2688, %2706 ]
+  %2716 = shl i32 %2715, 1
+  br label %Handler_0x1a30.exit.i94
 
-Handler_0x1d90.exit.i99:                          ; preds = %2640, %2656, %2672, %2687, %2702, %2717, %2734, %2744, %2747, %2751, %2753
-  %2760 = phi i32 [ %2748, %2751 ], [ %2651, %2640 ], [ %2667, %2656 ], [ %2684, %2672 ], [ %2699, %2687 ], [ %2714, %2702 ], [ %2731, %2717 ], [ %2735, %2734 ], [ %2735, %2744 ], [ %2748, %2747 ], [ %2748, %2753 ]
-  %2761 = phi i32 [ %2752, %2751 ], [ %2655, %2640 ], [ %2671, %2656 ], [ %2673, %2672 ], [ %2688, %2687 ], [ %2703, %2702 ], [ %2719, %2717 ], [ %2607, %2734 ], [ %2746, %2744 ], [ %2624, %2747 ], [ %2759, %2753 ]
-  store i32 %2761, ptr %14, align 1, !alias.scope !3738
-  store i32 %60, ptr %58, align 1, !alias.scope !3741
-  %2762 = load i64, ptr %66, align 1, !alias.scope !3744
-  %2763 = load i32, ptr %68, align 1, !alias.scope !3747
-  %2764 = trunc i32 %2763 to i16
-  %2765 = getelementptr inbounds nuw i8, ptr %4, i64 %2762
-  store i16 %2764, ptr %2765, align 1, !alias.scope !3750
-  store i32 0, ptr %72, align 1, !alias.scope !3753
-  store i32 %2189, ptr %127, align 1, !alias.scope !3756
-  store i32 217, ptr %128, align 1, !alias.scope !3759
-  store i32 %1011, ptr %129, align 1, !alias.scope !3762
-  %2766 = zext i32 %2760 to i64
-  %2767 = load i64, ptr %392, align 1, !alias.scope !3765
-  %2768 = add i64 %2767, -6368
-  %2769 = tail call i64 @llvm.fshl.i64(i64 %2768, i64 %2768, i64 60)
-  switch i64 %2769, label %2805 [
-    i64 0, label %2770
-    i64 1, label %2772
-    i64 2, label %2774
-    i64 3, label %2776
-    i64 4, label %2778
-    i64 5, label %2780
-    i64 6, label %2783
-    i64 7, label %2794
+2717:                                             ; preds = %__block_stub_0.24.exit
+  %2718 = and i32 %2687, 15
+  %2719 = trunc nuw nsw i32 %2718 to i8
+  switch i8 %2719, label %2722 [
+    i8 0, label %Handler_0x1a30.exit.i94
+    i8 1, label %2720
   ]
 
-2770:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2771 = add i32 %2760, %2348
-  br label %__block_stub_0.9.exit
+2720:                                             ; preds = %2717
+  %2721 = lshr i32 %2688, 1
+  br label %Handler_0x1a30.exit.i94
 
-2772:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2773 = sub i32 %2760, %2348
-  br label %__block_stub_0.9.exit
+2722:                                             ; preds = %2717
+  %2723 = add nsw i32 %2718, -1
+  %2724 = zext nneg i32 %2723 to i64
+  %2725 = lshr i64 %2689, %2724
+  %2726 = lshr i64 %2725, 1
+  %2727 = trunc nuw nsw i64 %2726 to i32
+  br label %Handler_0x1a30.exit.i94
 
-2774:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2775 = and i32 %2760, %2348
-  br label %__block_stub_0.9.exit
-
-2776:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2777 = or i32 %2760, %2348
-  br label %__block_stub_0.9.exit
-
-2778:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2779 = xor i32 %2760, %2348
-  br label %__block_stub_0.9.exit
-
-2780:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2781 = and i32 %2760, 65535
-  %2782 = xor i32 %2781, 65535
-  br label %__block_stub_0.9.exit
-
-2783:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2784 = and i32 %2348, 15
-  %2785 = trunc nuw nsw i32 %2784 to i8
-  switch i8 %2785, label %2786 [
-    i8 0, label %__block_stub_0.9.exit
-    i8 1, label %2791
-  ]
-
-2786:                                             ; preds = %2783
-  %2787 = add nsw i32 %2784, -1
-  %2788 = zext nneg i32 %2787 to i64
-  %2789 = shl nuw nsw i64 %2766, %2788
-  %2790 = trunc i64 %2789 to i32
-  br label %2791
-
-2791:                                             ; preds = %2786, %2783
-  %2792 = phi i32 [ %2790, %2786 ], [ %2760, %2783 ]
-  %2793 = shl i32 %2792, 1
-  br label %__block_stub_0.9.exit
-
-2794:                                             ; preds = %Handler_0x1d90.exit.i99
-  %2795 = and i32 %2348, 15
-  %2796 = trunc nuw nsw i32 %2795 to i8
-  switch i8 %2796, label %2799 [
-    i8 0, label %__block_stub_0.9.exit
-    i8 1, label %2797
-  ]
-
-2797:                                             ; preds = %2794
-  %2798 = lshr i32 %2760, 1
-  br label %__block_stub_0.9.exit
-
-2799:                                             ; preds = %2794
-  %2800 = add nsw i32 %2795, -1
-  %2801 = zext nneg i32 %2800 to i64
-  %2802 = lshr i64 %2766, %2801
-  %2803 = lshr i64 %2802, 1
-  %2804 = trunc nuw nsw i64 %2803 to i32
-  br label %__block_stub_0.9.exit
-
-2805:                                             ; preds = %Handler_0x1d90.exit.i99
+2728:                                             ; preds = %__block_stub_0.24.exit
   unreachable
 
-__block_stub_0.9.exit:                            ; preds = %2770, %2772, %2774, %2776, %2778, %2780, %2783, %2791, %2794, %2797, %2799
-  %2806 = phi i32 [ %2798, %2797 ], [ %2771, %2770 ], [ %2773, %2772 ], [ %2775, %2774 ], [ %2777, %2776 ], [ %2779, %2778 ], [ %2782, %2780 ], [ %2760, %2783 ], [ %2793, %2791 ], [ %2760, %2794 ], [ %2804, %2799 ]
-  store i32 %2806, ptr %134, align 1, !alias.scope !3768
-  store i8 %2486, ptr %333, align 1, !alias.scope !3771
-  store i8 %2393, ptr %338, align 1, !alias.scope !3774
-  store i8 %2396, ptr %408, align 1, !alias.scope !3777
-  store i32 %75, ptr %73, align 1, !alias.scope !3780
-  store i16 7, ptr %0, align 2, !alias.scope !2583
-  store i16 7, ptr %1, align 2, !alias.scope !2583
-  store i16 226, ptr %2, align 2, !alias.scope !2583
-  store i16 3, ptr %3, align 2, !alias.scope !2583
-  store i16 39, ptr %4, align 2, !alias.scope !2583
-  %2807 = load i16, ptr %2488, align 1, !alias.scope !3783
-  %2808 = zext i16 %2807 to i32
-  store i32 %2808, ptr %10, align 1, !alias.scope !3786
-  %2809 = zext i32 %2761 to i64
-  switch i64 %2495, label %2845 [
-    i64 0, label %2810
-    i64 1, label %2812
-    i64 2, label %2814
-    i64 3, label %2816
-    i64 4, label %2818
-    i64 5, label %2820
-    i64 6, label %2823
-    i64 7, label %2834
+Handler_0x1a30.exit.i94:                          ; preds = %2722, %2720, %2717, %2714, %2706, %2703, %2701, %2699, %2697, %2695, %2693
+  %2729 = phi i32 [ %2721, %2720 ], [ %2694, %2693 ], [ %2696, %2695 ], [ %2698, %2697 ], [ %2700, %2699 ], [ %2702, %2701 ], [ %2705, %2703 ], [ %2688, %2706 ], [ %2716, %2714 ], [ %2688, %2717 ], [ %2727, %2722 ]
+  store i32 %2729, ptr %14, align 1, !alias.scope !3988
+  %2730 = load i32, ptr %58, align 1, !alias.scope !3991
+  %2731 = and i32 %2730, 255
+  store i32 %2731, ptr %58, align 1, !alias.scope !3994
+  %2732 = load i32, ptr %61, align 1, !alias.scope !3997
+  %2733 = load i32, ptr %63, align 1, !alias.scope !4000
+  %2734 = icmp ugt i32 %2732, %2733
+  br i1 %2734, label %inst_0x1dba.i.i97, label %Handler_0x1d90.exit.i95
+
+inst_0x1dba.i.i97:                                ; preds = %Handler_0x1a30.exit.i94
+  tail call void @exit(i32 1) #15, !noalias !4003
+  unreachable
+
+Handler_0x1d90.exit.i95:                          ; preds = %Handler_0x1a30.exit.i94
+  %2735 = load i64, ptr %66, align 1, !alias.scope !4006
+  %2736 = load i32, ptr %68, align 1, !alias.scope !4009
+  %2737 = trunc i32 %2736 to i16
+  %2738 = getelementptr inbounds nuw i8, ptr %4, i64 %2735
+  store i16 %2737, ptr %2738, align 1, !alias.scope !4012
+  %2739 = load i16, ptr %414, align 1, !alias.scope !4015
+  %2740 = zext i16 %2739 to i32
+  %2741 = load i32, ptr %73, align 1, !alias.scope !4018
+  %2742 = load i32, ptr %129, align 1, !alias.scope !4021
+  %2743 = and i32 %2742, 255
+  %2744 = load i32, ptr %132, align 1, !alias.scope !4024
+  %2745 = load i32, ptr %134, align 1, !alias.scope !4027
+  %2746 = zext i32 %2745 to i64
+  switch i64 %2692, label %2782 [
+    i64 0, label %2747
+    i64 1, label %2749
+    i64 2, label %2751
+    i64 3, label %2753
+    i64 4, label %2755
+    i64 5, label %2757
+    i64 6, label %2760
+    i64 7, label %2771
   ]
 
-2810:                                             ; preds = %__block_stub_0.9.exit
-  %2811 = add i32 %2761, %2491
-  br label %Handler_0x1d90.exit.i103
+2747:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2748 = add i32 %2745, %2744
+  br label %__block_stub_0.13.exit
 
-2812:                                             ; preds = %__block_stub_0.9.exit
-  %2813 = sub i32 %2761, %2491
-  br label %Handler_0x1d90.exit.i103
+2749:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2750 = sub i32 %2745, %2744
+  br label %__block_stub_0.13.exit
 
-2814:                                             ; preds = %__block_stub_0.9.exit
-  %2815 = and i32 %2761, %2491
-  br label %Handler_0x1d90.exit.i103
+2751:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2752 = and i32 %2745, %2744
+  br label %__block_stub_0.13.exit
 
-2816:                                             ; preds = %__block_stub_0.9.exit
-  %2817 = or i32 %2761, %2491
-  br label %Handler_0x1d90.exit.i103
+2753:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2754 = or i32 %2745, %2744
+  br label %__block_stub_0.13.exit
 
-2818:                                             ; preds = %__block_stub_0.9.exit
-  %2819 = xor i32 %2761, %2491
-  br label %Handler_0x1d90.exit.i103
+2755:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2756 = xor i32 %2745, %2744
+  br label %__block_stub_0.13.exit
 
-2820:                                             ; preds = %__block_stub_0.9.exit
-  %2821 = and i32 %2761, 65535
-  %2822 = xor i32 %2821, 65535
-  br label %Handler_0x1d90.exit.i103
+2757:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2758 = and i32 %2745, 65535
+  %2759 = xor i32 %2758, 65535
+  br label %__block_stub_0.13.exit
 
-2823:                                             ; preds = %__block_stub_0.9.exit
-  %2824 = and i32 %2491, 15
-  %2825 = trunc nuw nsw i32 %2824 to i8
-  switch i8 %2825, label %2826 [
-    i8 0, label %Handler_0x1d90.exit.i103
-    i8 1, label %2831
+2760:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2761 = and i32 %2744, 15
+  %2762 = trunc nuw nsw i32 %2761 to i8
+  switch i8 %2762, label %2763 [
+    i8 0, label %__block_stub_0.13.exit
+    i8 1, label %2768
   ]
 
-2826:                                             ; preds = %2823
-  %2827 = add nsw i32 %2824, -1
+2763:                                             ; preds = %2760
+  %2764 = add nsw i32 %2761, -1
+  %2765 = zext nneg i32 %2764 to i64
+  %2766 = shl nuw nsw i64 %2746, %2765
+  %2767 = trunc i64 %2766 to i32
+  br label %2768
+
+2768:                                             ; preds = %2763, %2760
+  %2769 = phi i32 [ %2767, %2763 ], [ %2745, %2760 ]
+  %2770 = shl i32 %2769, 1
+  br label %__block_stub_0.13.exit
+
+2771:                                             ; preds = %Handler_0x1d90.exit.i95
+  %2772 = and i32 %2744, 15
+  %2773 = trunc nuw nsw i32 %2772 to i8
+  switch i8 %2773, label %2776 [
+    i8 0, label %__block_stub_0.13.exit
+    i8 1, label %2774
+  ]
+
+2774:                                             ; preds = %2771
+  %2775 = lshr i32 %2745, 1
+  br label %__block_stub_0.13.exit
+
+2776:                                             ; preds = %2771
+  %2777 = add nsw i32 %2772, -1
+  %2778 = zext nneg i32 %2777 to i64
+  %2779 = lshr i64 %2746, %2778
+  %2780 = lshr i64 %2779, 1
+  %2781 = trunc nuw nsw i64 %2780 to i32
+  br label %__block_stub_0.13.exit
+
+2782:                                             ; preds = %Handler_0x1d90.exit.i95
+  unreachable
+
+__block_stub_0.13.exit:                           ; preds = %2747, %2749, %2751, %2753, %2755, %2757, %2760, %2768, %2771, %2774, %2776
+  %2783 = phi i32 [ %2775, %2774 ], [ %2748, %2747 ], [ %2750, %2749 ], [ %2752, %2751 ], [ %2754, %2753 ], [ %2756, %2755 ], [ %2759, %2757 ], [ %2745, %2760 ], [ %2770, %2768 ], [ %2745, %2771 ], [ %2781, %2776 ]
+  %2784 = and i32 %2741, 255
+  %2785 = load i32, ptr %407, align 1
+  %2786 = lshr i32 %2785, 15
+  %2787 = trunc i32 %2786 to i8
+  %2788 = and i8 %2787, 1
+  %2789 = lshr i32 %2785, 16
+  %2790 = trunc i32 %2789 to i8
+  %2791 = and i8 %2790, 1
+  %2792 = load i32, ptr %76, align 1, !alias.scope !4030
+  %2793 = trunc i32 %2792 to i16
+  store i16 %2793, ptr %387, align 1, !alias.scope !4033
+  %2794 = load i16, ptr %2684, align 1, !alias.scope !4036
+  %2795 = zext i16 %2794 to i32
+  store i32 %2795, ptr %10, align 1, !alias.scope !4039
+  store i32 4, ptr %11, align 1, !alias.scope !4042
+  %2796 = zext i32 %2729 to i64
+  switch i64 %2692, label %2832 [
+    i64 0, label %2797
+    i64 1, label %2799
+    i64 2, label %2801
+    i64 3, label %2803
+    i64 4, label %2805
+    i64 5, label %2807
+    i64 6, label %2810
+    i64 7, label %2821
+  ]
+
+2797:                                             ; preds = %__block_stub_0.13.exit
+  %2798 = add i32 %2729, %2687
+  br label %Handler_0x1d90.exit.i99
+
+2799:                                             ; preds = %__block_stub_0.13.exit
+  %2800 = sub i32 %2729, %2687
+  br label %Handler_0x1d90.exit.i99
+
+2801:                                             ; preds = %__block_stub_0.13.exit
+  %2802 = and i32 %2729, %2687
+  br label %Handler_0x1d90.exit.i99
+
+2803:                                             ; preds = %__block_stub_0.13.exit
+  %2804 = or i32 %2729, %2687
+  br label %Handler_0x1d90.exit.i99
+
+2805:                                             ; preds = %__block_stub_0.13.exit
+  %2806 = xor i32 %2729, %2687
+  br label %Handler_0x1d90.exit.i99
+
+2807:                                             ; preds = %__block_stub_0.13.exit
+  %2808 = and i32 %2729, 65535
+  %2809 = xor i32 %2808, 65535
+  br label %Handler_0x1d90.exit.i99
+
+2810:                                             ; preds = %__block_stub_0.13.exit
+  %2811 = and i32 %2687, 15
+  %2812 = trunc nuw nsw i32 %2811 to i8
+  switch i8 %2812, label %2813 [
+    i8 0, label %Handler_0x1d90.exit.i99
+    i8 1, label %2818
+  ]
+
+2813:                                             ; preds = %2810
+  %2814 = add nsw i32 %2811, -1
+  %2815 = zext nneg i32 %2814 to i64
+  %2816 = shl nuw nsw i64 %2796, %2815
+  %2817 = trunc i64 %2816 to i32
+  br label %2818
+
+2818:                                             ; preds = %2813, %2810
+  %2819 = phi i32 [ %2817, %2813 ], [ %2729, %2810 ]
+  %2820 = shl i32 %2819, 1
+  br label %Handler_0x1d90.exit.i99
+
+2821:                                             ; preds = %__block_stub_0.13.exit
+  %2822 = and i32 %2687, 15
+  %2823 = trunc nuw nsw i32 %2822 to i8
+  switch i8 %2823, label %2826 [
+    i8 0, label %Handler_0x1d90.exit.i99
+    i8 1, label %2824
+  ]
+
+2824:                                             ; preds = %2821
+  %2825 = lshr i32 %2729, 1
+  br label %Handler_0x1d90.exit.i99
+
+2826:                                             ; preds = %2821
+  %2827 = add nsw i32 %2822, -1
   %2828 = zext nneg i32 %2827 to i64
-  %2829 = shl nuw nsw i64 %2809, %2828
-  %2830 = trunc i64 %2829 to i32
-  br label %2831
+  %2829 = lshr i64 %2796, %2828
+  %2830 = lshr i64 %2829, 1
+  %2831 = trunc nuw nsw i64 %2830 to i32
+  br label %Handler_0x1d90.exit.i99
 
-2831:                                             ; preds = %2826, %2823
-  %2832 = phi i32 [ %2830, %2826 ], [ %2761, %2823 ]
-  %2833 = shl i32 %2832, 1
+2832:                                             ; preds = %__block_stub_0.13.exit
+  unreachable
+
+Handler_0x1d90.exit.i99:                          ; preds = %2797, %2799, %2801, %2803, %2805, %2807, %2810, %2818, %2821, %2824, %2826
+  %2833 = phi i32 [ %2825, %2824 ], [ %2798, %2797 ], [ %2800, %2799 ], [ %2802, %2801 ], [ %2804, %2803 ], [ %2806, %2805 ], [ %2809, %2807 ], [ %2729, %2810 ], [ %2820, %2818 ], [ %2729, %2821 ], [ %2831, %2826 ]
+  store i32 %2833, ptr %14, align 1, !alias.scope !4045
+  store i32 %2731, ptr %58, align 1, !alias.scope !4048
+  %2834 = load i64, ptr %66, align 1, !alias.scope !4051
+  %2835 = load i32, ptr %68, align 1, !alias.scope !4054
+  %2836 = trunc i32 %2835 to i16
+  %2837 = getelementptr inbounds nuw i8, ptr %4, i64 %2834
+  store i16 %2836, ptr %2837, align 1, !alias.scope !4057
+  store i32 0, ptr %72, align 1, !alias.scope !4060
+  store i32 %2740, ptr %127, align 1, !alias.scope !4063
+  store i32 217, ptr %128, align 1, !alias.scope !4066
+  store i32 %2743, ptr %129, align 1, !alias.scope !4069
+  %2838 = zext i32 %2783 to i64
+  %2839 = load i64, ptr %392, align 1, !alias.scope !4072
+  %2840 = add i64 %2839, -6368
+  %2841 = tail call i64 @llvm.fshl.i64(i64 %2840, i64 %2840, i64 60)
+  switch i64 %2841, label %2877 [
+    i64 0, label %2842
+    i64 1, label %2844
+    i64 2, label %2846
+    i64 3, label %2848
+    i64 4, label %2850
+    i64 5, label %2852
+    i64 6, label %2855
+    i64 7, label %2866
+  ]
+
+2842:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2843 = add i32 %2783, %2744
+  br label %__block_stub_0.9.exit
+
+2844:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2845 = sub i32 %2783, %2744
+  br label %__block_stub_0.9.exit
+
+2846:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2847 = and i32 %2783, %2744
+  br label %__block_stub_0.9.exit
+
+2848:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2849 = or i32 %2783, %2744
+  br label %__block_stub_0.9.exit
+
+2850:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2851 = xor i32 %2783, %2744
+  br label %__block_stub_0.9.exit
+
+2852:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2853 = and i32 %2783, 65535
+  %2854 = xor i32 %2853, 65535
+  br label %__block_stub_0.9.exit
+
+2855:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2856 = and i32 %2744, 15
+  %2857 = trunc nuw nsw i32 %2856 to i8
+  switch i8 %2857, label %2858 [
+    i8 0, label %__block_stub_0.9.exit
+    i8 1, label %2863
+  ]
+
+2858:                                             ; preds = %2855
+  %2859 = add nsw i32 %2856, -1
+  %2860 = zext nneg i32 %2859 to i64
+  %2861 = shl nuw nsw i64 %2838, %2860
+  %2862 = trunc i64 %2861 to i32
+  br label %2863
+
+2863:                                             ; preds = %2858, %2855
+  %2864 = phi i32 [ %2862, %2858 ], [ %2783, %2855 ]
+  %2865 = shl i32 %2864, 1
+  br label %__block_stub_0.9.exit
+
+2866:                                             ; preds = %Handler_0x1d90.exit.i99
+  %2867 = and i32 %2744, 15
+  %2868 = trunc nuw nsw i32 %2867 to i8
+  switch i8 %2868, label %2871 [
+    i8 0, label %__block_stub_0.9.exit
+    i8 1, label %2869
+  ]
+
+2869:                                             ; preds = %2866
+  %2870 = lshr i32 %2783, 1
+  br label %__block_stub_0.9.exit
+
+2871:                                             ; preds = %2866
+  %2872 = add nsw i32 %2867, -1
+  %2873 = zext nneg i32 %2872 to i64
+  %2874 = lshr i64 %2838, %2873
+  %2875 = lshr i64 %2874, 1
+  %2876 = trunc nuw nsw i64 %2875 to i32
+  br label %__block_stub_0.9.exit
+
+2877:                                             ; preds = %Handler_0x1d90.exit.i99
+  unreachable
+
+__block_stub_0.9.exit:                            ; preds = %2842, %2844, %2846, %2848, %2850, %2852, %2855, %2863, %2866, %2869, %2871
+  %2878 = phi i32 [ %2870, %2869 ], [ %2843, %2842 ], [ %2845, %2844 ], [ %2847, %2846 ], [ %2849, %2848 ], [ %2851, %2850 ], [ %2854, %2852 ], [ %2783, %2855 ], [ %2865, %2863 ], [ %2783, %2866 ], [ %2876, %2871 ]
+  store i32 %2878, ptr %134, align 1, !alias.scope !4075
+  %2879 = and i32 %2785, 65535
+  %2880 = icmp eq i32 %2879, 0
+  %2881 = zext i1 %2880 to i8
+  store i8 %2881, ptr %333, align 1, !alias.scope !4078
+  store i8 %2788, ptr %338, align 1, !alias.scope !4081
+  store i8 %2791, ptr %408, align 1, !alias.scope !4084
+  store i32 %2784, ptr %73, align 1, !alias.scope !4087
+  store i16 7, ptr %0, align 2, !alias.scope !2745
+  store i16 7, ptr %1, align 2, !alias.scope !2745
+  store i16 226, ptr %2, align 2, !alias.scope !2745
+  store i16 3, ptr %3, align 2, !alias.scope !2745
+  store i16 39, ptr %4, align 2, !alias.scope !2745
+  %2882 = load i16, ptr %2684, align 1, !alias.scope !4090
+  %2883 = zext i16 %2882 to i32
+  store i32 %2883, ptr %10, align 1, !alias.scope !4093
+  %2884 = zext i32 %2833 to i64
+  switch i64 %2692, label %2920 [
+    i64 0, label %2885
+    i64 1, label %2887
+    i64 2, label %2889
+    i64 3, label %2891
+    i64 4, label %2893
+    i64 5, label %2895
+    i64 6, label %2898
+    i64 7, label %2909
+  ]
+
+2885:                                             ; preds = %__block_stub_0.9.exit
+  %2886 = add i32 %2833, %2687
   br label %Handler_0x1d90.exit.i103
 
-2834:                                             ; preds = %__block_stub_0.9.exit
-  %2835 = and i32 %2491, 15
-  %2836 = trunc nuw nsw i32 %2835 to i8
-  switch i8 %2836, label %2839 [
+2887:                                             ; preds = %__block_stub_0.9.exit
+  %2888 = sub i32 %2833, %2687
+  br label %Handler_0x1d90.exit.i103
+
+2889:                                             ; preds = %__block_stub_0.9.exit
+  %2890 = and i32 %2833, %2687
+  br label %Handler_0x1d90.exit.i103
+
+2891:                                             ; preds = %__block_stub_0.9.exit
+  %2892 = or i32 %2833, %2687
+  br label %Handler_0x1d90.exit.i103
+
+2893:                                             ; preds = %__block_stub_0.9.exit
+  %2894 = xor i32 %2833, %2687
+  br label %Handler_0x1d90.exit.i103
+
+2895:                                             ; preds = %__block_stub_0.9.exit
+  %2896 = and i32 %2833, 65535
+  %2897 = xor i32 %2896, 65535
+  br label %Handler_0x1d90.exit.i103
+
+2898:                                             ; preds = %__block_stub_0.9.exit
+  %2899 = and i32 %2687, 15
+  %2900 = trunc nuw nsw i32 %2899 to i8
+  switch i8 %2900, label %2901 [
     i8 0, label %Handler_0x1d90.exit.i103
-    i8 1, label %2837
+    i8 1, label %2906
   ]
 
-2837:                                             ; preds = %2834
-  %2838 = lshr i32 %2761, 1
+2901:                                             ; preds = %2898
+  %2902 = add nsw i32 %2899, -1
+  %2903 = zext nneg i32 %2902 to i64
+  %2904 = shl nuw nsw i64 %2884, %2903
+  %2905 = trunc i64 %2904 to i32
+  br label %2906
+
+2906:                                             ; preds = %2901, %2898
+  %2907 = phi i32 [ %2905, %2901 ], [ %2833, %2898 ]
+  %2908 = shl i32 %2907, 1
   br label %Handler_0x1d90.exit.i103
 
-2839:                                             ; preds = %2834
-  %2840 = add nsw i32 %2835, -1
-  %2841 = zext nneg i32 %2840 to i64
-  %2842 = lshr i64 %2809, %2841
-  %2843 = lshr i64 %2842, 1
-  %2844 = trunc nuw nsw i64 %2843 to i32
-  br label %Handler_0x1d90.exit.i103
-
-2845:                                             ; preds = %__block_stub_0.9.exit
-  unreachable
-
-Handler_0x1d90.exit.i103:                         ; preds = %2810, %2812, %2814, %2816, %2818, %2820, %2823, %2831, %2834, %2837, %2839
-  %2846 = phi i32 [ %2838, %2837 ], [ %2811, %2810 ], [ %2813, %2812 ], [ %2815, %2814 ], [ %2817, %2816 ], [ %2819, %2818 ], [ %2822, %2820 ], [ %2761, %2823 ], [ %2833, %2831 ], [ %2761, %2834 ], [ %2844, %2839 ]
-  %2847 = load i64, ptr %66, align 1, !alias.scope !3789
-  %2848 = load i32, ptr %68, align 1, !alias.scope !3792
-  %2849 = trunc i32 %2848 to i16
-  %2850 = getelementptr inbounds nuw i8, ptr %4, i64 %2847
-  store i16 %2849, ptr %2850, align 1, !alias.scope !3795
-  %2851 = load i64, ptr %421, align 1, !alias.scope !3798
-  %2852 = add i64 %2851, -6496
-  %2853 = tail call i64 @llvm.fshl.i64(i64 %2852, i64 %2852, i64 60)
-  switch i64 %2853, label %2875 [
-    i64 0, label %2854
-    i64 1, label %2857
-    i64 2, label %2861
-    i64 3, label %2864
-    i64 4, label %2868
-    i64 5, label %2871
+2909:                                             ; preds = %__block_stub_0.9.exit
+  %2910 = and i32 %2687, 15
+  %2911 = trunc nuw nsw i32 %2910 to i8
+  switch i8 %2911, label %2914 [
+    i8 0, label %Handler_0x1d90.exit.i103
+    i8 1, label %2912
   ]
 
-2854:                                             ; preds = %Handler_0x1d90.exit.i103
-  %2855 = load i8, ptr %424, align 1, !alias.scope !3801
-  %2856 = zext i8 %2855 to i32
-  br label %Handler_0x1a90.exit.i
+2912:                                             ; preds = %2909
+  %2913 = lshr i32 %2833, 1
+  br label %Handler_0x1d90.exit.i103
 
-2857:                                             ; preds = %Handler_0x1d90.exit.i103
-  %2858 = load i8, ptr %424, align 1, !alias.scope !3804
-  %2859 = icmp eq i8 %2858, 0
-  %2860 = zext i1 %2859 to i32
-  br label %Handler_0x1a90.exit.i
+2914:                                             ; preds = %2909
+  %2915 = add nsw i32 %2910, -1
+  %2916 = zext nneg i32 %2915 to i64
+  %2917 = lshr i64 %2884, %2916
+  %2918 = lshr i64 %2917, 1
+  %2919 = trunc nuw nsw i64 %2918 to i32
+  br label %Handler_0x1d90.exit.i103
 
-2861:                                             ; preds = %Handler_0x1d90.exit.i103
-  %2862 = load i8, ptr %423, align 1, !alias.scope !3807
-  %2863 = zext i8 %2862 to i32
-  br label %Handler_0x1a90.exit.i
-
-2864:                                             ; preds = %Handler_0x1d90.exit.i103
-  %2865 = load i8, ptr %423, align 1, !alias.scope !3810
-  %2866 = icmp eq i8 %2865, 0
-  %2867 = zext i1 %2866 to i32
-  br label %Handler_0x1a90.exit.i
-
-2868:                                             ; preds = %Handler_0x1d90.exit.i103
-  %2869 = load i8, ptr %422, align 1, !alias.scope !3813
-  %2870 = zext i8 %2869 to i32
-  br label %Handler_0x1a90.exit.i
-
-2871:                                             ; preds = %Handler_0x1d90.exit.i103
-  %2872 = load i8, ptr %422, align 1, !alias.scope !3816
-  %2873 = icmp eq i8 %2872, 0
-  %2874 = zext i1 %2873 to i32
-  br label %Handler_0x1a90.exit.i
-
-2875:                                             ; preds = %Handler_0x1d90.exit.i103
+2920:                                             ; preds = %__block_stub_0.9.exit
   unreachable
 
-Handler_0x1a90.exit.i:                            ; preds = %2871, %2868, %2864, %2861, %2857, %2854
-  %2876 = phi i32 [ %2874, %2871 ], [ %2856, %2854 ], [ %2860, %2857 ], [ %2863, %2861 ], [ %2867, %2864 ], [ %2870, %2868 ]
-  store i32 %2876, ptr %425, align 1, !alias.scope !3819
-  %2877 = load i32, ptr %426, align 1, !alias.scope !3822
-  %2878 = icmp eq i32 %2877, 0
-  br i1 %2878, label %inst_0x1de81.i.i, label %Handler_0x1dc0.exit.i
+Handler_0x1d90.exit.i103:                         ; preds = %2885, %2887, %2889, %2891, %2893, %2895, %2898, %2906, %2909, %2912, %2914
+  %2921 = phi i32 [ %2913, %2912 ], [ %2886, %2885 ], [ %2888, %2887 ], [ %2890, %2889 ], [ %2892, %2891 ], [ %2894, %2893 ], [ %2897, %2895 ], [ %2833, %2898 ], [ %2908, %2906 ], [ %2833, %2909 ], [ %2919, %2914 ]
+  %2922 = load i64, ptr %66, align 1, !alias.scope !4096
+  %2923 = load i32, ptr %68, align 1, !alias.scope !4099
+  %2924 = trunc i32 %2923 to i16
+  %2925 = getelementptr inbounds nuw i8, ptr %4, i64 %2922
+  store i16 %2924, ptr %2925, align 1, !alias.scope !4102
+  %2926 = load i64, ptr %436, align 1, !alias.scope !4105
+  %2927 = add i64 %2926, -6496
+  %2928 = tail call i64 @llvm.fshl.i64(i64 %2927, i64 %2927, i64 60)
+  switch i64 %2928, label %2950 [
+    i64 0, label %2929
+    i64 1, label %2932
+    i64 2, label %2936
+    i64 3, label %2939
+    i64 4, label %2943
+    i64 5, label %2946
+  ]
+
+2929:                                             ; preds = %Handler_0x1d90.exit.i103
+  %2930 = load i8, ptr %439, align 1, !alias.scope !4108
+  %2931 = zext i8 %2930 to i32
+  br label %Handler_0x1a90.exit.i
+
+2932:                                             ; preds = %Handler_0x1d90.exit.i103
+  %2933 = load i8, ptr %439, align 1, !alias.scope !4111
+  %2934 = icmp eq i8 %2933, 0
+  %2935 = zext i1 %2934 to i32
+  br label %Handler_0x1a90.exit.i
+
+2936:                                             ; preds = %Handler_0x1d90.exit.i103
+  %2937 = load i8, ptr %438, align 1, !alias.scope !4114
+  %2938 = zext i8 %2937 to i32
+  br label %Handler_0x1a90.exit.i
+
+2939:                                             ; preds = %Handler_0x1d90.exit.i103
+  %2940 = load i8, ptr %438, align 1, !alias.scope !4117
+  %2941 = icmp eq i8 %2940, 0
+  %2942 = zext i1 %2941 to i32
+  br label %Handler_0x1a90.exit.i
+
+2943:                                             ; preds = %Handler_0x1d90.exit.i103
+  %2944 = load i8, ptr %437, align 1, !alias.scope !4120
+  %2945 = zext i8 %2944 to i32
+  br label %Handler_0x1a90.exit.i
+
+2946:                                             ; preds = %Handler_0x1d90.exit.i103
+  %2947 = load i8, ptr %437, align 1, !alias.scope !4123
+  %2948 = icmp eq i8 %2947, 0
+  %2949 = zext i1 %2948 to i32
+  br label %Handler_0x1a90.exit.i
+
+2950:                                             ; preds = %Handler_0x1d90.exit.i103
+  unreachable
+
+Handler_0x1a90.exit.i:                            ; preds = %2946, %2943, %2939, %2936, %2932, %2929
+  %2951 = phi i32 [ %2949, %2946 ], [ %2931, %2929 ], [ %2935, %2932 ], [ %2938, %2936 ], [ %2942, %2939 ], [ %2945, %2943 ]
+  store i32 %2951, ptr %440, align 1, !alias.scope !4126
+  %2952 = load i32, ptr %441, align 1, !alias.scope !4129
+  %2953 = icmp eq i32 %2952, 0
+  br i1 %2953, label %inst_0x1de81.i.i, label %Handler_0x1dc0.exit.i
 
 inst_0x1de81.i.i:                                 ; preds = %Handler_0x1a90.exit.i
-  %2879 = load i32, ptr %427, align 1, !alias.scope !3825
-  %2880 = add i32 %2879, 6
-  store i32 %2880, ptr %427, align 1, !alias.scope !3828
+  %2954 = load i32, ptr %442, align 1, !alias.scope !4132
+  %2955 = add i32 %2954, 6
+  store i32 %2955, ptr %442, align 1, !alias.scope !4135
   br label %Handler_0x1dc0.exit.i
 
 Handler_0x1dc0.exit.i:                            ; preds = %inst_0x1de81.i.i, %Handler_0x1a90.exit.i
-  %2881 = load i16, ptr %2488, align 1, !alias.scope !3831
-  %2882 = zext i16 %2881 to i32
-  store i32 %2882, ptr %10, align 1, !alias.scope !3834
-  store i32 226, ptr %11, align 1, !alias.scope !3837
-  %2883 = zext i32 %2846 to i64
-  switch i64 %2495, label %2919 [
-    i64 0, label %2884
-    i64 1, label %2886
-    i64 2, label %2888
-    i64 3, label %2890
-    i64 4, label %2892
-    i64 5, label %2894
-    i64 6, label %2897
-    i64 7, label %2908
+  %2956 = load i16, ptr %2684, align 1, !alias.scope !4138
+  %2957 = zext i16 %2956 to i32
+  store i32 %2957, ptr %10, align 1, !alias.scope !4141
+  store i32 226, ptr %11, align 1, !alias.scope !4144
+  %2958 = zext i32 %2921 to i64
+  switch i64 %2692, label %2994 [
+    i64 0, label %2959
+    i64 1, label %2961
+    i64 2, label %2963
+    i64 3, label %2965
+    i64 4, label %2967
+    i64 5, label %2969
+    i64 6, label %2972
+    i64 7, label %2983
   ]
 
-2884:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2885 = add i32 %2846, %2491
+2959:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2960 = add i32 %2921, %2687
   br label %Handler_0x1a30.exit1.i104
 
-2886:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2887 = sub i32 %2846, %2491
+2961:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2962 = sub i32 %2921, %2687
   br label %Handler_0x1a30.exit1.i104
 
-2888:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2889 = and i32 %2846, %2491
+2963:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2964 = and i32 %2921, %2687
   br label %Handler_0x1a30.exit1.i104
 
-2890:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2891 = or i32 %2846, %2491
+2965:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2966 = or i32 %2921, %2687
   br label %Handler_0x1a30.exit1.i104
 
-2892:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2893 = xor i32 %2846, %2491
+2967:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2968 = xor i32 %2921, %2687
   br label %Handler_0x1a30.exit1.i104
 
-2894:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2895 = and i32 %2846, 65535
-  %2896 = xor i32 %2895, 65535
+2969:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2970 = and i32 %2921, 65535
+  %2971 = xor i32 %2970, 65535
   br label %Handler_0x1a30.exit1.i104
 
-2897:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2898 = and i32 %2491, 15
-  %2899 = trunc nuw nsw i32 %2898 to i8
-  switch i8 %2899, label %2900 [
+2972:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2973 = and i32 %2687, 15
+  %2974 = trunc nuw nsw i32 %2973 to i8
+  switch i8 %2974, label %2975 [
     i8 0, label %Handler_0x1a30.exit1.i104
-    i8 1, label %2905
+    i8 1, label %2980
   ]
 
-2900:                                             ; preds = %2897
-  %2901 = add nsw i32 %2898, -1
-  %2902 = zext nneg i32 %2901 to i64
-  %2903 = shl nuw nsw i64 %2883, %2902
-  %2904 = trunc i64 %2903 to i32
-  br label %2905
+2975:                                             ; preds = %2972
+  %2976 = add nsw i32 %2973, -1
+  %2977 = zext nneg i32 %2976 to i64
+  %2978 = shl nuw nsw i64 %2958, %2977
+  %2979 = trunc i64 %2978 to i32
+  br label %2980
 
-2905:                                             ; preds = %2900, %2897
-  %2906 = phi i32 [ %2904, %2900 ], [ %2846, %2897 ]
-  %2907 = shl i32 %2906, 1
+2980:                                             ; preds = %2975, %2972
+  %2981 = phi i32 [ %2979, %2975 ], [ %2921, %2972 ]
+  %2982 = shl i32 %2981, 1
   br label %Handler_0x1a30.exit1.i104
 
-2908:                                             ; preds = %Handler_0x1dc0.exit.i
-  %2909 = and i32 %2491, 15
-  %2910 = trunc nuw nsw i32 %2909 to i8
-  switch i8 %2910, label %2913 [
+2983:                                             ; preds = %Handler_0x1dc0.exit.i
+  %2984 = and i32 %2687, 15
+  %2985 = trunc nuw nsw i32 %2984 to i8
+  switch i8 %2985, label %2988 [
     i8 0, label %Handler_0x1a30.exit1.i104
-    i8 1, label %2911
+    i8 1, label %2986
   ]
 
-2911:                                             ; preds = %2908
-  %2912 = lshr i32 %2846, 1
+2986:                                             ; preds = %2983
+  %2987 = lshr i32 %2921, 1
   br label %Handler_0x1a30.exit1.i104
 
-2913:                                             ; preds = %2908
-  %2914 = add nsw i32 %2909, -1
-  %2915 = zext nneg i32 %2914 to i64
-  %2916 = lshr i64 %2883, %2915
-  %2917 = lshr i64 %2916, 1
-  %2918 = trunc nuw nsw i64 %2917 to i32
+2988:                                             ; preds = %2983
+  %2989 = add nsw i32 %2984, -1
+  %2990 = zext nneg i32 %2989 to i64
+  %2991 = lshr i64 %2958, %2990
+  %2992 = lshr i64 %2991, 1
+  %2993 = trunc nuw nsw i64 %2992 to i32
   br label %Handler_0x1a30.exit1.i104
 
-2919:                                             ; preds = %Handler_0x1dc0.exit.i
+2994:                                             ; preds = %Handler_0x1dc0.exit.i
   unreachable
 
-Handler_0x1a30.exit1.i104:                        ; preds = %2913, %2911, %2908, %2905, %2897, %2894, %2892, %2890, %2888, %2886, %2884
-  %2920 = phi i32 [ %2912, %2911 ], [ %2885, %2884 ], [ %2887, %2886 ], [ %2889, %2888 ], [ %2891, %2890 ], [ %2893, %2892 ], [ %2896, %2894 ], [ %2846, %2897 ], [ %2907, %2905 ], [ %2846, %2908 ], [ %2918, %2913 ]
-  store i32 %2920, ptr %14, align 1, !alias.scope !3840
-  store i32 %60, ptr %58, align 1, !alias.scope !3843
-  %2921 = icmp ult i32 %2533, %2534
-  br i1 %2921, label %__block_stub_0.4.exit, label %inst_0x1dba.i2.i105
+Handler_0x1a30.exit1.i104:                        ; preds = %2988, %2986, %2983, %2980, %2972, %2969, %2967, %2965, %2963, %2961, %2959
+  %2995 = phi i32 [ %2987, %2986 ], [ %2960, %2959 ], [ %2962, %2961 ], [ %2964, %2963 ], [ %2966, %2965 ], [ %2968, %2967 ], [ %2971, %2969 ], [ %2921, %2972 ], [ %2982, %2980 ], [ %2921, %2983 ], [ %2993, %2988 ]
+  store i32 %2995, ptr %14, align 1, !alias.scope !4147
+  store i32 %2731, ptr %58, align 1, !alias.scope !4150
+  %2996 = icmp ult i32 %2732, %2733
+  br i1 %2996, label %__block_stub_0.4.exit, label %inst_0x1dba.i2.i105
 
 inst_0x1dba.i2.i105:                              ; preds = %Handler_0x1a30.exit1.i104
-  tail call void @exit(i32 1) #15, !noalias !3846
+  tail call void @exit(i32 1) #15, !noalias !4153
   unreachable
 
 __block_stub_0.4.exit:                            ; preds = %Handler_0x1a30.exit1.i104
-  %2922 = load i64, ptr %66, align 1, !alias.scope !3849
-  %2923 = load i32, ptr %68, align 1, !alias.scope !3852
-  %2924 = trunc i32 %2923 to i16
-  %2925 = getelementptr inbounds nuw i8, ptr %4, i64 %2922
-  store i16 %2924, ptr %2925, align 1, !alias.scope !3855
+  %2997 = load i64, ptr %66, align 1, !alias.scope !4156
+  %2998 = load i32, ptr %68, align 1, !alias.scope !4159
+  %2999 = trunc i32 %2998 to i16
+  %3000 = getelementptr inbounds nuw i8, ptr %4, i64 %2997
+  store i16 %2999, ptr %3000, align 1, !alias.scope !4162
   br label %block_0xc.i
 }
