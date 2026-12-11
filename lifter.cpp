@@ -159,13 +159,24 @@ llvm::Triple::ObjectFormatType LeImage::getObjectFormatType() const
     return ObjectFile->getTripleObjectFormat();
 }
 
-llvm::Function* LeLifter::lift(const remill::Arch* Arch, llvm::Module* SemanticsModule, const LeImage* Image, uint64_t Address)
+llvm::FunctionCallee LeLifter::GetExternalFunction(const char* Name)
+{
+    auto Signature = CurrentIntrinsicsModule->getFunction(Name);
+    if (!Signature)
+    {
+        LOG_ERROR("Missing external function signature for {} in intrinsics module", Name);
+    }
+    return CurrentModule->getOrInsertFunction(Name, Signature->getFunctionType());
+}
+
+llvm::Function* LeLifter::lift(const remill::Arch* Arch, llvm::Module* SemanticsModule, llvm::Module* IntrinsicsModule, const LeImage* Image, uint64_t Address)
 {
     LiftedFunctions++;
 
     CurrentContext = &SemanticsModule->getContext();
     CurrentArch = Arch;
     CurrentModule = SemanticsModule;
+    CurrentIntrinsicsModule = IntrinsicsModule;
 
     const auto FunctionName = std::format("sub_0x{:x}", Address);
     CurrentFunction = CurrentModule->getFunction(FunctionName);
@@ -241,6 +252,7 @@ llvm::Function* LeLifter::lift(const remill::Arch* Arch, llvm::Module* Semantics
         }
 
         // 2. Go to next instruction
+        LOG_INFO("{}", CurrentInstruction.Serialize());
         std::visit(*this, CurrentInstruction.flows);
     }
 
@@ -315,38 +327,141 @@ void LeLifter::operator()(const remill::Instruction::DirectJump&)
 
 void LeLifter::operator()(const remill::Instruction::IndirectJump &)
 {
-    LOG_ERROR("Unexecpted IndirectJump @ 0x{:x} -> {:x}", CurrentAddress, CurrentInstruction.branch_taken_pc);
+    if (CurrentAddress == 0x1060) // putc@plt
+    {
+        llvm::IRBuilder<> IR(CurrentBlock);
+        auto Character = IR.CreateTrunc(LoadRegister(X86RegisterNumber::RDI, CurrentBlock), IR.getInt32Ty());
+        auto File = IR.CreateIntToPtr(LoadRegister(X86RegisterNumber::RSI, CurrentBlock), IR.getPtrTy());
+        auto Result = IR.CreateCall(GetExternalFunction("putc"), { Character, File });
+        StoreRegister(X86RegisterNumber::RAX, IR.CreateZExt(Result, IR.getInt64Ty()), CurrentBlock);
+        remill::AddTerminatingTailCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->function_return, *CurrentArch->GetInstrinsicTable());
+        return;
+    }
+
+    if (CurrentAddress == 0x1040) // fclose@plt tail calls
+    {
+        llvm::IRBuilder<> IR(CurrentBlock);
+        auto File = IR.CreateIntToPtr(LoadRegister(X86RegisterNumber::RDI, CurrentBlock), IR.getPtrTy());
+        auto Result = IR.CreateCall(GetExternalFunction("fclose"), { File });
+        StoreRegister(X86RegisterNumber::RAX, IR.CreateZExt(Result, IR.getInt64Ty()), CurrentBlock);
+        remill::AddTerminatingTailCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->function_return, *CurrentArch->GetInstrinsicTable());
+        return;
+    }
+
+    remill::AddTerminatingTailCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->jump, *CurrentArch->GetInstrinsicTable());
 }
 
 void LeLifter::operator()(const remill::Instruction::IndirectFunctionCall&)
 {
-    const auto fall_through_block = llvm::BasicBlock::Create(*CurrentContext, "", CurrentFunction);
-    const auto ret_pc_ref = remill::LoadReturnProgramCounterRef(fall_through_block);
-    const auto next_pc_ref = remill::LoadNextProgramCounterRef(fall_through_block);
-    llvm::IRBuilder<> ir(fall_through_block);
-    ir.CreateStore(ir.CreateLoad(ir.getInt64Ty(), ret_pc_ref), next_pc_ref);
+    const auto FallThroughBlock = llvm::BasicBlock::Create(*CurrentContext, "", CurrentFunction);
+    const auto RetPCRef = remill::LoadReturnProgramCounterRef(FallThroughBlock);
+    const auto NextPCRef = remill::LoadNextProgramCounterRef(FallThroughBlock);
+    llvm::IRBuilder<> ir(FallThroughBlock);
+    ir.CreateStore(ir.CreateLoad(ir.getInt64Ty(), RetPCRef), NextPCRef);
     ir.CreateBr(getOrCreateNotTakenBlock());
-    AddCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->function_call, *CurrentArch->GetInstrinsicTable());
-    llvm::BranchInst::Create(fall_through_block, CurrentBlock);
-    CurrentBlock = fall_through_block;
+    remill::AddCall(CurrentBlock, CurrentArch->GetInstrinsicTable()->function_call, *CurrentArch->GetInstrinsicTable());
+    llvm::BranchInst::Create(FallThroughBlock, CurrentBlock);
+    CurrentBlock = FallThroughBlock;
 }
 
 void LeLifter::operator()(const remill::Instruction::DirectFunctionCall&)
 {
     auto TargetAddress = CurrentInstruction.branch_taken_pc;
+    llvm::IRBuilder<> IR(CurrentBlock);
 
-    if (TargetAddress == 0x1C00 || TargetAddress == 0x1090) // exit
+    auto CallExternal = [&](const char *Name, std::vector<llvm::Value *> Arguments)
     {
-        llvm::IRBuilder<> IR(CurrentBlock);
-        auto Exit = CurrentModule->getFunction("exit");
-        if (!Exit)
-        { 
-            auto ExitType = llvm::FunctionType::get(IR.getVoidTy(), {IR.getInt32Ty()}, false);
-            Exit = llvm::Function::Create(ExitType, llvm::GlobalValue::ExternalLinkage, "exit", CurrentModule);
-            Exit->addFnAttr(llvm::Attribute::NoReturn);
+        return IR.CreateCall(GetExternalFunction(Name), Arguments);
+    };
+    auto PointerArgument = [&](X86RegisterNumber Register) -> llvm::Value *
+    {
+        return IR.CreateIntToPtr(LoadRegister(Register, CurrentBlock), IR.getPtrTy());
+    };
+    auto ReturnAndContinue = [&](llvm::Value *Result)
+    {
+        if (Result->getType()->isIntegerTy(32))
+        {
+            Result = IR.CreateZExt(Result, IR.getInt64Ty());
         }
-        IR.CreateCall(Exit, {IR.getInt32(1)});
+        else if (Result->getType()->isPointerTy())
+        {
+            Result = IR.CreatePtrToInt(Result, IR.getInt64Ty());
+        }
+        StoreRegister(X86RegisterNumber::RAX, Result, CurrentBlock);
+        llvm::BranchInst::Create(getOrCreateNotTakenBlock(), CurrentBlock);
+    };
+
+    if (TargetAddress == 0x1C00) // local exit(1) helper
+    {
+        CallExternal("exit", { IR.getInt32(1) });
         IR.CreateRetVoid();
+        return;
+    }
+
+    if (TargetAddress == 0x1090) // exit@plt
+    {
+        auto Status = IR.CreateTrunc(LoadRegister(X86RegisterNumber::RDI, CurrentBlock), IR.getInt32Ty());
+        CallExternal("exit", { Status });
+        IR.CreateRetVoid();
+        return;
+    }
+
+    if (TargetAddress == 0x1070) // fflush
+    {
+        auto Result = CallExternal("fflush", { PointerArgument(X86RegisterNumber::RDI) });
+        ReturnAndContinue(Result);
+        return;
+    }
+
+    if (TargetAddress == 0x10b0) // getc
+    {
+        auto Result = CallExternal("getc", { PointerArgument(X86RegisterNumber::RDI) });
+        ReturnAndContinue(Result);
+        return;
+    }
+
+    if (TargetAddress == 0x1050) // memchr
+    {
+        auto Result = CallExternal("memchr", {
+            PointerArgument(X86RegisterNumber::RDI),
+            IR.CreateTrunc(LoadRegister(X86RegisterNumber::RSI, CurrentBlock), IR.getInt32Ty()),
+            LoadRegister(X86RegisterNumber::RDX, CurrentBlock)
+        });
+        ReturnAndContinue(Result);
+        return;
+    }
+
+    if (TargetAddress == 0x1080) // fopen
+    {
+        auto Result = CallExternal("fopen", {
+            PointerArgument(X86RegisterNumber::RDI),
+            PointerArgument(X86RegisterNumber::RSI)
+        });
+        ReturnAndContinue(Result);
+        return;
+    }
+
+    if (TargetAddress == 0x1030) // fread
+    {
+        auto Result = CallExternal("fread", {
+            PointerArgument(X86RegisterNumber::RDI),
+            LoadRegister(X86RegisterNumber::RSI, CurrentBlock),
+            LoadRegister(X86RegisterNumber::RDX, CurrentBlock),
+            PointerArgument(X86RegisterNumber::RCX) 
+        });
+        ReturnAndContinue(Result);
+        return;
+    }
+
+    if (TargetAddress == 0x10a0) // fwrite
+    {
+        auto Result = CallExternal("fwrite", { 
+            PointerArgument(X86RegisterNumber::RDI),
+            LoadRegister(X86RegisterNumber::RSI, CurrentBlock),
+            LoadRegister(X86RegisterNumber::RDX, CurrentBlock),
+            PointerArgument(X86RegisterNumber::RCX) 
+        });
+        ReturnAndContinue(Result);
         return;
     }
 
@@ -369,10 +484,9 @@ void LeLifter::operator()(const remill::Instruction::FunctionReturn&)
     }
 }
 
-// don't even think about it
 void LeLifter::operator()(const remill::Instruction::AsyncHyperCall&)
 {
-    LOG_ERROR("This Project doesn't support kernel mode devirt, as I guess it would need special care");
+    LOG_ERROR("AsyncHyperCall");
 }
 
 void LeLifter::operator()(const remill::Instruction::ConditionalInstruction&)

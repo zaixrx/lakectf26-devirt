@@ -2,6 +2,7 @@
 #include <print>
 #include <memory>
 #include <unordered_map>
+#include <unordered_set>
 
 #include <llvm/IR/IRBuilder.h>
 #include <llvm/ADT/Statistic.h>
@@ -26,6 +27,8 @@ using nlohmann::json;
 #include "utils.hpp"
 #include "lifter.hpp"
 #include "optimizer.hpp"
+
+#include <llvm/IR/Verifier.h>
 
 typedef uint64_t pip_t;
 typedef uint32_t vip_t;
@@ -348,8 +351,13 @@ private:
         auto function = llvm::Function::Create(Sig->getFunctionType(), llvm::GlobalValue::LinkageTypes::ExternalLinkage, Name, HandlersModule.get());
         function->setAttributes(llvm::AttributeList());
         function->addFnAttr(llvm::Attribute::AlwaysInline);
-        function->addParamAttr(0, llvm::Attribute::NoAlias);
-        function->addParamAttr(1, llvm::Attribute::NoAlias);
+        for (unsigned Index = 0; Index < function->arg_size(); ++Index)
+        {
+            if (function->getArg(Index)->getType()->isPointerTy())
+            {
+                function->addParamAttr(Index, llvm::Attribute::NoAlias);
+            }
+        }
         return function;
     }
 
@@ -357,13 +365,17 @@ private:
     {
         LOG_INFO("Lifting @ 0x{:x}", PIP);
 
-        llvm::Function *LiftedFunction = Lifter->lift(Arch.get(), SemanticsModule.get(), Image.get(), PIP);
+        llvm::Function *LiftedFunction = Lifter->lift(Arch.get(), SemanticsModule.get(), HandlersModule.get(), Image.get(), PIP);
         remill::OptimizeModule(Arch.get(), SemanticsModule.get(), { LiftedFunction });
         remill::MoveFunctionIntoModule(LiftedFunction, HandlersModule.get());
         LiftedFunction->addFnAttr(llvm::Attribute::AttrKind::AlwaysInline);
 
+        LiftedFunction->print(llvm::outs());
+        
         Optimizer(LiftedFunction)
             .run();
+
+        LiftedFunction->print(llvm::outs());
 
         Optimizer(LiftedFunction)
             .enableStackLifterPass(true)
@@ -431,10 +443,10 @@ private:
 
             for (auto& Instruction : llvm::instructions(*LiftedFunction))
             {
-                if (!VMap.count(&Instruction))
-                    continue;
+                if (!VMap.count(&Instruction)) continue;
 
                 auto NewInstruction = llvm::dyn_cast<llvm::Instruction>(VMap[&Instruction]);
+                if (!NewInstruction) continue;
 
                 for (auto& Operand : NewInstruction->operands())
                 {
@@ -451,6 +463,7 @@ private:
                         PHI->setIncomingBlock(i, llvm::dyn_cast<llvm::BasicBlock>(VMap[PHI->getIncomingBlock(i)]));
                     }
                 }
+
             }
 
             Optimizer(NewFunction).run();
@@ -460,11 +473,13 @@ private:
 
         auto Build_JT_0x7D60_LiftedFunctionWrapper = [&](llvm::Function *LiftedFunction, pip_t PIP) -> llvm::Function*
         {
+            const auto RetType = llvm::IntegerType::getInt32Ty(Context);
+
             auto Org_State = remill::NthArgument(LiftedFunction, remill::kStatePointerArgNum);
             auto Org_Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
 
             auto Signature = llvm::FunctionType::get(
-                llvm::IntegerType::getInt64Ty(Context),
+                RetType,
                 { llvm::IntegerType::getInt32Ty(Context), llvm::IntegerType::getInt32Ty(Context), Org_Memory->getType() }, false
             );
             auto NewFunction = llvm::Function::Create(Signature, llvm::Function::LinkageTypes::InternalLinkage, std::format("JT_0x7D60_0x{:x}", PIP), HandlersModule.get());
@@ -507,12 +522,24 @@ private:
 
                         if (Register == X86RegisterNumber::RDI)
                         {
-                            Load->replaceAllUsesWith(NewFunction->getArg(0));
+                            auto Argument = static_cast<llvm::Value *>(NewFunction->getArg(0));
+                            if (Argument->getType() != Load->getType())
+                            {
+                                llvm::IRBuilder<> IR(NewBlock);
+                                Argument = IR.CreateIntCast(Argument, Load->getType(), false);
+                            }
+                            VMap[&Instruction] = Argument;
                         }
 
                         if (Register == X86RegisterNumber::RSI)
                         {
-                            Load->replaceAllUsesWith(NewFunction->getArg(1));
+                            auto Argument = static_cast<llvm::Value *>(NewFunction->getArg(1));
+                            if (Argument->getType() != Load->getType())
+                            {
+                                llvm::IRBuilder<> IR(NewBlock);
+                                Argument = IR.CreateIntCast(Argument, Load->getType(), false);
+                            }
+                            VMap[&Instruction] = Argument;
                         }
                         continue;
                     }
@@ -532,10 +559,10 @@ private:
 
             for (auto& Instruction : llvm::instructions(*LiftedFunction))
             {
-                if (!VMap.count(&Instruction))
-                    continue;
+                if (!VMap.count(&Instruction)) continue;
 
                 auto NewInstruction = llvm::dyn_cast<llvm::Instruction>(VMap[&Instruction]);
+                if (!NewInstruction) continue;
 
                 for (auto& Operand : NewInstruction->operands())
                 {
@@ -552,6 +579,7 @@ private:
                         PHI->setIncomingBlock(i, llvm::dyn_cast<llvm::BasicBlock>(VMap[PHI->getIncomingBlock(i)]));
                     }
                 }
+
             }
 
             Optimizer(NewFunction).run();
@@ -560,25 +588,25 @@ private:
         };
 
         llvm::StoreInst *LastStore = nullptr;
-        llvm::SmallVector<llvm::CallInst*> FunctionCalls;
+        llvm::SmallVector<llvm::CallInst*> IndirectBrs;
         do
         {
-            FunctionCalls.clear();
+            IndirectBrs.clear();
 
             for (auto &Instruction : llvm::instructions(LiftedFunction))
             {
                 if (auto Call = dyn_cast<llvm::CallInst>(&Instruction))
                 {
-                    if (Call->getCalledFunction()->getName() == "__remill_function_call")
+                    if (Call->getCalledFunction()->getName() == "__remill_function_call" || Call->getCalledFunction()->getName() == "__remill_jump")
                     {
-                        FunctionCalls.push_back(Call);
+                        IndirectBrs.push_back(Call);
                     }
                 }
             }
 
-            LOG_INFO("Found {} Indirect Function Calls", FunctionCalls.size());
+            LOG_INFO("Found {} Indirect Branches", IndirectBrs.size());
 
-            for (auto &Call : FunctionCalls)
+            for (auto &Call : IndirectBrs)
             {
                 assert(Call);
 
@@ -598,6 +626,7 @@ private:
                 auto Memory = llvm::dyn_cast<llvm::CallInst>(LastStore->getOperand(0));
                 if (!Memory || !Memory->getCalledFunction()->getName().starts_with("__remill_read"))
                 {
+                    LiftedFunction->print(llvm::errs());
                     LOG_ERROR("Failed to find jump table memory read");
                 }
 
@@ -610,19 +639,25 @@ private:
                 );
                 if (!llvm::PatternMatch::match(Target, Pattern))
                 {
-                    Target->print(llvm::errs());
                     LOG_ERROR("\nFailed to pattern match jump table base");
                 }
 
                 auto Addr = TableAddr->getZExtValue();
-                std::vector<pip_t> Casses{};
-                for (;;)
+                static auto AddrToSize = std::unordered_map<pip_t, size_t>({
+                    {0x7D60 , 8},
+                    {0x7D20 , 6},
+                    {0x7CE0 , 4},
+                    {0x7D00 , 4},
+                });
+                assert(AddrToSize.count(Addr) > 0);
+                std::vector<pip_t> Casses{}; // Walk jump table until no executable memory exists
+                for (size_t i = 0; i < AddrToSize[Addr]; ++i)
                 {
-                    auto Ptr = Image->getPointer(Addr);
-                    if (!Ptr.has_value() || !Image->isExecutable(Ptr.value())) break;
+                    auto Ptr = Image->getPointer(Addr + i * 8);
+                    assert(Ptr.has_value() && Image->isExecutable(Ptr.value()));
+
                     Casses.push_back(Ptr.value());
                     LOG_INFO("To Merge: {:x}", Ptr.value());
-                    Addr += 8;
                 }
 
                 auto CallGenericFunction = [&](llvm::IRBuilder<> &IR, llvm::BasicBlock *BB, pip_t Addr) -> llvm::CallInst*
@@ -631,10 +666,31 @@ private:
                     {
                         LiftedGenericFunctions[Addr] = LiftGenericFunction(Addr);
                     }
+                    auto Function = LiftedGenericFunctions[Addr];
+                    auto Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
+                    if (Function->arg_size() == 1 && Function->getArg(0)->getType() == Memory->getType())
+                    {
+                        return IR.CreateCall(Function, { Memory });
+                    }
+
+                    if (Function->arg_size() == 3 && Function->getArg(0)->getType()->isPointerTy())
+                    {
+                        auto State = remill::NthArgument(LiftedFunction, remill::kStatePointerArgNum);
+                        auto ProgramCounter = remill::NthArgument(LiftedFunction, remill::kPCArgNum);
+                        return IR.CreateCall(Function, { State, ProgramCounter, Memory });
+                    }
+
                     auto RDI = LoadRegister(X86RegisterNumber::RDI, BB);
                     auto RSI = LoadRegister(X86RegisterNumber::RSI, BB);
-                    auto Memory = remill::NthArgument(LiftedFunction, remill::kMemoryPointerArgNum);
-                    return IR.CreateCall(LiftedGenericFunctions[Addr], { RDI, RSI, Memory }); // TODO: make this handler neutral
+                    if (Function->arg_size() > 0 && RDI->getType() != Function->getArg(0)->getType() && RDI->getType()->isIntegerTy() && Function->getArg(0)->getType()->isIntegerTy())
+                    {
+                        RDI = IR.CreateIntCast(RDI, Function->getArg(0)->getType(), false);
+                    }
+                    if (Function->arg_size() > 1 && RSI->getType() != Function->getArg(1)->getType() && RSI->getType()->isIntegerTy() && Function->getArg(1)->getType()->isIntegerTy())
+                    {
+                        RSI = IR.CreateIntCast(RSI, Function->getArg(1)->getType(), false);
+                    }
+                    return IR.CreateCall(Function, { RDI, RSI, Memory });
                 };
 
                 llvm::IRBuilder<> IR(Context);
@@ -686,20 +742,26 @@ private:
                     .inlineFunctionCalls(true)
                     .run();
             }
-        } while (!FunctionCalls.empty());
+        } while (!IndirectBrs.empty());
 
         auto Args = GetArgumentCount(*LiftedFunction);
 
+        LOG_INFO("State Remover, Create Store: ");
+        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableStateRemoverPass(true, StateRemoveStrategy::CreateStore, Args, Returns)
             .run();
 
+        LOG_INFO("Undef Remover: ");
+        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableUndefRemoverPass(true)
             .run();
 
+        LOG_INFO("State Remover, Remove Store: ");
+        LiftedFunction->print(llvm::outs());
         Optimizer(LiftedFunction)
             .exhaustOptimizations(true)
             .enableStateRemoverPass(true, StateRemoveStrategy::RemoveStore, Args, Returns)
@@ -707,13 +769,18 @@ private:
 
         if (0x18E0 <= PIP && PIP < 0x1960)
         {
+            assert(Args == 2);
             LiftedFunction = Build_JT_0x7D60_LiftedFunctionWrapper(LiftedFunction, PIP);
         }
 
-        if (0x1960 <= PIP && PIP < 0x19C8)
+        if (0x1960 <= PIP && PIP < 0x19BD)
         {
+            assert(Args == 0);
             LiftedFunction = Build_JT_0x7D20_LiftedFunctionWrapper(LiftedFunction, PIP);
         }
+
+        LOG_INFO("Lifted Generic Handler: ");
+        LiftedFunction->print(llvm::outs());
 
         return LiftedFunction;
     }
@@ -743,6 +810,67 @@ private:
             )
         );
 
+        std::unordered_set<const llvm::Instruction *> RDI_AST;
+        std::unordered_map<const llvm::CallInst *, llvm::Value *> RDI_Promotions;
+
+        auto GetRDI_AST = [&](auto &&Self, llvm::Value *Value, std::unordered_set<const llvm::Value *> &Visited) -> void
+        {
+            auto Instruction = llvm::dyn_cast<llvm::Instruction>(Value);
+            if (!Instruction || !Visited.insert(Instruction).second)
+            {
+                return;
+            }
+
+            RDI_AST.insert(Instruction);
+            for (auto &Operand : Instruction->operands())
+            {
+                Self(Self, Operand.get(), Visited);
+            }
+        };
+
+        for (auto& Instruction : llvm::instructions(*LiftedFunction))
+        {
+            auto Call = llvm::dyn_cast<llvm::CallInst>(&Instruction);
+            if (!Call) continue;
+
+            auto Called = Call->getCalledFunction(); assert(Called);
+            auto IsMemoryIntrinsic = Called->getName().starts_with("__remill_read") || Called->getName().starts_with("__remill_write");
+            if (!IsMemoryIntrinsic) continue;
+
+            Constant = nullptr;
+            auto Target = Call->getOperand(1);
+            if (!llvm::PatternMatch::match(Target, Pattern)) continue;
+
+            llvm::Value *Promotion = nullptr;
+            const auto Index = Constant->getZExtValue();
+            switch (Index)
+            {
+            case 1: Promotion = GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg1); break;
+            case 2: Promotion = GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg2); break;
+            case 3: Promotion = GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg3); break;
+            case 4: Promotion = GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg4); break;
+            default: LOG_ERROR("rigl rigl a za3im (we are evidently out of indices), {}", Index);
+            }
+
+            RDI_Promotions.emplace(Call, Promotion);
+            std::unordered_set<const llvm::Value *> Visited;
+            GetRDI_AST(GetRDI_AST, Target, Visited);
+        }
+
+        for (auto *AddressOp : RDI_AST)
+        {
+            for (auto *User : AddressOp->users())
+            {
+                auto UserInstruction = llvm::dyn_cast<llvm::Instruction>(User);
+                if (UserInstruction && RDI_AST.contains(UserInstruction)) continue;
+
+                auto UserCall = llvm::dyn_cast_or_null<llvm::CallInst>(UserInstruction);
+                if (UserCall && RDI_Promotions.contains(UserCall)) continue;
+
+                assert(true);
+            }
+        }
+
         llvm::ValueToValueMapTy VMap;
         VMap[Org_Memory] = GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Memory);
         for (auto &Block : *LiftedFunction)
@@ -753,7 +881,18 @@ private:
                 auto GEP  = llvm::dyn_cast<llvm::GetElementPtrInst>(&Instruction);
                 auto Call = llvm::dyn_cast<llvm::CallInst>(&Instruction);
 
-                if (GEP && GEP->getPointerOperand() == Org_State)
+                if (GEP && GEP->getPointerOperand() == Org_State) 
+                {
+                    continue;
+                }
+
+                if (Call && RDI_Promotions.contains(Call))
+                {
+                    VMap[&Instruction] = RDI_Promotions.at(Call);
+                    continue;
+                }
+
+                if (RDI_AST.contains(&Instruction))
                 {
                     continue;
                 }
@@ -765,45 +904,6 @@ private:
                     Copy->insertInto(NewBlock, NewBlock->end());
                     VMap[&Instruction] = Copy;
                     continue;
-                }
-
-                // replace instructions like movzx   eax, byte ptr [rdi+3] by %a2 directly (from the function's signature)
-                if (Call)
-                {
-                    auto Called = Call->getCalledFunction();
-                    if (Called->getName().starts_with("__remill_read") || Called->getName().starts_with("__remill_write"))
-                    {
-                        auto Target = Call->getOperand(1);
-                        Constant = nullptr;
-                        if (llvm::PatternMatch::match(Target, Pattern))
-                        {
-                            auto index = Constant->getZExtValue();
-                            switch (index)
-                            {
-                            case 1: {
-                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg1));
-                            } break;
-
-                            case 2: {
-                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg2));
-                            } break;
-
-                            case 3: {
-                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg3));
-                            } break;
-
-                            case 4: {
-                                Call->replaceAllUsesWith(GetFunctionArgument(HandlerFunction, HandlerFunctionArgument::Arg4));
-                            } break;
-
-                            default: {
-                                LOG_ERROR("rigl rigl a za3im (we are evidently out of indices), {}", index);
-                            } break;
-                            }
-
-                            continue;
-                        }
-                    }
                 }
 
                 auto Copy = Instruction.clone();
@@ -819,6 +919,8 @@ private:
                 continue;
 
             auto NewInstruction = llvm::dyn_cast<llvm::Instruction>(VMap[&Instruction]);
+            if (!NewInstruction)
+                continue;
 
             for (auto& Operand : NewInstruction->operands())
             {
@@ -835,6 +937,12 @@ private:
                     PHI->setIncomingBlock(i, llvm::dyn_cast<llvm::BasicBlock>(VMap[PHI->getIncomingBlock(i)]));
                 }
             }
+        }
+
+        HandlerFunction->print(llvm::outs());
+        if (false && PIP == 0x1b80 && llvm::verifyFunction(*HandlerFunction, &llvm::errs()))
+        {
+            LOG_ERROR("failed to lift handler with success: 0x{:x}", PIP);
         }
 
         Optimizer(HandlerFunction).run();
