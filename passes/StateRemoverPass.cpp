@@ -27,9 +27,15 @@ llvm::PreservedAnalyses StateRemoverPass::run(llvm::Function& Function, llvm::Fu
 
             if (auto Unreachable = llvm::dyn_cast<llvm::UnreachableInst>(Terminator))
             {
-                if (auto Prev = llvm::dyn_cast<llvm::CallInst>(Terminator->getPrevNode()))
+                auto PrevNode = Terminator->getPrevNode();
+                if (!PrevNode) continue;
+
+                if (auto Prev = llvm::dyn_cast<llvm::CallInst>(PrevNode))
                 {
-                    if (Prev->getCalledFunction()->hasFnAttribute(llvm::Attribute::NoReturn))
+                    auto Called = Prev->getCalledFunction();
+                    assert(Called);
+
+                    if (Called->hasFnAttribute(llvm::Attribute::NoReturn))
                     {
                         Terminating = Unreachable;
                     }

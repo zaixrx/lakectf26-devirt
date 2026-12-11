@@ -197,14 +197,5 @@ void Optimizer::run() const
             Instruction.setName("");
         }
     }
-
-    // TODO: hacky
-    // Run once more after the optimization pipeline so any callee arguments
-    // exposed by later CFG transforms are resolved in the final function.
-    //
-    if (InlineFunctionCalls)
-    {
-        InlinerPass(InlineMemoryIntrinsics).run(*Function, FAM);
-    }
 }
 

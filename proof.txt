@@ -1,0 +1,128 @@
+define void @Handler_0x1a30(i8 noalias %0, i8 noalias %1, i8 %2, i16 %3, ptr %4) #7 {
+inst_0x1a68:
+  %5 = zext i8 %2 to i64
+  %6 = zext i16 %3 to i64
+
+  ; .text:0000000000001A32 48 8D 1D 47 A8                 lea     rbx, REGISTERS
+  ; .text:0000000000001A3D 0F B6 47 03                    movzx   eax, byte ptr [rdi+3]
+  ; .text:0000000000001A49 8B 34 83                       mov     esi, [rbx+rax*4]
+  %7 = shl nuw nsw i64 %5, 2
+  %8 = add nuw nsw i64 %7, 49792
+  %9 = tail call noundef i32 @__remill_read_memory_32(ptr noundef %4, i64 noundef %8) #11
+  %10 = zext i32 %9 to i64
+
+  ; .text:0000000000001A4C 0F B6 47 02                    movzx   eax, byte ptr [rdi+2]
+  ; .text:0000000000001A50 8B 04 83                       mov     eax, [rbx+rax*4]
+  %11 = zext i8 %1 to i64
+  %12 = shl nuw nsw i64 %11, 2
+  %13 = add nuw nsw i64 %12, 49792
+  %14 = tail call noundef i32 @__remill_read_memory_32(ptr noundef %4, i64 noundef %13) #11
+  %15 = zext i32 %14 to i64
+
+  ; .text:0000000000001A55 48 8D 05 04 63                 lea     rax, binop
+  ; .text:0000000000001A55 00 00
+  ; .text:0000000000001A5C FF 14 D0                       call    ds:(binop - 7D60h)[rax+rdx*8]
+  %16 = shl nuw nsw i64 %6, 3
+  %17 = add nuw nsw i64 %16, 32096
+  %18 = tail call noundef i64 @__remill_read_memory_64(ptr noundef %4, i64 noundef %17) #11
+  %19 = add i64 %18, -6368
+  %20 = tail call i64 @llvm.fshl.i64(i64 %19, i64 %19, i64 60)
+  switch i64 %20, label %64 [
+    i64 0, label %21
+    i64 1, label %23
+    i64 2, label %26
+    i64 3, label %29
+    i64 4, label %32
+    i64 5, label %35
+    i64 6, label %38
+    i64 7, label %50
+  ]
+
+21:                                               ; preds = %inst_0x1a68
+  %22 = add nuw nsw i64 %15, %10
+  br label %65
+
+23:                                               ; preds = %inst_0x1a68
+  %24 = sub nsw i64 %15, %10
+  %25 = zext i64 %24 to i64
+  br label %65
+
+26:                                               ; preds = %inst_0x1a68
+  %27 = and i64 %15, %10
+  %28 = zext nneg i64 %27 to i64
+  br label %65
+
+29:                                               ; preds = %inst_0x1a68
+  %30 = or i64 %15, %10
+  %31 = zext nneg i64 %30 to i64
+  br label %65
+
+32:                                               ; preds = %inst_0x1a68
+  %33 = xor i64 %15, %10
+  %34 = zext nneg i64 %33 to i64
+  br label %65
+
+35:                                               ; preds = %inst_0x1a68
+  %36 = and i64 %15, 65535
+  %37 = xor i64 %36, 65535
+  br label %65
+
+38:                                               ; preds = %inst_0x1a68
+  %39 = and i64 %10, i32 15
+  %40 = trunc nuw nsw i64 %39 to i8
+  switch i8 %40, label %41 [
+    i8 0, label %65
+    i8 1, label %46
+  ]
+
+41:                                               ; preds = %38
+  %42 = add nsw i64 %39, i32 -1
+  %43 = zext nneg i32 %42 to i64
+  %44 = shl nuw nsw i64 %15, %43
+  %45 = trunc i64 %44 to i32
+  br label %46
+
+46:                                               ; preds = %41, %38
+  %47 = phi i32 [ %45, %41 ], [ %15, %38 ]
+  %48 = shl i32 %47, 1
+  %49 = zext nneg i32 %48 to i64
+  br label %65
+
+50:                                               ; preds = %inst_0x1a68
+  %51 = and i64 %10, i32 15
+  %52 = trunc nuw nsw i64 %51 to i8
+  switch i8 %52, label %55 [
+    i8 0, label %65
+    i8 1, label %53
+  ]
+
+53:                                               ; preds = %50
+  %54 = lshr i64 %15, i32 1
+  br label %61
+
+55:                                               ; preds = %50
+  %56 = add nsw i64 %51, i32 -1
+  %57 = zext nneg i32 %56 to i64
+  %58 = lshr i64 %15, %57
+  %59 = lshr i64 %58, 1
+  %60 = trunc nuw nsw i64 %59 to i32
+  br label %61
+
+61:                                               ; preds = %55, %53
+  %62 = phi i32 [ %60, %55 ], [ %54, %53 ]
+  %63 = zext nneg i32 %62 to i64
+  br label %65
+
+64:                                               ; preds = %inst_0x1a68
+  unreachable
+
+65:                                               ; preds = %61, %50, %46, %38, %35, %32, %29, %26, %23, %21
+  %66 = phi i64 [ poison, %64 ], [ %22, %21 ], [ %25, %23 ], [ %28, %26 ], [ %31, %29 ], [ %34, %32 ], [ %37, %35 ], [ %15, %38 ], [ %49, %46 ], [ %63, %61 ], [ %15, %50 ]
+
+; this part is wrong
+  store i64 %66, i64 32096, align 8
+  %67 = tail call noundef ptr @__remill_write_memory_32(ptr noundef %4, i64 noundef undef, i32 noundef undef) #11
+  ret void
+}
+
+

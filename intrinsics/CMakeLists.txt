@@ -23,6 +23,7 @@ set(SOURCES src/main.cpp)
 add_custom_command(OUTPUT
     "${CMAKE_CURRENT_BINARY_DIR}/intrinsics.ll"
     COMMAND "${CMAKE_CXX_COMPILER}" ${HELPER_CLANG_FLAGS} -DADDRESS_SIZE_BITS=64 -m64 -S src/main.cpp -o intrinsics.ll
+    COMMAND sed -i "s/, target_mem: none//g" intrinsics.ll
     MAIN_DEPENDENCY ${SOURCES}
     DEPENDS ${SOURCES}
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
