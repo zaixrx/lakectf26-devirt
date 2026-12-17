@@ -1,84 +1,55 @@
 #include "InlinerPass.hpp"
 
-#include <llvm/ADT/SmallVector.h>
+#include <llvm/IR/IRBuilder.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/Transforms/Utils/Cloning.h>
+
+#include <llvm/IR/Verifier.h>
 
 InlinerPass::InlinerPass(bool InlineIntrinsicFunctions)
     : InlineIntrinsicFunctions(InlineIntrinsicFunctions)
 {
 }
 
-llvm::PreservedAnalyses InlinerPass::run(llvm::Function& Function, llvm::FunctionAnalysisManager&)
+llvm::PreservedAnalyses InlinerPass::run(llvm::Function& Function, llvm::FunctionAnalysisManager& AM)
 {
     bool Modified{};
-    llvm::SmallVector<llvm::CallInst*, 32> Calls;
-
-    for (auto &Instruction : llvm::instructions(Function))
+    // Inline untill there's nothing to inline.
+    //
+    llvm::SmallVector<llvm::CallInst*> FunctionCalls;
+    do
     {
-        auto *Call = llvm::dyn_cast<llvm::CallInst>(&Instruction);
-        if (!Call) continue;
-
-        auto *Called = Call->getCalledFunction();
-        if (!Called) continue;
-
-        auto FunctionName = Called->getName();
-        auto IsMemoryIntrinsic = FunctionName.starts_with("__remill_read") || FunctionName.starts_with("__remill_write");
-        if (!  ((IsMemoryIntrinsic && InlineIntrinsicFunctions) || Called->hasFnAttribute(llvm::Attribute::AlwaysInline))   ) continue;
-
-        Calls.push_back(Call);
-    }
-
-    for (auto *Call : Calls)
-    {
-        // A previous inline may have removed or replaced this call.
-        if (!Call->getParent()) continue;
-
-        auto *Called = Call->getCalledFunction();
-        if (!Called) continue;
-
-        LOG_INFO("[{}] Inlining {}", Function.getName().str(), Called->getName().str());
-        llvm::InlineFunctionInfo IFI;
-        auto InlineResult = llvm::InlineFunction(*Call, IFI);
-        if (!InlineResult.isSuccess())
+        FunctionCalls.clear();
+        for (auto &Instruction : llvm::instructions(Function))
         {
-            LOG_ERROR("[{}] Failed to inline {}: {}", Function.getName().str(), Called->getName().str(), InlineResult.getFailureReason());
-            continue;
-        }
-
-        Modified = true;
-    }
-
-    LOG_INFO("Finished inlining, Performing Fix ups...");
-
-    // TODO : really hacky
-    for (auto& Instruction : llvm::instructions(Function))
-    {
-        for (auto& Operand : Instruction.operands())
-        {
-            auto Argument = llvm::dyn_cast<llvm::Argument>(Operand.get());
-            if (!Argument || Argument->getParent() == &Function)
-                continue;
-
-            llvm::Argument* Replacement{};
-            for (auto& Candidate : Function.args())
+            if (auto Call = dyn_cast<llvm::CallInst>(&Instruction))
             {
-                if (Candidate.getType() != Argument->getType())
-                    continue;
-                if (Replacement)
+                const auto FunctionName = Call->getCalledFunction()->getName();
+                if (FunctionName.starts_with("__remill_read") ||
+                    FunctionName.starts_with("__remill_write"))
                 {
-                    Replacement = nullptr;
-                    break;
+                    if (InlineIntrinsicFunctions)
+                    {
+                        FunctionCalls.push_back(Call);
+                    }
                 }
-                Replacement = &Candidate;
-            }
-            if (Replacement)
-            {
-                Operand.set(Replacement);
-                Modified = true;
+                if (Call->getCalledFunction()->hasFnAttribute(llvm::Attribute::AlwaysInline))
+                {
+                    FunctionCalls.push_back(Call);
+                }
             }
         }
-    }
+
+        for (auto Call : FunctionCalls)
+        {
+            llvm::InlineFunctionInfo IFI;
+            llvm::InlineFunction(*Call, IFI);
+        }
+
+        Modified |= !FunctionCalls.empty();
+    } while (!FunctionCalls.empty());
+
+    assert(llvm::verifyFunction(Function, &llvm::errs()));
 
     return Modified ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
 }

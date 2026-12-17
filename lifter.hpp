@@ -55,7 +55,7 @@ class LeLifter
 public:
     LeLifter() = default;
 
-    llvm::Function* lift(const remill::Arch* Arch, llvm::Module* SemanticsModule, const LeImage* Image, uint64_t Address);
+    llvm::Function* lift(const remill::Arch* Arch, llvm::Module* SemanticsModule, llvm::Module* IntrinsicsModule, const LeImage* Image, uint64_t Address);
 
     void operator()(const remill::Instruction::NormalInsn&);
     void operator()(const remill::Instruction::NoOp&);
@@ -73,6 +73,9 @@ private:
     llvm::LLVMContext* CurrentContext;
     const remill::Arch* CurrentArch;
     llvm::Module* CurrentModule;
+    llvm::Module* CurrentIntrinsicsModule;
+
+    llvm::FunctionCallee GetExternalFunction(const char* Name);
 
     llvm::BasicBlock* getOrCreateBlock(uint64_t to, uint64_t from);
     llvm::BasicBlock* getOrCreateNextBlock();

@@ -23,6 +23,25 @@ void __retain_pointers()
 }
 
 extern "C" {
+int putc(int, void *);
+int getc(void *);
+int fclose(void *);
+int fflush(void *);
+void *fopen(const char *, const char *);
+unsigned long fread(void *, unsigned long, unsigned long, void *);
+unsigned long fwrite(const void *, unsigned long, unsigned long, void *);
+[[noreturn]] void exit(int);
+
+[[gnu::used]] static int (*const __putc_signature)(int, void *) = &putc;
+[[gnu::used]] static int (*const __getc_signature)(void *) = &getc;
+[[gnu::used]] static int (*const __fclose_signature)(void *) = &fclose;
+[[gnu::used]] static int (*const __fflush_signature)(void *) = &fflush;
+[[gnu::used]] static void *(*const __fopen_signature)(const char *, const char *) = &fopen;
+[[gnu::used]] static unsigned long (*const __fread_signature)(void *, unsigned long, unsigned long, void *) = &fread;
+[[gnu::used]] static unsigned long (*const __fwrite_signature)(const void *, unsigned long, unsigned long, void *) = &fwrite;
+[[gnu::used]] static const void *(*const __memchr_signature)(const void *, int, unsigned long) = &std::memchr;
+[[gnu::used]] static void (*const __exit_signature)(int) = &exit;
+
 void __attribute__((always_inline)) __handler_stub(uint8_t a1, uint8_t a2, uint8_t a3, uint16_t w4, uint8_t *__restrict__  memory);
 
 void __attribute__((always_inline)) __block_stub_0(uint8_t * __restrict__ memory)
