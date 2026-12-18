@@ -5,6 +5,7 @@
 #include <llvm/Support/raw_ostream.h>
 
 #include <deque>
+#include <ranges>
 
 #include "utils.hpp"
 #include "ArgumentRecovery.hpp"

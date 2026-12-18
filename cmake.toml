@@ -1,0 +1,24 @@
+[project]
+name = "lakectf26-devirt"
+
+[variables]
+CMAKE_MODULE_PATH = "${CMAKE_SOURCE_DIR}/cmake"
+
+[find-package.LLVM-Wrapper]
+[find-package.remill]
+
+[target.nlohmann]
+type = "interface"
+include-directories = ["${CMAKE_SOURCE_DIR}/include"]
+compile-features = ["cxx_std_23"]
+
+[target.lakectf26-devirt]
+type = "executable"
+sources = ["src/**.cpp"]
+headers = ["src/**.hpp"]
+private-include-directories = ["src/"]
+private-compile-options = ["-Wno-invalid-offsetof", "-Wall", "-Wextra", "-Wpedantic"]
+compile-features = ["cxx_std_23"]
+link-libraries = ["::LLVM-Wrapper", "::remill", "::nlohmann"]
+
+[subdir.intrinsics]

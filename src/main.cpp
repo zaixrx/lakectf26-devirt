@@ -272,7 +272,7 @@ public:
                 break;
             }
             default:
-                LOG_ERROR("Unhandled number of successors: {} for handler 0x{}", Successors.size(), Handler->Function->getName());
+                LOG_ERROR("Unhandled number of successors: {} for handler 0x{}", Successors.size(), Handler->Function->getName().str());
                 break;
             }
         }
